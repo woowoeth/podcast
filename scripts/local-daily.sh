@@ -112,6 +112,27 @@ else
 fi
 export LLM_MODEL
 
+# **人物补跑停了就自己再开。** 11-28 04:46 通宵补跑因登录过期停下，之后两天半没人再开它，
+# 470 条线索一条没动（补跑原来全靠手动 launchctl submit 排班）。现在每小时这一拉，班次跑过了
+# 就顺手看一眼：补跑没在跑、又在它的时段里（00–09 点跑到 09:45，11–19 点跑到 21:00，
+# 避开两班日更），就开一批。线索做完了它自己会马上退出。只认真正的 launchd 拉起，测试和手动跑不开。
+kick_people() {
+  [ "${XPC_SERVICE_NAME:-}" = "com.ourword.podcast" ] || return 0
+  [ "${PEOPLE_AUTOKICK:-1}" = 1 ] || return 0
+  local h until d
+  h=$((10#$(date +%H)))
+  if [ "$h" -lt 9 ]; then until=09:45
+  elif [ "$h" -ge 11 ] && [ "$h" -lt 20 ]; then until=21:00
+  else return 0; fi
+  launchctl list ai.ourword.backfill-people >/dev/null 2>&1 && return 0
+  launchctl list ai.ourword.backfill-people-night >/dev/null 2>&1 && return 0
+  d=$(date +%F)
+  launchctl submit -l ai.ourword.backfill-people -- /bin/bash -c \
+    "cd '$REPO' && UNTIL=$until ./scripts/backfill-people.sh >> '$LOG_DIR/backfill-people-$d.log' 2>&1; launchctl remove ai.ourword.backfill-people" \
+    && echo "$(date '+%F %T')  kick  人物补跑没在跑，开一批（到 ${until}）" >> "$LOG_DIR/slot.log"
+  return 0
+}
+
 # **班次**（pipeline/slot.py）：launchd 每小时 :30 拉一次，最近一班（10:30 / 21:30）跑成了就什么都不做
 # —— 不进日志块、不碰 git，只在 .cache/logs/slot.log 记一行。没跑成就补：原来到点那一下没跑成
 # （睡着、关机、重启打断、登录过期、额度用完）要干等 11 个小时（2026-10-29 用户 10:45 重新登录，下一班 21:30）。
@@ -125,7 +146,7 @@ if [ -z "${PODCAST_REEXEC:-}" ]; then
     slot_rc=$?
     case "$slot_rc" in
       0) SLOT_WHY="${slot_out#*	}" ;;
-      3) exit 0 ;;
+      3) kick_people; exit 0 ;;
       *) case "$(date +%H)" in
            10|21) SLOT_WHY="判断班次的 slot.py 坏了（退出码 ${slot_rc}），退回老规矩：只在 10 点、21 点这一档跑" ;;
            *) echo "$(date '+%F %T')  skip  slot.py 坏了（退出码 ${slot_rc}），不在 10 点 / 21 点这一档，不跑" >> "$LOG_DIR/slot.log"

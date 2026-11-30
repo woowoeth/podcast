@@ -87,7 +87,12 @@ while ! past_until; do
   if [ "$(last at)" = "$before" ]; then
     miss=$((miss + 1))
     # 连着几批都没留痕 = people.py 在报错，不是锁被占（锁被占时 wait_turn 已经等过日更）
-    if [ "$miss" -ge 5 ]; then echo "########## 连续 $miss 批没跑成，停下等人看 ##########"; break; fi
+    if [ "$miss" -ge 5 ]; then
+      echo "########## 连续 $miss 批没跑成，停下等人看 ##########"
+      # 停下要让人知道（11-28 停了两天半没人发现）。下一个整点日更那一拉会再开一批（local-daily.sh 的 kick_people）
+      command -v osascript >/dev/null && osascript -e 'display notification "连续 5 批没跑成，看 .cache/logs/backfill-people-*.log" with title "人物补跑停了"' >/dev/null 2>&1
+      break
+    fi
     echo "----- 这一批没跑成（锁被占或出错），歇 ${GAP}s -----"; sleep "$GAP"; continue
   fi
   miss=0

@@ -14986,7 +14986,12 @@ class AMissedSlotIsCaughtUpWithinTheHour(unittest.TestCase):
         self.assertLess(decide, sh.index('echo "===== $(date'), "跳过的整点也往日志里写一块")
         self.assertLess(decide, sh.index("pipeline/runlock.py"), "判断要在等锁、同步之前")
         self.assertEqual(3, self.s.SKIP)
-        self.assertIn('3) exit 0 ;;', sh)
+        # 跳过的那一支只许顺手开人物补跑（kick_people，见 PeopleBackfillRestartsItself），然后退出；
+        # 它不碰 git、不碰 data/——补跑自己拿锁、等日更。
+        self.assertRegex(sh, r"3\) (kick_people; )?exit 0 ;;")
+        body = re.search(r"^kick_people\(\) \{.*?^\}", sh, re.S | re.M).group(0)
+        for bad in ("git ", "data/", "run.py"):
+            self.assertNotIn(bad, body, f"kick_people 碰了 {bad}——跳过的整点不许动仓库")
 
     def test_a_broken_judge_falls_back_to_the_slot_hours_only(self):
         """slot.py 自己坏了：宁可退回一天两班，也不能每小时跑一整轮（一天二十多轮烧光额度）。"""
@@ -15789,3 +15794,64 @@ class ScriptsThatCallTheModelUseTheLongLivedToken(unittest.TestCase):
     def test_the_check_sees_some_scripts(self):
         n = sum("${LLM_MODEL:=" in f.read_text() for f in (ROOT / "scripts").glob("*.sh"))
         self.assertGreaterEqual(n, 3, "按 ${LLM_MODEL:= 认出来的脚本不到 3 份（日更＋两份补跑），上面那条等于没查")
+
+
+class PeopleBackfillRestartsItself(unittest.TestCase):
+    """人物补跑停了，每小时日更那一拉要把它再开起来（11-28 停了两天半没人开）。
+
+    在产物上驱动：从 local-daily.sh 里抠出 kick_people，换上假的 launchctl / date，
+    看它在什么钟点、什么状态下 submit 了什么。
+    """
+
+    def _run(self, hour, running, xpc="com.ourword.podcast"):
+        import subprocess, tempfile, re
+        src = (ROOT / "scripts" / "local-daily.sh").read_text()
+        m = re.search(r"^kick_people\(\) \{.*?^\}", src, re.S | re.M)
+        self.assertIsNotNone(m, "local-daily.sh 里没有 kick_people")
+        with tempfile.TemporaryDirectory() as t:
+            tp = pathlib.Path(t)
+            (tp / "bin").mkdir()
+            (tp / "bin" / "launchctl").write_text(
+                '#!/bin/bash\necho "$@" >> "$CALLS"\n'
+                'if [ "$1" = list ]; then [ -n "$RUNNING" ] && [ "$2" = ai.ourword.backfill-people ] && exit 0; exit 1; fi\n'
+                'exit 0\n')
+            (tp / "bin" / "date").write_text(
+                '#!/bin/bash\ncase "$1" in +%H) echo "$HOUR";; *) /bin/date "$@";; esac\n')
+            for f in (tp / "bin").iterdir():
+                f.chmod(0o755)
+            (tp / "logs").mkdir()
+            calls = tp / "calls"
+            calls.write_text("")
+            env = {"PATH": f"{tp / 'bin'}:/usr/bin:/bin", "CALLS": str(calls), "HOUR": hour,
+                   "RUNNING": "1" if running else "", "XPC_SERVICE_NAME": xpc,
+                   "REPO": "/x/repo", "LOG_DIR": str(tp / "logs")}
+            r = subprocess.run(["bash", "-c", m.group(0) + "\nkick_people\n"],
+                               env=env, capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            return [l for l in calls.read_text().splitlines() if l.startswith("submit")]
+
+    def test_daytime_tick_starts_a_batch_until_21(self):
+        sub = self._run("14", running=False)
+        self.assertEqual(len(sub), 1, "白天补跑没在跑，却没开")
+        self.assertIn("UNTIL=21:00", sub[0])
+        self.assertIn("ai.ourword.backfill-people", sub[0])
+
+    def test_night_tick_runs_until_morning(self):
+        sub = self._run("02", running=False)
+        self.assertEqual(len(sub), 1, "夜里补跑没在跑，却没开")
+        self.assertIn("UNTIL=09:45", sub[0])
+
+    def test_does_not_start_a_second_one(self):
+        self.assertEqual(self._run("14", running=True), [], "已经在跑还开第二个——两个写入者")
+
+    def test_stays_out_of_the_daily_slots(self):
+        for h in ("09", "10", "20", "21", "22", "23"):
+            self.assertEqual(self._run(h, running=False), [], f"{h} 点开了补跑，会顶上日更")
+
+    def test_only_a_real_launchd_tick_kicks(self):
+        self.assertEqual(self._run("14", running=False, xpc=""), [], "手动跑／测试里也开了补跑")
+
+    def test_the_skip_branch_calls_it(self):
+        src = (ROOT / "scripts" / "local-daily.sh").read_text()
+        self.assertIn("3) kick_people; exit 0 ;;", src,
+                      "班次已跑过的那一支没调 kick_people：补跑停了就没人再开")
