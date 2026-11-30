@@ -36,6 +36,15 @@ DAYS="${DAYS:-1700}"
 STEPS="${STEPS:-60 90 120 180 0}"
 cd "${BACKFILL_REPO:?}"
 set -a; . ~/.config/podcast/env 2>/dev/null; set +a
+# 长效登录（claude setup-token）在钥匙串里就用它，和 local-daily.sh 同一段。
+# 2026-11-28 04:46：通宵补跑没有这一段，借的是桌面 app 的登录，半夜过期续不上，
+# 「OAuth session expired」连败 5 批停下，11-28 白天到 11-30 中午人物补跑一篇没出。日更有这段，同期照常。
+CLI_TOKEN_SERVICE="${CLI_TOKEN_SERVICE:-ourword-podcast-claude-token}"
+if [ -z "${CLAUDE_CODE_OAUTH_TOKEN:-}" ] && command -v security >/dev/null 2>&1; then
+  _tok=$(security find-generic-password -s "$CLI_TOKEN_SERVICE" -w 2>/dev/null) || _tok=""
+  [ -n "$_tok" ] && export CLAUDE_CODE_OAUTH_TOKEN="$_tok"
+  unset _tok
+fi
 # launchd／launchctl submit 给的 PATH 很窄（/usr/bin:/bin…）：claude、yt-dlp、3.14 的 python3 都找不到。
 # 2026-11-23 用 launchctl submit 起补跑，十分钟跑了十批：没有模型（选题放行、写稿报错）、
 # 没有 yt-dlp（音频下不来，按「没文稿」记失败），54 条线索白记了失败。PATH 照抄日更那一行，

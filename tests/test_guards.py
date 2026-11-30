@@ -15763,3 +15763,29 @@ class BackfillsFindTheirTools(unittest.TestCase):
                 self.assertNotEqual(r.returncode, 0, f"{name}：缺工具还接着跑")
                 self.assertIn("找不到", r.stdout + r.stderr, name)
                 self.assertNotIn("批次开始", r.stdout, f"{name}：缺工具还开了一批")
+
+
+class ScriptsThatCallTheModelUseTheLongLivedToken(unittest.TestCase):
+    """每份会调模型的脚本都要先从钥匙串取长效 token（claude setup-token，一年）。
+
+    2026-11-28 04:46：backfill-people.sh 没有这一段，借桌面 app 的登录；半夜登录过期续不上，
+    连败 5 批停下，两天半人物补跑一篇没出。同期 local-daily.sh 有这一段，照常发布。
+    「会走 claude CLI 调模型」按脚本里有没有给 CLI 设默认模型（`${LLM_MODEL:=`）认，
+    新加一份补跑脚本也跑不掉；set-local-key.sh 只是写 API key 的配置样例，不算。
+    """
+
+    def test_every_model_script_loads_the_token(self):
+        bad = []
+        for f in sorted((ROOT / "scripts").glob("*.sh")):
+            s = f.read_text()
+            if "${LLM_MODEL:=" not in s:
+                continue
+            ok = ('security find-generic-password -s "$CLI_TOKEN_SERVICE"' in s
+                  and "export CLAUDE_CODE_OAUTH_TOKEN" in s)
+            if not ok:
+                bad.append(f.name)
+        self.assertFalse(bad, f"这些脚本调模型却不取长效 token，登录一过期就停：{bad}")
+
+    def test_the_check_sees_some_scripts(self):
+        n = sum("${LLM_MODEL:=" in f.read_text() for f in (ROOT / "scripts").glob("*.sh"))
+        self.assertGreaterEqual(n, 3, "按 ${LLM_MODEL:= 认出来的脚本不到 3 份（日更＋两份补跑），上面那条等于没查")
