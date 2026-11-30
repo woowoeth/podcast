@@ -1,0 +1,131 @@
+{
+ "slug": "2026-11-29-sv101-ai证明黎曼猜想之后-证明通过了-但没人真正读懂它",
+ "of": "sv101-4402174d53",
+ "source_lang": "zh",
+ "title": "After AI proved the Riemann Hypothesis: the proof passed verification, but nobody truly understands it",
+ "dek": "The Lean compiler confirmed the proof of the Riemann Hypothesis, but an independent verifier discovered 970,000 compilation warnings and kernel crashes; for the first time, proof and understanding have been utterly severed.",
+ "why": "If you want to understand how much AI mathematical proofs can actually be trusted and which assumptions undergird the chain of trust, this episode goes much deeper than press releases; but the later discussion of mathematical philosophy and social implications is abstract and can be skipped if you prefer.",
+ "who": "Engineers concerned about whether AI mathematical proofs are trustworthy, those curious about how Lean formal verification actually works, mathematics enthusiasts, and AI researchers.",
+ "skip": "After 1:35, the extended discussion about AI equality, Moore's Law, and social implications is high-level; listeners interested only in the proof itself can skip it.",
+ "tags": [
+  "AI math",
+  "Formal verification",
+  "Riemann Hypothesis",
+  "Claude",
+  "P=NP",
+  "Mathematical philosophy"
+ ],
+ "points": [
+  {
+   "h": "The Riemann Hypothesis bets on a single line in prime distribution",
+   "body": "The non-trivial zeros of the Riemann zeta function theoretically scatter across the region where the real part ranges from 0 to 1, but the hypothesis claims they all precisely fall on the central axis where the real part equals 1/2. As Liu Shurui explains, the value of this hypothesis lies not just in the conclusion itself, but in how Riemann encoded the seemingly unstructured discrete phenomenon of prime distribution into a complex analytic function, enabling for the first time the application of calculus, geometry, and algebra to study primes. Once the Riemann Hypothesis is proven, it directly entails countless theorems in analytic number theory that have assumed it as a premise."
+  },
+  {
+   "h": "Verifying the proof takes 45 hours of wall time and 1.5 terabytes of storage",
+   "body": "Lin Tian independently verified the proof over a weekend: 17 million lines of Lean code across 170,000 files, containing 780,000 theorems, 210,000 definitions, and 34,000 lemmas. The verification run required a peak of 51G memory, 1.5TB of storage, and 628 hours of CPU time across 45 hours of wall time. He emphasized that this represents only the hardware baseline needed to run the code—ordinary laptops cannot handle it. The fact itself demonstrates how difficult broad verification of such proofs currently is."
+  },
+  {
+   "h": "970,000 warnings raised suspicion that the kernel might have been bypassed",
+   "body": "Lin Tian encountered 970,000 compilation warnings covering 100,000 files during verification, and experienced one instance where the Lean checker crashed outright (because the number of simultaneously open files exceeded the Linux kernel limit). Liu Shurui responded that unused variables and deprecated interfaces are common and harmless in Lean, and do not affect correctness. Only one thing truly merits concern: whether the code uses meta programming to bypass Lean's type checking, which is currently the only known vulnerability type that could allow an incorrect proof to be judged correct."
+  },
+  {
+   "h": "Trusting the proof means betting on exactly two things",
+   "body": "Liu Shurui reduces the judgment of whether the proof is reliable to two points: one, that the Lean community genuinely performed rigorous verification; and two, that the meta programming portion did not exploit known vulnerabilities in the Lean kernel. If both hold, the hundreds of thousands of warnings, deprecated interfaces, and unused variables discovered earlier do not affect the final conclusion—they affect only code readability and engineering quality, not the Lean kernel's verdict of ‘compilation passed’. In other words, confidence ultimately rests not on line-by-line understanding of the code, but on trust in a community."
+  },
+  {
+   "h": "No new axioms doesn't mean the proof needed no new tools",
+   "body": "Terence Tao and others previously argued that solving the Riemann Hypothesis required entirely new mathematical theory. This proof introduces no additional axioms and uses only tools already in the literature. But Liu Shurui points out the two claims are not contradictory: just as Andrew Wiles's proof of Fermat's Last Theorem added no new axioms yet deployed modular forms and the Langlands program, requiring extraordinary theoretical depth. Whether the Riemann Hypothesis proof similarly conceals an underlying grand theory yet to be synthesized remains unknown."
+  },
+  {
+   "h": "Proof of the Riemann Hypothesis loses almost all value without understanding",
+   "body": "Liu Shurui argues that proof and understanding have now been completely decoupled: Lean lets you verify without understanding, and AI lets you generate a proof without understanding. Yet he admits that without understanding, the value of the Riemann Hypothesis proof becomes severely limited—the new analytic number theory results it ought to yield can often be derived without depending on it at all. He also notes that mathematician Masullo's nearly 1000-page independent manuscript remains neither confirmed nor refuted, and the community's stance toward it is still cautious."
+  },
+  {
+   "h": "Random spot-checks of the VP≠VNP proof immediately revealed contradictions",
+   "body": "Regarding the VP≠VNP (the algebraic analogue of P=NP) proofs announced nearly simultaneously by Anthropic and OpenAI, Lin Tian conducted spot-check verification using the PCP theorem approach (probabilistically checkable proofs), and immediately discovered clear contradictions, recommending the authors correct them and resubmit for verification. He emphasizes that such proofs currently still require the community to attack them repeatedly like ‘randomly spot-checking recitation’ before genuine confidence can be built, rather than being deemed proven upon publication."
+  },
+  {
+   "h": "Only when the rifle hunts all the game does the hunter's true skill emerge",
+   "body": "Using the metaphor of a rifle versus the old-school hunter: the rifle vastly outperforms traditional hunting, and many assumed those old hunters should be dismissed entirely, until the forest was emptied of prey—only then did the value of the hunter's ability to discover new game become clear, a skill rifles and their operators lack. Applied to mathematics: if we dismiss mathematicians' value merely because AI solves problems faster, when genuinely new theory becomes necessary in the future, there may be no one left with the capacity to pose it."
+  }
+ ],
+ "terms": [
+  {
+   "term": "Lean",
+   "def": "A programming language based on type theory for writing mathematical proofs as code that can be verified step-by-step by a computer."
+  },
+  {
+   "term": "Mathlib",
+   "def": "The formal mathematics library maintained by the Lean community, covering a wide range of foundational definitions and theorems."
+  },
+  {
+   "term": "Meta programming",
+   "def": "Programming techniques that modify module behavior during execution; it is the focal point of suspicion about potential Lean kernel vulnerabilities."
+  },
+  {
+   "term": "PCP theorem",
+   "def": "A complexity theory result stating that one can verify the correctness of a proof with high probability by randomly sampling a small amount of information."
+  },
+  {
+   "term": "VP≠VNP",
+   "def": "The algebraic analogue of the P=NP problem in computational complexity theory."
+  }
+ ],
+ "facts": [
+  {
+   "k": "Files verified",
+   "v": "170,000 files"
+  },
+  {
+   "k": "Theorems, definitions, and lemmas in the proof",
+   "v": "780,000 theorems, 210,000 definitions, 34,000 lemmas"
+  },
+  {
+   "k": "Compilation warnings from verification",
+   "v": "970,000 warnings covering 100,000 files"
+  },
+  {
+   "k": "Wall time and CPU time required",
+   "v": "45 hours wall time, 628 hours CPU time"
+  },
+  {
+   "k": "Peak memory and storage required",
+   "v": "51G peak memory, 1.5TB storage"
+  },
+  {
+   "k": "Size of the condensed proof",
+   "v": "approximately 76,000 lines"
+  }
+ ],
+ "quotes": [
+  {
+   "text": "The Riemann Hypothesis says more precisely: they actually fall on its central axis, the line where the real part equals 1/2",
+   "translated": true
+  },
+  {
+   "text": "If the Riemann Hypothesis were disproven, I think it would be the moment this belief collapsed",
+   "translated": true
+  },
+  {
+   "text": "All the Lean code amounts to roughly 170,000 files in total, 17 million lines",
+   "translated": true
+  },
+  {
+   "text": "But the Lean checker failed during my compilation process—it crashed",
+   "translated": true
+  },
+  {
+   "text": "I randomly spot-checked some strings and asked those questions, and I found a huge contradiction in the middle",
+   "translated": true
+  },
+  {
+   "text": "Those hunters using the old methods should all be fired—society no longer needs them",
+   "translated": true
+  },
+  {
+   "text": "Human intelligence, to a certain degree, can be replicated—replicated through AI",
+   "translated": true
+  }
+ ],
+ "model": "claude-cli:sonnet"
+}
