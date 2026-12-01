@@ -165,12 +165,27 @@ def _stale_off_brief(prior) -> bool:
     return prior.get("rubric") != triage.rubric_id({"rubric": "people"})
 
 
+# 标题像发布会、直播、财报会的：选题几乎都拦（「产品展示为主」）。
+_LAUNCHY = re.compile(r"\blive\b|keynote|unveil|event|launch|delivery|earnings|results|q[1-4] 20|"
+                      r"presentation|expo|computex|gtc|\bces\b", re.I)
+
+
+def yield_tier(v: dict) -> int:
+    """这条线索大概率能不能过选题：0 对谈、1 演讲、2 发布会／直播。
+
+    2026-12-01 按已判的 ~300 条量的：访谈 36%、会议对谈 33%、播客 26%、普通演讲 23%，
+    标题像发布会／直播的 14%（访谈里这类 0/9）。线索一共 470 条、一天跑六十来条，
+    先跑产出高的，好稿先上站；产出低的排在后面，照样会跑到。
+    """
+    if _LAUNCHY.search(v.get("t") or ""):
+        return 2
+    return 1 if v.get("k") == "presentation" else 0
+
+
 def order(videos: list[dict]) -> list[dict]:
-    """官方的在前，搬运的在后；各自最新的在前。出处清楚的先做。"""
-    off = [v for v in videos if not v.get("re")]
-    rep = [v for v in videos if v.get("re")]
-    by_date = lambda xs: sorted(xs, key=lambda v: v.get("d") or "", reverse=True)
-    return by_date(off) + by_date(rep)
+    """产出高的类型在前（yield_tier）；同一档里官方的在前、搬运的在后，各自最新的在前。"""
+    newest_first = sorted(videos, key=lambda v: v.get("d") or "", reverse=True)
+    return sorted(newest_first, key=lambda v: (yield_tier(v), bool(v.get("re"))))  # sorted 是稳定的
 
 
 def pending(blob: dict, state: dict, have_yt: set[str]) -> list[tuple[dict, dict]]:
@@ -345,6 +360,19 @@ def run_next(n: int, dry: bool) -> int:
                 smp = ""
                 log(f"    样本转写失败：{type(ex).__name__}")
             if smp:
+                # **样本就够认出「同一场的另一份上传」**，不必等转完全文（11-30 一条 GTC 主题演讲转了
+                # 26 分钟全文才判出重复）。阈值沿用全文的 0.3：12-01 拿 79 份人物稿模拟「4 段样本 vs 别的全文」，
+                # 不同场最高 0.065、已知重复最低 0.17——漏掉的照样在 R.process 里按全文再比一次。
+                tw = twin({"segments": [{"text": smp}]}, state, ep["_key"])
+                if tw and not dry:
+                    log(f"    不做：样本和已发的 {tw[0]} 是同一场（重合 {tw[1]:.2f}），不转全文")
+                    state.setdefault("fail", {}).pop(ep["_key"], None)
+                    state["done"][ep["_key"]] = {"skip": "duplicate", "of": tw[0], "how": "sample",
+                                                 "overlap": round(tw[1], 2), "title": title[:120],
+                                                 "src": s["id"], "pub": pub + "T12:00:00Z", "at": iso_now()}
+                    R.save_state(state)
+                    results["duplicate"] = results.get("duplicate", 0) + 1
+                    continue
                 triage.prime_sample(ep, smp)
                 log(f"    选题样本：只转写了 4 段（{len(smp)} 字），过了再转全文")
             else:

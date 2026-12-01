@@ -171,6 +171,14 @@ class ReuploadLeads(unittest.TestCase):
               {"yt": "o_new", "d": "2026-01-01"}]
         self.assertEqual([v["yt"] for v in P.order(vs)], ["o_new", "o_old", "r_new"])
 
+    def test_likely_keepers_go_before_launch_events(self):
+        # 12-01 量的通过率：对谈 ~35%，普通演讲 23%，发布会／直播 14%——好稿先上站
+        vs = [{"yt": "live", "t": "LIVE: Jensen Huang keynote at GTC", "k": "interview", "d": "2026-06-01"},
+              {"yt": "talk", "t": "A talk at Stanford", "k": "presentation", "d": "2026-05-01"},
+              {"yt": "chat", "t": "Elon Musk in conversation", "k": "interview", "d": "2019-01-01"},
+              {"yt": "chat_re", "t": "Another chat", "k": "conference", "d": "2025-01-01", "re": 1}]
+        self.assertEqual([v["yt"] for v in P.order(vs)], ["chat", "chat_re", "talk", "live"])
+
 
 class EventDateNotUploadDate(unittest.TestCase):
     def test_full_lead_date_wins(self):
@@ -853,7 +861,7 @@ class TriageOnlyTranscribesTheSampleFirst(unittest.TestCase):
         out, starts = self._sample(lambda s: "x " * 999, dur=0)
         self.assertEqual((out, starts), ("", []))
 
-    def _people_round(self, sample):
+    def _people_round(self, sample, twin=None, state=None):
         import os, unittest.mock as mock
         import run as R
         import addvideo as A
@@ -865,7 +873,8 @@ class TriageOnlyTranscribesTheSampleFirst(unittest.TestCase):
                     mock.patch.object(R, "acquire_run_lock", lambda *a, **k: True), \
                     mock.patch.object(R, "process", lambda ep, *a, **k: calls.append(("process", ep.get("_asr_ok"))) or "off-brief"), \
                     mock.patch.object(R, "save_state", lambda *a, **k: None), \
-                    mock.patch.object(R, "load_state", lambda *a, **k: {"done": {}, "fail": {}, "fp": {}}), \
+                    mock.patch.object(R, "load_state", lambda *a, **k: state if state is not None else {"done": {}, "fail": {}, "fp": {}}), \
+                    mock.patch.object(P, "twin", lambda *a, **k: twin), \
                     mock.patch.object(P, "record_run", lambda *a, **k: None), \
                     mock.patch.object(A, "meta", lambda *a, **k: {"title": "t"}), \
                     mock.patch.object(P, "lead_meta", lambda *a, **k: {"title": "t", "duration": 3600}), \
@@ -883,6 +892,15 @@ class TriageOnlyTranscribesTheSampleFirst(unittest.TestCase):
         calls = self._people_round("x" * 5000)
         self.assertEqual(calls[:2], [("primed", 5000), ("process", True)])
         self.assertNotIn("full", calls, "样本有了还先整段转写")
+
+    def test_a_duplicate_is_caught_on_the_sample(self):
+        """同一场的另一份上传，样本就认得出：不选题、不转全文、不写稿（11-30 一条 GTC 白转 26 分钟）。"""
+        st = {"done": {}, "fail": {}, "fp": {}}
+        calls = self._people_round("x" * 5000, twin=("ch-kept-0000000000", 0.81), state=st)
+        self.assertEqual(calls, [], "认出重复了还往下走")
+        self.assertTrue(st["done"], "认出的重复没进账本，下一轮还会再下载、再转写")
+        for row in st["done"].values():
+            self.assertEqual((row["skip"], row["of"], row["how"]), ("duplicate", "ch-kept-0000000000", "sample"))
 
     def test_without_a_sample_it_falls_back_to_the_full_transcript(self):
         calls = self._people_round("")
