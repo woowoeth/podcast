@@ -1,0 +1,131 @@
+{
+ "slug": "2023-01-01-ch-cnet-highlights-马斯克说-gpu训练神经网络其实是在-模拟模式-下运行",
+ "of": "ch-cnet-highlights-c4f11338c3",
+ "source_lang": "en",
+ "title": "GPU Neural Network Training is Fundamentally Running in ‘Emulation Mode’, Musk Says",
+ "dek": "Musk contends that GPU training of neural networks is merely a compromised ‘emulation’workaround; Dojo is Tesla's purpose-built ASIC for training designed from the ground up, explaining why Tesla must build its own supercomputer.",
+ "why": "This is the live Q&A following Tesla's AI Day keynote, where engineers were pressed on specific numbers like Dojo architecture and FSD safety targets—more direct and candid than the formal presentation.",
+ "who": "Engineers and investors tracking autonomous driving chip architecture, simulation training, and robotics roadmaps who want to hear how the team internally weighs tradeoffs.",
+ "skip": "14:22-16:28 covers technical details on Dojo cooling and vehicle body die-casting—can be skipped if you lack a hardware engineering background.",
+ "tags": [
+  "Dojo",
+  "FSD",
+  "Autonomous driving chips",
+  "Optimus humanoid robot",
+  "Neural network training",
+  "Simulation"
+ ],
+ "points": [
+  {
+   "h": "Dojo's scaling challenges remain unsolved, but the team expresses confidence",
+   "body": "When directly asked if Dojo has solved multi-node compilation and scalability, Dojo engineer Bill Holtzman didn't dodge: they haven't solved it yet. But he said they're confident they can, and have already run networks on prototype hardware with performance models proving scalability. The key challenge: keeping parameters in SRAM to maintain data locality while using model and data parallelism to keep most computation local, then adjusting the mix fluidly through modular design."
+  },
+  {
+   "h": "Training only on US data, but ‘don't crash’is the unbreakable rule",
+   "body": "Asked how FSD data, which is mainly American, will expand to other countries, the team conceded they're deliberately training only on the US for now to solve the hard problem first—not even Canada, since road conditions are ‘different enough to need extra complexity’. But training video comes from roughly 50 countries, and core capabilities like visual recognition, roads, curbs, vehicles are country-independent. The one immutable ‘first instruction’everywhere: don't crash. Even if a crashed UFO appears on the road, the car doesn't need to identify it; it just needs to know not to hit it."
+  },
+  {
+   "h": "Dojo's modular liquid cooling fits in under a cubic foot",
+   "body": "The Dojo engineer explained that compute tiles were designed from day one for modular cooling and power: liquid cooling on both top and bottom surfaces, and once you plug in power and cooling lines, each tile runs independently, with total volume under one cubic foot. Tesla transferred its vehicle power electronics and cooling expertise directly to supercomputing. The real bottleneck is trickier: the chip operates under one volt but draws huge current, so heat dissipation (I²R) becomes the core constraint limiting system scale."
+  },
+  {
+   "h": "GPU neural network training is fundamentally running in ‘emulation mode’",
+   "body": "Musk explained plainly why Dojo must exist: CPUs and GPUs were never designed for training neural networks. Even if Tesla has squeezed GPU efficiency very high, that's still not the GPU's ‘design intent’. So strictly speaking, GPUs today still run neural network training in an emulated way. Dojo flips this: the entire chip is an ASIC, purpose-built from start to finish for one thing only—neural network training. Any system designed for a specific purpose will outperform a general-purpose system."
+  },
+  {
+   "h": "Machine learning is unnecessary in factories 99.9% of the time",
+   "body": "When asked whether manufacturing is heavily using reinforcement learning or ML to optimize processes, Musk's answer contradicted the narrative that ‘AI drives everything’: most of the time, ML simply isn't needed. It's not convenient or easy to use; it's very hard. So factories deliberately minimize ML use. He added this judgment might shift if humanoid robots can understand everyday commands, but for now, ML usage in factory design and engineering workflows is deliberately kept low."
+  },
+  {
+   "h": "Autonomous driving safety requires progressing through each additional nine",
+   "body": "The team laid out a specific difficulty model: each step up in safety—99% to 99.9%—increases difficulty by an order of magnitude, what they call the ‘march of nines’. As systems get safer, real-world accidents become rarer, starving training data. So the team actively creates crashes and near-miss scenarios in simulation (like setting spacing to 5 meters and speed to 20 m/s) specifically to fill data gaps for extreme cases like ‘minimize harm probability’."
+  },
+  {
+   "h": "Hardware 3 reaches 200-300% of human safety; Hardware 4 arrives with Cybertruck",
+   "body": "Musk gave concrete safety benchmarks: he's confident Hardware 3—the first-generation FSD computer—can achieve far superior autonomous driving safety to humans, roughly 200-300% safer. Hardware 4, the second-generation FSD computer expected roughly a year later alongside Cybertruck, will deliver roughly 4x more compute. The goal isn't to re-prove safety from scratch but to push the safety multiplier from 300% toward 1000%."
+  },
+  {
+   "h": "No continuous learning means the model never forgets what it was trained for",
+   "body": "When asked about neural network forgetting and whether each driver can have a personalized autonomous driving version, the team rejected the narrative of cars continuously learning online. The system trains once, fine-tunes a few times, then locks in. It needs a stable, fully evaluated version. They don't do in-field or continuous learning, so catastrophic forgetting never happens. Personalization stays at the steering-preference level—like ‘speed up for the airport’—not letting the model itself keep evolving."
+  }
+ ],
+ "terms": [
+  {
+   "term": "Dojo",
+   "def": "Tesla's self-developed ASIC supercomputer designed specifically for neural network training."
+  },
+  {
+   "term": "Optimus",
+   "def": "Tesla's humanoid robot, code-named Optimus (also known as Tesla Bot)."
+  },
+  {
+   "term": "emulation mode",
+   "def": "Musk's term for how GPUs, not originally designed for neural network training, merely adapt to run training tasks."
+  },
+  {
+   "term": "auto-labeling",
+   "def": "Using large models too bulky to deploy on-vehicle to offline-generate labels, then distilling them into smaller on-vehicle models."
+  },
+  {
+   "term": "shadow mode",
+   "def": "A new algorithm runs on-vehicle but doesn't take control, only recording decision differences from the human driver for training."
+  },
+  {
+   "term": "march of nines",
+   "def": "The principle that adding each additional nine to safety percentage increases difficulty by an order of magnitude."
+  }
+ ],
+ "facts": [
+  {
+   "k": "Error between synthetic and actual geometry",
+   "v": "~3-4 cm (standard deviation)"
+  },
+  {
+   "k": "Vehicle body dimension variation from large body die-casting",
+   "v": "reduced 60%-70%"
+  },
+  {
+   "k": "Hardware 3 expected safety level",
+   "v": "~200%-300% safer than humans"
+  },
+  {
+   "k": "Hardware 4 computing power relative to current",
+   "v": "~4x"
+  },
+  {
+   "k": "Autonomous driving safety target",
+   "v": "99.99999999%"
+  }
+ ],
+ "quotes": [
+  {
+   "text": "Have we solved the problem? Not yet. Are we confident we will solve the problem? Yes.",
+   "translated": false
+  },
+  {
+   "text": "Even if it's a UFO that crash landed on the highway, still don't hit it. You should not need to recognize it in order to not hit it. That's very important.",
+   "translated": false
+  },
+  {
+   "text": "GPUs are still essentially running a neural net training in emulation mode.",
+   "translated": false
+  },
+  {
+   "text": "Listen. 99.9% of the time you do not need it.",
+   "translated": false
+  },
+  {
+   "text": "Like, how do you get to 99.99999999% safe, you know? And, yeah, each nine is an order of magnitude difficulty increase.",
+   "translated": false
+  },
+  {
+   "text": "I'm confident that hardware 3 or the full self-driving computer 1 will be able to achieve full self-driving at a safety level much greater than a human. Probably, I don't know, at least 2 or 300% better than a human.",
+   "translated": false
+  },
+  {
+   "text": "So we don't do too much learning on spot or continuous learning and don't face the forgetting problem.",
+   "translated": false
+  }
+ ],
+ "model": "claude-cli:sonnet"
+}
