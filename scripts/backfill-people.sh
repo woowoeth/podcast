@@ -31,6 +31,11 @@ UNTIL="${UNTIL:-21:00}"
 PEOPLE_STOP_AT="$(date -j -f '%H:%M:%S' "${UNTIL}:00" +%s 2>/dev/null || date -d "$UNTIL" +%s 2>/dev/null || echo 0)"
 export PEOPLE_STOP_AT
 cd "${BACKFILL_REPO:?}"
+# 跑的时候别让 Mac 闲置睡过去（-w 跟着本进程，结束就退；合盖照样睡，那是用户的决定）。
+# 11-30 19:50 白天补跑跑到一半 Mac 睡了，一觉到 12-01 10:25，整夜一条没跑、整点那一拉也没发生。
+if [ -x /usr/bin/caffeinate ]; then
+  /usr/bin/caffeinate -i -w $$ >/dev/null 2>&1 &
+fi
 set -a; . ~/.config/podcast/env 2>/dev/null; set +a
 # 长效登录（claude setup-token）在钥匙串里就用它，和 local-daily.sh 同一段。
 # 2026-11-28 04:46：通宵补跑没有这一段，借的是桌面 app 的登录，半夜过期续不上，

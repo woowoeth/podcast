@@ -15791,6 +15791,12 @@ class ScriptsThatCallTheModelUseTheLongLivedToken(unittest.TestCase):
                 bad.append(f.name)
         self.assertFalse(bad, f"这些脚本调模型却不取长效 token，登录一过期就停：{bad}")
 
+    def test_every_model_script_keeps_the_mac_awake(self):
+        # 11-30 19:50 补跑跑到一半 Mac 闲置睡着，整夜一条没跑
+        bad = [f.name for f in sorted((ROOT / "scripts").glob("*.sh"))
+               if "${LLM_MODEL:=" in f.read_text() and "caffeinate -i -w $$" not in f.read_text()]
+        self.assertFalse(bad, f"这些脚本长时间跑模型却不拦闲置睡眠：{bad}")
+
     def test_the_check_sees_some_scripts(self):
         n = sum("${LLM_MODEL:=" in f.read_text() for f in (ROOT / "scripts").glob("*.sh"))
         self.assertGreaterEqual(n, 3, "按 ${LLM_MODEL:= 认出来的脚本不到 3 份（日更＋两份补跑），上面那条等于没查")
