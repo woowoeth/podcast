@@ -15809,7 +15809,9 @@ class PeopleBackfillRestartsItself(unittest.TestCase):
     看它在什么钟点、什么状态下 submit 了什么。
     """
 
-    def _run(self, hour, running, xpc="com.ourword.podcast"):
+    AGENT = "/x/home/Library/Application Support/ourword-podcast/podcast"
+
+    def _run(self, hour, running, xpc="com.ourword.podcast", repo=AGENT):
         import subprocess, tempfile, re
         src = (ROOT / "scripts" / "local-daily.sh").read_text()
         m = re.search(r"^kick_people\(\) \{.*?^\}", src, re.S | re.M)
@@ -15830,7 +15832,7 @@ class PeopleBackfillRestartsItself(unittest.TestCase):
             calls.write_text("")
             env = {"PATH": f"{tp / 'bin'}:/usr/bin:/bin", "CALLS": str(calls), "HOUR": hour,
                    "RUNNING": "1" if running else "", "XPC_SERVICE_NAME": xpc,
-                   "REPO": "/x/repo", "LOG_DIR": str(tp / "logs")}
+                   "HOME": "/x/home", "REPO": repo, "LOG_DIR": str(tp / "logs")}
             r = subprocess.run(["bash", "-c", m.group(0) + "\nkick_people\n"],
                                env=env, capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, r.stderr)
@@ -15856,6 +15858,16 @@ class PeopleBackfillRestartsItself(unittest.TestCase):
 
     def test_only_a_real_launchd_tick_kicks(self):
         self.assertEqual(self._run("14", running=False, xpc=""), [], "手动跑／测试里也开了补跑")
+
+    def test_the_end_of_a_run_calls_it_too(self):
+        src = (ROOT / "scripts" / "local-daily.sh").read_text()
+        tail = src[src.rindex('} 2>&1 | tee -a "$LOG"'):]
+        self.assertIn("\nkick_people\n", tail,
+                      "日更跑完不开补跑：日更在跑时整点那一拉不会发生，补跑要白等一小时")
+
+    def test_a_sandboxed_copy_never_touches_the_real_launchd(self):
+        # 测试把整份日更放进沙盒、冒充 launchd 跑：没有这一道，会往本机真的排补跑任务
+        self.assertEqual(self._run("14", running=False, repo="/tmp/box"), [])
 
     def test_the_skip_branch_calls_it(self):
         src = (ROOT / "scripts" / "local-daily.sh").read_text()

@@ -119,6 +119,9 @@ export LLM_MODEL
 kick_people() {
   [ "${XPC_SERVICE_NAME:-}" = "com.ourword.podcast" ] || return 0
   [ "${PEOPLE_AUTOKICK:-1}" = 1 ] || return 0
+  # 只在装好的那份副本上开（install-agent.sh 的默认位置）：测试会把整份日更放进沙盒、还冒充 launchd，
+  # 那里没有替身 launchctl——不拦就会往本机真的排一个补跑任务，指向一个马上被删的目录。
+  [ "$REPO" = "${PODCAST_AGENT_DIR:-$HOME/Library/Application Support/ourword-podcast/podcast}" ] || return 0
   local h until d
   h=$((10#$(date +%H)))
   if [ "$h" -lt 9 ]; then until=09:45
@@ -785,3 +788,9 @@ PYEOF
   echo "push 失败——本轮产出仍在本地，下次跑批会带上"
   exit 1
 } 2>&1 | tee -a "$LOG"
+run_rc=$?     # 这一轮的退出码要原样交出去（通知、slot 判断、测试都认它），别被下面的 kick_people 盖掉
+
+# 这一班跑完就顺手开人物补跑。整点那一拉指望不上：launchd 不会在日更这个任务还在跑时再拉起它，
+# 12-01 10:30 那班跑到 11:30 以后，11:30 那一下根本没发生——补跑要白等到下一个整点。
+kick_people
+exit "$run_rc"
