@@ -1,0 +1,232 @@
+{
+ "id": "ch-asknk-ff62d280cb",
+ "slug": "2021-01-01-ch-asknk-气候模拟需要的分辨率-人类造不出那么大的计算机",
+ "fingerprint": "873c88eda74a864d",
+ "source_id": "ch-asknk",
+ "source": "askNK",
+ "source_zh": "askNK",
+ "cat": "ai",
+ "cat_by": "episode",
+ "cat_why": "AI物理模型加速气候模拟，重心在算力和推理技术",
+ "tier": 3,
+ "lang": "en",
+ "title_original": "2021 Keynote with NVIDIA CEO - Jensen Huang [GTC November ]",
+ "published": "2021-01-01T12:00:00Z",
+ "duration": 3847,
+ "audio": "",
+ "link": "https://www.youtube.com/watch?v=Eva9Cc0SWzA",
+ "image": "https://i.ytimg.com/vi/Eva9Cc0SWzA/maxresdefault.jpg",
+ "youtube_id": "Eva9Cc0SWzA",
+ "video_len": 3846,
+ "transcript_url": "https://www.youtube.com/watch?v=Eva9Cc0SWzA",
+ "digest": {
+  "title": "气候模拟需要的分辨率，人类造不出那么大的计算机",
+  "dek": "气候长期预测所需的模拟分辨率比天气预报高10到10万倍，这已超出人类能建造的计算机规模；英伟达的解法不是堆硬件，而是用AI物理模型把模拟速度提升10万倍。",
+  "why": "这是一场密度极高的产品发布会，从药物发现、气候模拟到大模型推理、机器人全栈，几乎每段都带着具体数字，适合当成英伟达全栈布局的一手资料。",
+  "points": [
+   {
+    "t": 127,
+    "h": "物理机器学习把药物模拟提速一千倍",
+    "body": "NVIDIA与Caltech合作的OrbNet用图神经网络替代计算昂贵的量子力学计算来预测分子作用力，相当于用机器学习结果去近似薛定谔方程。演示案例是Hsp90蛋白和候选药物之间的化学反应模拟——这类反应是「罕见事件」，必须用量子方法算自由能，静电模拟算不出来。用OrbNet后，这个反应模拟在一块GPU上只需三小时；如果不用Physics ML，同样的模拟要跑三个多月。",
+    "spk": "Jensen Huang"
+   },
+   {
+    "t": 256,
+    "h": "气候预测卡在没人造得出的计算机上",
+    "body": "长期气候预测比天气预报难得多：天气模拟主要建模大气物理，几天内就能用观测数据验证；气候预测要同时建模大气、海洋、冰川、陆地和人类活动的相互作用，还需要1到10米的分辨率才能捕捉低空云层反射阳光这类效应，分辨率要求比现在的天气模拟高10到10万倍。按常规路径，这个规模的计算机根本造不出来，需要的是计算科学上的突破。NVIDIA给出的答案是Modulus框架：用物理规律加观测数据训练AI模型，训练出的模型跑起来比传统模拟快一千到十万倍，128块A100 GPU训练4小时就能得到一个能在30公里分辨率预测飓风路径的模型，7天预测只需0.25秒。",
+    "spk": "Jensen Huang"
+   },
+   {
+    "t": 1255,
+    "h": "训练千亿参数模型靠的是专用超算栈",
+    "body": "Nemo Megatron是NVIDIA专门做的训练框架，目标是让千亿到万亿参数的语音语言模型能在巨型系统上跑满算力利用率。NVIDIA研究者用500节点的Selene DGX SuperPod在11天内训练出GPT-3，又和微软合作，用六周训练出5300亿参数的Megatron-Turing NLG。模型规模越做越大，直接带来的问题是推理端撑不住——这是下一个要点要解决的。",
+    "spk": "Jensen Huang"
+   },
+   {
+    "t": 1320,
+    "h": "模型大到一块GPU装不下，逼出分布式推理引擎",
+    "body": "参数越大，推理越难落地：GPT-3（1750亿参数）推理至少需要350GB显存，Megatron（5300亿参数）需要超过1TB，远超单块GPU的显存上限。在双路至强铂金CPU服务器上跑一次Megatron 530B推理要超过一分钟，对很多场景基本不可用。NVIDIA的解法是做出全球第一个分布式推理引擎——Triton现在能跨多GPU、多节点处理，GPT-3可以轻松塞进一台8卡服务器，Megatron 530B分布在两台DGX系统上，推理耗时从一分钟以上压缩到半秒。",
+    "spk": "Jensen Huang"
+   },
+   {
+    "t": 2493,
+    "h": "医疗器械要走汽车行业软件定义的老路",
+    "body": "Jensen把2000亿美元规模的医疗器械产业，类比成还没经历「软件定义」转型的汽车行业：未来医疗仪器的算法会被AI重新设计，硬件会被边缘计算架构重新发明，商业模式也会从卖仪器变成卖软件服务。为此发布的Clara Holoscan是一个软件定义的可编程成像平台，核心是统一计算框架（UCF）加新芯片Orin——Orin单芯片就能处理传感器、物理、AI、成像和图形整条机器人流水线，12颗ARM CPU、5.2万亿次FP32算力、250 TOPS AI算力，IO带宽接近每秒1太比特。",
+    "spk": "Jensen Huang"
+   },
+   {
+    "t": 2681,
+    "h": "机器人生态四年扩大五倍，还打通了ROS",
+    "body": "Isaac机器人生态过去四年扩大了5倍，现在有700多家公司和合作伙伴。NVIDIA把Isaac和开源机器人社区ROS（70万开发者）打通：Isaac运行时现在可以作为ROS框架里的一个节点，做物体检测、分割、3D姿态估计、视觉里程计时能快10倍，ROS开发者不用改代码就能直接吃到这部分性能提升。训练数据的难题交给Isaac Sim Replicator——机器人的世界比马路上的汽车随机得多（没有车道、还被设计成要去接触物体），人工收集标注几乎不可能，Replicator靠域随机化引擎自动生成并标注合成数据。",
+    "spk": "Jensen Huang"
+   },
+   {
+    "t": 2928,
+    "h": "2024年多数新电动车将具备实质自动驾驶能力",
+    "body": "Jensen给出一个具体时间判断：到2024年，绝大多数新上市的电动车都会具备「实质性的自动驾驶能力」。支撑这个判断的是Hyperion 8传感器架构——12个摄像头、9个雷达、12个超声波传感器、1个前向激光雷达，由两颗Orin芯片处理，这正是2024款车型会用的传感器与计算方案，开发套件今天已经可以买到。同样靠Replicator生成的合成数据，在Hyperion 8车辆真正造出来、真实数据开始采集之前，就能先把AI标注工具和感知模型训练出来。",
+    "spk": "Jensen Huang"
+   },
+   {
+    "t": 3764,
+    "h": "收官彩蛋：造一台地球的数字孪生超算",
+    "body": "整场发布会的收官announcement：NVIDIA要建一台新的超级计算机，代号Earth-2（E2），对标此前的超算Cambridge-1（C1）。E2是地球的数字孪生，用Modulus训练出的AI物理模型在Omniverse里以百万倍速度持续运行，用来预测气候变化。Jensen的说法是，当天发布的所有技术——物理机器学习、图神经网络、大语言模型、Omniverse、Triton、统一计算框架——全部都是让Earth-2成为可能所必需的拼图。",
+    "spk": "Jensen Huang"
+   }
+  ],
+  "quotes": [
+   {
+    "t": 127,
+    "spk": "Jensen Huang",
+    "raw": "This simulation took three hours on one GPU. Without the OrbNet Physics ML, it would have taken over three months.",
+    "zh": "这个模拟在一块GPU上跑了三小时。如果没有OrbNet物理机器学习，本来要花三个多月。"
+   },
+   {
+    "t": 256,
+    "spk": "Jensen Huang",
+    "raw": "There are no computers big enough that we can build. We need a computer science breakthrough.",
+    "zh": "没有大到我们能造出来的计算机。我们需要的是计算科学上的突破。"
+   },
+   {
+    "t": 441,
+    "spk": "Jensen Huang",
+    "raw": "We will buy and own 3D things, like we buy 2D songs and books today.",
+    "zh": "我们将购买并拥有3D的东西，就像今天购买2D的歌曲和书籍一样。"
+   },
+   {
+    "t": 1320,
+    "spk": "Jensen Huang",
+    "raw": "GPT-3 with 175 billion parameters needs at least 350 gigabytes of memory.",
+    "zh": "1750亿参数的GPT-3，推理至少需要350GB显存。"
+   },
+   {
+    "t": 1566,
+    "spk": "Jensen Huang",
+    "raw": "AI is a new way to write software. And inference is running the software written by AI.",
+    "zh": "AI是一种新的写软件的方式，而推理就是运行这些由AI写出来的软件。"
+   },
+   {
+    "t": 1814,
+    "spk": "Jensen Huang",
+    "raw": "Years after purchase, our chips keep getting faster and better. The more you buy, the more you save.",
+    "zh": "买了几年之后，我们的芯片还在持续变快变好。买得越多，省得越多。"
+   },
+   {
+    "t": 3837,
+    "spk": "Jensen Huang",
+    "raw": "The greatest are those who are kind to others.",
+    "zh": "最伟大的人，是那些善待他人的人。"
+   }
+  ],
+  "facts": [
+   {
+    "k": "OrbNet加速后的药物反应模拟耗时",
+    "v": "1块GPU上3小时（不用Physics ML则需3个多月）",
+    "t": 127
+   },
+   {
+    "k": "NVIDIA气候AI模型训练算力",
+    "v": "128块A100 GPU训练4小时",
+    "t": 318
+   },
+   {
+    "k": "GPT-3训练用时与规模",
+    "v": "500节点Selene DGX SuperPod，11天",
+    "t": 1255
+   },
+   {
+    "k": "Megatron-Turing NLG参数与训练时长",
+    "v": "5300亿参数，与微软合作训练6周",
+    "t": 1255
+   },
+   {
+    "k": "医疗器械产业规模",
+    "v": "2000亿美元",
+    "t": 2493
+   },
+   {
+    "k": "Isaac机器人生态合作伙伴数量",
+    "v": "700余家，4年增长5倍",
+    "t": 2681
+   }
+  ],
+  "terms": [
+   {
+    "term": "Physics ML",
+    "zh": "物理机器学习",
+    "def": "用AI模型替代方程数值求解，大幅加速物理模拟"
+   },
+   {
+    "term": "Omniverse",
+    "zh": "Omniverse",
+    "def": "NVIDIA的3D虚拟世界协作与仿真平台"
+   },
+   {
+    "term": "USD (Universal Scene Description)",
+    "zh": "通用场景描述",
+    "def": "Omniverse的底层3D场景协议，相当于3D世界的HTML"
+   },
+   {
+    "term": "Triton Inference Server",
+    "zh": "Triton推理服务器",
+    "def": "NVIDIA统一处理深度学习与传统机器学习模型的推理引擎"
+   },
+   {
+    "term": "Clara Holoscan",
+    "zh": "Clara Holoscan",
+    "def": "NVIDIA的软件定义可编程医疗影像设备平台"
+   },
+   {
+    "term": "Orin",
+    "zh": "Orin芯片",
+    "def": "NVIDIA面向机器人与自动驾驶的边缘计算芯片"
+   }
+  ],
+  "who": "关注英伟达全栈布局的AI infra从业者、投资人，以及做机器人、自动驾驶或医疗影像设备的工程师。",
+  "skip": "9:25-14:32（BMW工厂演示）和54:15-59:34（奔驰自动驾驶路测演示）字幕录制失败只剩重复的Thank you，可直接跳过。",
+  "tags": [
+   "算力基础设施",
+   "大语言模型推理",
+   "气候模拟",
+   "机器人",
+   "自动驾驶",
+   "数字孪生"
+  ],
+  "quality": {
+   "transcript_source": "asr",
+   "transcript_detail": "local:whisper-large-v3-turbo",
+   "words": 7418,
+   "wpm": 115.7,
+   "timed": true,
+   "verified_quotes": 7,
+   "grounded_facts": 6,
+   "points": 8,
+   "pruned": 4,
+   "approx_timestamps": false
+  }
+ },
+ "generated": "2026-12-02T01:31:33Z",
+ "triage": {
+  "score": 7.0,
+  "why": "讲清了物理ML、图神经网络、合成数据等技术原理和背景。多个案例说明为什么设计这样做。但内容宽泛不深，宣传性明显。",
+  "kind": "宣传",
+  "basis": "captions",
+  "rubric": "665d642c2b"
+ },
+ "review": {
+  "score": 8.0,
+  "dims": {
+   "density": 8,
+   "faithful": 9,
+   "selection": 8,
+   "concrete": 8,
+   "chinese": 9
+  },
+  "verdict": "上站",
+  "why": "信息密度高、数字准确、逻辑清晰。每条要点都是具体的判断或机制加数字。唯一小缺憾是Maxine虚拟形象和Riva语音AI的产品线分量未充分体现，但不影响核心价值。",
+  "worst": "",
+  "model": "haiku",
+  "evidence": "full",
+  "rubric": "33dcd8b985"
+ },
+ "model": "claude-cli:sonnet"
+}

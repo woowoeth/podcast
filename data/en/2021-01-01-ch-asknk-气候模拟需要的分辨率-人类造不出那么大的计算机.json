@@ -1,0 +1,135 @@
+{
+ "slug": "2021-01-01-ch-asknk-气候模拟需要的分辨率-人类造不出那么大的计算机",
+ "of": "ch-asknk-ff62d280cb",
+ "source_lang": "en",
+ "title": "Climate simulation's needed resolution—humans cannot build computers for it",
+ "dek": "Long-term climate prediction requires 10 to 100,000 times higher simulation resolution than weather forecasting, exceeding the scale of computers humans can build; NVIDIA's solution is not more hardware, but using AI physics models to accelerate simulation 100,000-fold.",
+ "why": "This is a dense product presentation covering drug discovery, climate simulation, large model inference, and robotics stacks, with nearly every segment packed with concrete numbers—primary source material for understanding NVIDIA's full-stack strategy.",
+ "who": "AI infrastructure practitioners tracking NVIDIA's full-stack strategy, investors, and engineers building robots, autonomous vehicles, or medical imaging devices.",
+ "skip": "9:25-14:32 (BMW factory demo) and 54:15-59:34 (Mercedes-Benz autonomous driving road test demo)—subtitle failed, only repeated ‘Thank you’ remains, skip.",
+ "tags": [
+  "Compute infrastructure",
+  "LLM inference",
+  "Climate simulation",
+  "Robotics",
+  "Autonomous driving",
+  "Digital twins"
+ ],
+ "points": [
+  {
+   "h": "Graph neural networks replace quantum mechanics in drug screening",
+   "body": "NVIDIA and Caltech created OrbNet, using graph neural networks to replace expensive quantum mechanics calculations in predicting molecular forces—effectively approximating the Schrödinger equation via machine learning. The demonstration case: chemical reaction simulation between Hsp90 protein and candidate drugs, a ‘rare event’ that requires quantum methods and free energy calculations electrostatic simulation cannot solve. With OrbNet, this simulation takes 3 hours on a single GPU; without Physics ML, the same simulation requires over 3 months."
+  },
+  {
+   "h": "Long-term climate prediction needs computing power nobody can build",
+   "body": "Long-term climate prediction is fundamentally harder than weather forecasting. Weather modeling focuses mainly on atmospheric physics, validated within days using observations. Climate prediction must simultaneously model atmosphere, ocean, glaciers, land, and human activity interactions, and requires 1-10 meter resolution to capture low-altitude cloud effects reflecting sunlight—10 to 100,000 times higher resolution than current weather simulation. This scale of computer cannot be built through conventional engineering; it requires a computational breakthrough. NVIDIA's answer: the Modulus framework, which trains AI models on physics laws plus observational data. These models run 1,000 to 100,000 times faster than traditional simulations. Training on 128 A100 GPUs for 4 hours produces a model capable of predicting hurricane paths at 30-kilometer resolution, with 7-day forecasts requiring only 0.25 seconds."
+  },
+  {
+   "h": "Training hundred-billion-parameter models requires purpose-built supercomputer infrastructure",
+   "body": "Nemo Megatron is NVIDIA's training framework designed to enable hundred-billion to 10-trillion parameter speech and language models to achieve full compute utilization on massive systems. NVIDIA researchers trained GPT-3 on a 500-node Selene DGX SuperPod in 11 days. In partnership with Microsoft, they trained the 530-billion-parameter Megatron-Turing NLG in 6 weeks. As model scale grows, inference becomes the next bottleneck—addressed in the following point."
+  },
+  {
+   "h": "Models exceeding single-GPU capacity force distributed inference architecture",
+   "body": "Larger model size creates harder inference problems. GPT-3 at 175 billion parameters requires at least 350GB of VRAM. Megatron at 530 billion requires over 1TB—exceeding any single GPU's memory. Running Megatron 530B inference on a dual-socket Xeon Platinum CPU server takes over one minute, making it impractical for most applications. NVIDIA's solution: the world's first distributed inference engine. Triton now handles inference across multiple GPUs and nodes. GPT-3 easily fits in a single 8-GPU server. Megatron 530B distributes across two DGX systems, with inference time compressed from over one minute to 0.5 seconds."
+  },
+  {
+   "h": "Medical devices will follow automotive industry toward software-defined hardware",
+   "body": "Jensen compares the $200 billion medical device industry to the automotive sector before software-defined transformation: AI will redesign algorithms, edge computing will reinvent hardware, and the business model will shift from selling instruments to licensing software services. Clara Holoscan, released as a software-defined programmable imaging platform, pairs unified compute framework (UCF) with the Orin chip—capable of handling an entire robotics pipeline (sensors, physics, AI, imaging, graphics) on a single chip. Orin features 12 ARM CPUs, 5.2 trillion FP32 operations, 250 TOPS AI acceleration, and I/O bandwidth approaching 1 petabit per second."
+  },
+  {
+   "h": "Isaac gained 700 partners and joined open-source robotics",
+   "body": "NVIDIA's Isaac robotics ecosystem grew 5-fold over four years to encompass 700+ partner companies. NVIDIA opened Isaac to the broader robotics community by integrating it with ROS (Robot Operating System), which has 700,000 developers. Isaac runtime now functions as a node within the ROS framework, delivering 10-fold speedups in object detection, segmentation, 3D pose estimation, and visual odometry—with no code changes required from ROS developers. For training data, Isaac Sim's Replicator addresses a critical challenge: robots operate in far more randomness than self-driving cars (no road lines, constant physical interaction)—manually collecting and annotating data is nearly impossible. Replicator uses domain randomization to automatically generate and label synthetic data."
+  },
+  {
+   "h": "Most 2024 electric vehicles will have practical autonomous driving",
+   "body": "Jensen offered a specific timeline: by 2024, the vast majority of new electric vehicles will possess ‘substantial autonomous driving capability’. This prediction rests on Hyperion 8—a sensor architecture consisting of 12 cameras, 9 radars, 12 ultrasonic sensors, and 1 forward-facing lidar, processed by two Orin chips. This sensor and compute stack is precisely what 2024 vehicles will deploy; development kits are available today. Using Replicator-generated synthetic data, AI labeling tools and perception models can be trained before the actual Hyperion 8 vehicles roll out and real-world data collection begins."
+  },
+  {
+   "h": "NVIDIA is building a digital twin of Earth",
+   "body": "NVIDIA announced a new supercomputer codenamed Earth-2 (E2), matching the previous flagship Cambridge-1 (C1). Earth-2 is a digital twin of Earth: AI physics models trained with Modulus run continuously within Omniverse at 1-million-fold speedup to predict climate changes. Jensen's framing: every technology unveiled that day—Physics ML, graph neural networks, large language models, Omniverse, Triton, unified compute framework—each is essential to making Earth-2 possible."
+  }
+ ],
+ "terms": [
+  {
+   "term": "Physics ML",
+   "def": "AI models replacing equation solvers to dramatically accelerate physical simulations."
+  },
+  {
+   "term": "Omniverse",
+   "def": "NVIDIA's 3D virtual world platform for collaboration and physics simulation."
+  },
+  {
+   "term": "USD (Universal Scene Description)",
+   "def": "The 3D scene protocol underlying Omniverse, akin to HTML for 3D worlds."
+  },
+  {
+   "term": "Triton Inference Server",
+   "def": "NVIDIA's unified inference engine for deep learning and traditional machine learning models."
+  },
+  {
+   "term": "Clara Holoscan",
+   "def": "NVIDIA's software-defined programmable medical imaging platform."
+  },
+  {
+   "term": "Orin",
+   "def": "NVIDIA's edge-computing chip for robotics and autonomous vehicles."
+  }
+ ],
+ "facts": [
+  {
+   "k": "OrbNet drug simulation time",
+   "v": "3 hours on 1 GPU (3+ months without Physics ML)"
+  },
+  {
+   "k": "Climate AI model training",
+   "v": "128 A100 GPUs for 4 hours"
+  },
+  {
+   "k": "GPT-3 training",
+   "v": "500-node Selene DGX SuperPod, 11 days"
+  },
+  {
+   "k": "Megatron-Turing NLG",
+   "v": "530 billion parameters, 6 weeks with Microsoft"
+  },
+  {
+   "k": "Medical device industry",
+   "v": "$200 billion"
+  },
+  {
+   "k": "Isaac ecosystem",
+   "v": "700+ partners, 5x growth in 4 years"
+  }
+ ],
+ "quotes": [
+  {
+   "text": "This simulation took three hours on one GPU. Without the OrbNet Physics ML, it would have taken over three months.",
+   "translated": false
+  },
+  {
+   "text": "There are no computers big enough that we can build. We need a computer science breakthrough.",
+   "translated": false
+  },
+  {
+   "text": "We will buy and own 3D things, like we buy 2D songs and books today.",
+   "translated": false
+  },
+  {
+   "text": "GPT-3 with 175 billion parameters needs at least 350 gigabytes of memory.",
+   "translated": false
+  },
+  {
+   "text": "AI is a new way to write software. And inference is running the software written by AI.",
+   "translated": false
+  },
+  {
+   "text": "Years after purchase, our chips keep getting faster and better. The more you buy, the more you save.",
+   "translated": false
+  },
+  {
+   "text": "The greatest are those who are kind to others.",
+   "translated": false
+  }
+ ],
+ "model": "claude-cli:sonnet"
+}
