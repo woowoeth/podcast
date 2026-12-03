@@ -1,0 +1,231 @@
+{
+ "id": "ch-tesla-4983daec88",
+ "slug": "2022-01-01-ch-tesla-特斯拉做机器人要赢的不是技术-是能不能造出百万台",
+ "fingerprint": "26591082611427c3",
+ "source_id": "ch-tesla",
+ "source": "Tesla",
+ "source_zh": "Tesla",
+ "cat": "ai",
+ "cat_by": "episode",
+ "cat_why": "模型选择、自研芯片、数据标注优化等技术细节是核心",
+ "tier": 3,
+ "lang": "en",
+ "title_original": "Tesla AI Day 2022",
+ "published": "2022-01-01T12:00:00Z",
+ "duration": 12180,
+ "audio": "",
+ "link": "https://www.youtube.com/watch?v=ODSJsviD_SU",
+ "image": "https://i.ytimg.com/vi/ODSJsviD_SU/maxresdefault.jpg",
+ "youtube_id": "ODSJsviD_SU",
+ "video_len": 12180,
+ "transcript_url": "https://www.youtube.com/watch?v=ODSJsviD_SU",
+ "digest": {
+  "title": "特斯拉做机器人要赢的不是技术，是能不能造出百万台",
+  "dek": "其他人形机器人公司追求单次演示的完美，Tesla从设计之初就要求能大规模低成本制造，最终产量瞄准百万台级别，这个制造假设的差异才是Optimus真正的分水岭。",
+  "why": "三小时里穿插了大量硬件演示和现场走流程环节，信息密度不均，但FSD感知规划、数据标注、Dojo架构这几段技术细节是全场最硬的内容，值得耐心听完。",
+  "points": [
+   {
+    "t": 1362,
+    "h": "Optimus 为量产设计，不为单次炫技",
+    "body": "其他人形机器人项目追求单个演示的极致表现，Tesla一开始就把Optimus设计成可大规模低成本制造的产品，目标是把成本做到远低于一辆车，最终产量可能达到百万台级别。这个选择把机器人从实验室展示品变成了可以规模化商业化的产品，判断的分水岭不在运动能力强弱，而在制造假设。这个潜力被形容为「very few people appreciated」——市场还没意识到这条路线的意义。",
+    "spk": ""
+   },
+   {
+    "t": 3510,
+    "h": "75000个模型里只有281个能上车",
+    "body": "FSD Beta用户一年内从2000扩张到160000，同期Tesla训练了75000个神经网络模型，平均每8分钟产出一个，但最终只有281个被部署到生产车辆。这个281/75000的比例不是失败率，而是说明当模型工厂规模化运转后，筛选标准极其严苛——绝大多数迭代带来的改进都微不足道，只有最顶尖的那一小撮才值得真正上车。",
+    "spk": "Ashok"
+   },
+   {
+    "t": 3633,
+    "h": "占用网络：先问有没有东西，再问是什么",
+    "body": "FSD把8个摄像头的画面统一转换成3D体素化表示，这套occupancy network预测的是「这个位置是否被占用」，而不是传统物体检测那样先识别类别。这样做更稳健，也能预测被遮挡物体的运动轨迹。这个网络用14亿帧数据训练，已经在所有装有FSD计算机的车上每10毫秒运行一次。Tesla认为这种体积占用预测会成为计算机视觉的未来方向，而不只是自动驾驶的专用技巧。",
+    "spk": "Phil"
+   },
+   {
+    "t": 6042,
+    "h": "标注从500万小时压到12小时的秘密",
+    "body": "Tesla用多车道视觉里程计重建方案做自动标注：先恢复高精度轨迹（漂移率仅1.3厘米/米），再做多trip对齐重建，最后批量自动标注。这套流程把原本需要500万小时人工标注的工作，压缩到集群上12小时标注1万条trip。更关键的是，每条新trip只需30分钟就能完成自动标注，不用重建所有历史数据，这才是让整个流程真正可扩展的关键。",
+    "spk": "Yegan Zhang"
+   },
+   {
+    "t": 7097,
+    "h": "Dojo放弃DRAM，赌一种更激进的架构",
+    "body": "Dojo芯片没有用常规的DRAM，而是选择了容量小但带宽更高、延迟更低的SRAM，让算术单元能高效率运行。这个选择带来一连串连锁后果：没有虚拟内存、没有中断，编译器要负责所有调度工作，训练方式也必须用model parallelism而不是常见的data parallelism。整套系统架构因此变得和现有任何机器都不一样，是一次更激进的赌注。",
+    "spk": "Pete Bannon & Ganesh Renkid"
+   },
+   {
+    "t": 7594,
+    "h": "芯片越集成，越容易被自己震裂",
+    "body": "Dojo在大功率工作负载下，单个tile上的部分die会间歇性失败。排查发现根源是功率模块的压电效应引起MEMS振荡器共振，进而导致裂纹——正常设计会让时钟芯片远离功率电路，但Dojo的超高集成度把它们硬塞在了一起。团队最终用软端盖减振、改用低Q因子MEMS、调整开关频率来解决。这个案例说明极致集成度不是纯粹的工程优势，它会把材料物理层面的脆弱性直接暴露出来。",
+    "spk": "Bill Chang"
+   },
+   {
+    "t": 8909,
+    "h": "手部用腱驱动，赌的是制造而非性能",
+    "body": "Optimus的手没有选更强的连杆系统，而是用金属绳缆做腱驱动——理由不是性能更好，而是「part reduction」：零件更少，大规模制造时更经济。腱驱动还带来反间隙特性，能消除手指间的卡顿；弹簧被动扩展让手指只需一组执行器主动闭合，省掉了双执行器的复杂设计。团队也坦承这套方案不是最终形态，后续会有二代、三代手，甚至可能大幅改架构，眼下只是为了尽快批量造出来。",
+    "spk": ""
+   },
+   {
+    "t": 10169,
+    "h": "AGI的数据来自真实世界，不是互联网",
+    "body": "Elon认为AGI是自动驾驶和人形机器人能力涌现出来的产物，而Tesla拥有这个涌现所需的关键条件：数百万辆车和未来的人形机器人持续产生来自真实世界的视频和音频数据，这是互联网无法提供的——互联网能提供被扫描、被整理过的内容，却给不出「millions or hundreds of millions of cameras in the real world」那种第一视角的真实世界数据流。这个数据来源被认为是其他AI能力的根基。",
+    "spk": ""
+   }
+  ],
+  "quotes": [
+   {
+    "t": 1422,
+    "spk": "Elon",
+    "raw": "Whereas Optimus is designed to be an extremely capable robot, but made in very high volume, probably ultimately millions of units. And it is expected to cost much less than a car.",
+    "zh": "而Optimus被设计成极其强大的机器人，但要大规模制造，最终可能达到数百万台，预计成本会远低于一辆车。"
+   },
+   {
+    "t": 2894,
+    "spk": "Milan",
+    "raw": "If you think about it, we're just moving from a robot on wheels to a robot on legs. So some of those components are pretty similar and some other require more heavy lifting.",
+    "zh": "说到底我们就是把轮子上的机器人变成腿上的机器人。有些部件非常相似，另一些则需要更多重活。"
+   },
+   {
+    "t": 5543,
+    "spk": "John Emmons",
+    "raw": "language just offers a really nice framework for getting a sample from a posterior",
+    "zh": "语言提供了一个很好的框架，可以从后验分布里采样。"
+   },
+   {
+    "t": 6908,
+    "spk": "Kate Park",
+    "raw": "at Tesla, it's very much the opposite. We see time and time and again that data is one of the best, if not the most deterministic lever to solving these interventions",
+    "zh": "在Tesla，情况恰恰相反。我们一次又一次看到，数据是解决这些干预问题最好的、如果不是最具决定性的杠杆。"
+   },
+   {
+    "t": 8909,
+    "spk": "",
+    "raw": "One of the advantages of these cables is that it's very good for part reduction. We do want to make a lot of these hands. So having a bunch of parts, a bunch of small linkages ends up being, you know, a problem when you're making a lot of something.",
+    "zh": "这些绳缆的一个优势在于非常有利于减少零件数量。我们确实想大批量生产这些手，所以一堆零件、一堆小连杆，在大规模制造时反而会变成问题。"
+   },
+   {
+    "t": 9034,
+    "spk": "",
+    "raw": "We're trying to follow the goal of fastest path to a useful robot that can be made at volume",
+    "zh": "我们遵循的目标是：用最快的路径造出一款能够大批量制造的、有用的机器人。"
+   },
+   {
+    "t": 11796,
+    "spk": "",
+    "raw": "At the point at which we believe that adding autonomy reduces injury and death, I think you have a moral obligation to deploy it even though you are going to get sued and blamed by a lot of people",
+    "zh": "一旦我们认定增加自动驾驶能减少伤害和死亡，我认为你就有道德义务去部署它，尽管很多人会因此起诉你、指责你。"
+   }
+  ],
+  "facts": [
+   {
+    "k": "FSD Beta用户数一年增长",
+    "v": "2000 → 160000",
+    "t": 3510
+   },
+   {
+    "k": "年度训练模型数 vs 实际部署数",
+    "v": "75000 → 281",
+    "t": 3573
+   },
+   {
+    "k": "GPU集群规模",
+    "v": "14000（训练10000、标注4000）",
+    "t": 4809
+   },
+   {
+    "k": "Occupancy Network训练数据量",
+    "v": "14亿帧",
+    "t": 4747
+   },
+   {
+    "k": "模拟场景生成加速",
+    "v": "1000倍（2周 → 5分钟）",
+    "t": 6482
+   },
+   {
+    "k": "Vehicle movement信号迭代次数",
+    "v": "5次",
+    "t": 6970
+   },
+   {
+    "k": "Optimus交付预期",
+    "v": "3-5年",
+    "t": 10861
+   }
+  ],
+  "terms": [
+   {
+    "term": "occupancy network",
+    "zh": "占用网络",
+    "def": "预测空间位置是否被占用，而非识别物体类别的3D感知网络"
+   },
+   {
+    "term": "interaction search",
+    "zh": "交互式搜索",
+    "def": "考虑多方车辆行人意图、联合规划轨迹的算法"
+   },
+   {
+    "term": "VIP sets",
+    "zh": "验证失败集",
+    "def": "针对历史失败场景专门构建、持续累积的回归测试集"
+   },
+   {
+    "term": "tendon drive",
+    "zh": "腱驱动",
+    "def": "用绳缆代替连杆传动的机械手驱动方式，利于减少零件数量"
+   },
+   {
+    "term": "model parallelism",
+    "zh": "模型并行",
+    "def": "把同一个模型切分到多颗芯片上协同计算，而非复制整个模型分摊数据"
+   }
+  ],
+  "who": "适合关注具身智能、自动驾驶感知系统、自研AI芯片架构的工程师和投资人，想了解Tesla如何把同一套AI系统复用到车和机器人上。",
+  "skip": "开场和中段机器人现场走路、挥手、浇水的舞台演示环节信息密度低，可以跳过直接听后面的FSD感知规划和Dojo架构部分。",
+  "tags": [
+   "具身智能",
+   "自动驾驶",
+   "自研芯片",
+   "数据标注",
+   "机器人制造"
+  ],
+  "quality": {
+   "transcript_source": "asr",
+   "transcript_detail": "local:whisper-large-v3-turbo",
+   "words": 29498,
+   "wpm": 145.3,
+   "timed": true,
+   "verified_quotes": 7,
+   "grounded_facts": 7,
+   "points": 8,
+   "pruned": 2,
+   "approx_timestamps": false
+  }
+ },
+ "generated": "2026-12-03T00:02:45Z",
+ "triage": {
+  "score": 8.0,
+  "why": "大量讲解自动标注机器、轨迹优化、腱驱动系统等技术原理与工程选择；给出具体性能指标；有实际部署考虑。宣传成分不占主导。",
+  "kind": "机制拆解",
+  "basis": "captions",
+  "rubric": "665d642c2b"
+ },
+ "review": {
+  "score": 8.0,
+  "dims": {
+   "density": 8,
+   "faithful": 8,
+   "selection": 8,
+   "concrete": 9,
+   "chinese": 8
+  },
+  "verdict": "上站",
+  "why": "信息密度高，抓住核心判断与机制，数字具体，硬判断可反驳。有轻微立场混淆但不影响。",
+  "worst": "占用网络部分：「Tesla认为这种体积占用预测会成为计算机视觉的未来方向」——原文Ashok明确说「I personally think」，不应直接转为企业立场。",
+  "model": "haiku",
+  "evidence": "full",
+  "rubric": "33dcd8b985"
+ },
+ "model": "claude-cli:sonnet"
+}

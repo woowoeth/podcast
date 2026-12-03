@@ -1,0 +1,134 @@
+{
+ "slug": "2022-01-01-ch-tesla-特斯拉做机器人要赢的不是技术-是能不能造出百万台",
+ "of": "ch-tesla-4983daec88",
+ "source_lang": "en",
+ "title": "Tesla's robot wins on manufacturing scale, not on technology alone",
+ "dek": "Other humanoid robot companies chase perfect single demonstrations; Tesla required mass production at low cost from the start, targeting a million units. This difference in manufacturing assumptions is Optimus's true watershed moment.",
+ "why": "Three hours interleave extensive hardware demonstrations and live walkthroughs with uneven information density, but segments on FSD perception planning, data annotation, and Dojo architecture contain the session's densest technical material and merit patient listening.",
+ "who": "For engineers and investors following embodied AI, autonomous driving perception systems, and custom AI chip architecture—those who want to understand how Tesla reuses the same AI system across vehicles and robots.",
+ "skip": "Opening and mid-section robot demonstrations (walking, waving, watering) have low information density and can be skipped; jump directly to FSD perception planning and Dojo architecture.",
+ "tags": [
+  "Embodied AI",
+  "Autonomous Driving",
+  "Custom AI Chips",
+  "Data Annotation",
+  "Robot Manufacturing"
+ ],
+ "points": [
+  {
+   "h": "Optimus designed for mass production, not single-demo polish",
+   "body": "While other humanoid robot projects chase perfection in isolated demonstrations, Tesla designed Optimus for mass-scale, low-cost manufacturing from day one, targeting eventual production volumes in the millions. This choice transforms the robot from a lab showcase into a commercially scalable product. The dividing line isn't movement capability but manufacturing assumptions. Market participants haven't yet appreciated what this design philosophy means—‘very few people appreciated’ this direction."
+  },
+  {
+   "h": "Only the top metrics survive production's filtering gauntlet",
+   "body": "FSD Beta expanded from 2000 to 160000 users in one year. Over the same period, Tesla trained 75000 neural network models—averaging one every 8 minutes—yet deployed just 281 to production vehicles. This 281/75000 ratio isn't failure; it's evidence of ruthless selection standards once a model factory reaches scale. Most iterations yield imperceptible improvements. Only the highest-performing handful merit real-world deployment."
+  },
+  {
+   "h": "Whether space is occupied matters more than object identity",
+   "body": "FSD unifies eight camera feeds into a single 3D voxelized representation. The occupancy network predicts ‘this location is occupied’ rather than what object occupies it, as traditional detection would. This approach proves more robust and can predict the motion of occluded objects. Trained on 1.4 billion frames, it already runs on every FSD computer every 10 milliseconds. Tesla believes volumetric occupancy prediction will become computer vision's mainstream, not just an autonomous-driving specialty."
+  },
+  {
+   "h": "Visual odometry scales annotation from millions of hours to hours",
+   "body": "Tesla's multi-frame visual odometry approach—recovering high-precision trajectories (1.3 cm/m drift), aligning multi-trip reconstructions, then batch-annotating—compressed work originally requiring 5 million hours of human labeling to 12 hours on a cluster. The key to true scalability: each new trip needs only 30 minutes of automatic annotation, without reconstructing all prior data. This eliminates the bottleneck that plagued previous approaches."
+  },
+  {
+   "h": "SRAM over DRAM cascades through every architectural layer",
+   "body": "Dojo chose high-bandwidth, low-latency SRAM over conventional DRAM, letting arithmetic units run efficiently. But this triggered a chain of consequences: no virtual memory, no interrupts, the compiler handles all scheduling, and training requires model parallelism instead of the standard data parallelism. The entire system architecture diverges from every existing machine. It's a more radical bet than the conventional path would allow."
+  },
+  {
+   "h": "Extreme integration exposes material fragility through component resonance",
+   "body": "Under high-power workloads, some dies on individual Dojo tiles failed intermittently. Investigation revealed the root cause: piezoelectric effects in power modules triggered MEMS oscillator resonance, creating cracks. Normal design separates clocks from power circuits; Dojo's density forced them together. The team resolved this through vibration damping in soft endcaps, low-Q MEMS devices, and switching frequency adjustment. Maximal integration isn't pure engineering gain—it exposes material brittleness at the physics level."
+  },
+  {
+   "h": "Cable drives trade mechanical elegance for manufacturing simplicity",
+   "body": "Optimus's hand uses rope-cable tendon drive rather than more powerful linkage systems. The choice wasn't driven by superior performance but by part reduction: fewer components means lower unit costs at scale. Tendon drive also provides anti-backlash characteristics that eliminate finger jitter; passive spring extension means only one actuator group closes fingers, eliminating dual-actuator complexity. The team acknowledges this isn't the final form—second and third generation hands will iterate, possibly with radically different architecture—but current design prioritizes rapid mass production."
+  },
+  {
+   "h": "AGI emerges from embedded cameras, not curated internet content",
+   "body": "Elon frames AGI as an emergent property of autonomous driving and humanoid robotics. Tesla possesses the prerequisites for this emergence: millions of vehicles and future humanoid robots continuously generating real-world video and audio data. The internet supplies curated, scanned content; Tesla's fleet supplies ‘millions or hundreds of millions of cameras in the real world’—first-person data streams the internet simply cannot provide. This real-world data source underwrites all downstream AI capability."
+  }
+ ],
+ "terms": [
+  {
+   "term": "occupancy network",
+   "def": "3D perception network predicting whether spatial locations are occupied rather than identifying object categories."
+  },
+  {
+   "term": "interaction search",
+   "def": "Planning algorithm that considers multiple vehicles' and pedestrians' intentions for joint trajectory planning."
+  },
+  {
+   "term": "VIP sets",
+   "def": "Regression test sets built from historical failure scenarios and continuously accumulated."
+  },
+  {
+   "term": "tendon drive",
+   "def": "Rope-cable-based actuation for robot hands that reduces parts and eliminates backlash."
+  },
+  {
+   "term": "model parallelism",
+   "def": "Distributing a single model across multiple chips for cooperative computation instead of data parallelism."
+  }
+ ],
+ "facts": [
+  {
+   "k": "FSD Beta user growth (1 year)",
+   "v": "2000 to 160000"
+  },
+  {
+   "k": "Annual models trained vs. deployed",
+   "v": "75000 to 281"
+  },
+  {
+   "k": "GPU cluster size",
+   "v": "14000 (10000 training, 4000 annotation)"
+  },
+  {
+   "k": "Occupancy network training data",
+   "v": "1.4 billion frames"
+  },
+  {
+   "k": "Simulation scenario generation speedup",
+   "v": "1000x (2 weeks → 5 minutes)"
+  },
+  {
+   "k": "Vehicle movement signal iterations",
+   "v": "5"
+  },
+  {
+   "k": "Optimus delivery timeframe",
+   "v": "3-5 years"
+  }
+ ],
+ "quotes": [
+  {
+   "text": "Whereas Optimus is designed to be an extremely capable robot, but made in very high volume, probably ultimately millions of units. And it is expected to cost much less than a car.",
+   "translated": false
+  },
+  {
+   "text": "If you think about it, we're just moving from a robot on wheels to a robot on legs. So some of those components are pretty similar and some other require more heavy lifting.",
+   "translated": false
+  },
+  {
+   "text": "language just offers a really nice framework for getting a sample from a posterior",
+   "translated": false
+  },
+  {
+   "text": "at Tesla, it's very much the opposite. We see time and time and again that data is one of the best, if not the most deterministic lever to solving these interventions",
+   "translated": false
+  },
+  {
+   "text": "One of the advantages of these cables is that it's very good for part reduction. We do want to make a lot of these hands. So having a bunch of parts, a bunch of small linkages ends up being, you know, a problem when you're making a lot of something.",
+   "translated": false
+  },
+  {
+   "text": "We're trying to follow the goal of fastest path to a useful robot that can be made at volume",
+   "translated": false
+  },
+  {
+   "text": "At the point at which we believe that adding autonomy reduces injury and death, I think you have a moral obligation to deploy it even though you are going to get sued and blamed by a lot of people",
+   "translated": false
+  }
+ ],
+ "model": "claude-cli:sonnet"
+}
