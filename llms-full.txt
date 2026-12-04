@@ -1,6 +1,6 @@
 # 原声 — 世界太吵，来原声听播客
 
-2063 entries. Source: https://ourword.ai/podcast/ · Generated from the sources listed in https://ourword.ai/podcast/llms.txt
+2066 entries. Source: https://ourword.ai/podcast/ · Generated from the sources listed in https://ourword.ai/podcast/llms.txt
 
 ==============================================================================
 
@@ -73,6 +73,81 @@
 谁该听 / who: 适合做内容/教育平台产品、做AI生成内容创业、或关心AI写作与原创性边界的人
 可跳过 / skip: 20:59-23:01关于个人AI网红实验和直播电商趣闻的部分信息密度较低，可以跳过。
 标签 / tags: AI检测, 内容真实性, 教育科技, 创作者经济, 平台激励, AI写作
+
+==============================================================================
+
+## Oxide 放弃智能网卡，自己用 FPGA 手搓网卡摆脱黑盒
+
+- URL: https://ourword.ai/podcast/p/2026-12-03-oxideandfriend-oxide-放弃智能网卡-自己用-fpga-手搓网卡摆脱黑盒/
+- 节目 / show: Oxide and Friends (https://ourword.ai/podcast/s/oxideandfriend/)
+- 原集标题 / original episode: People Who Are Really Serious About Packets Should Make Their Own NICs
+- 发布 / published: 2026-12-03 · 时长 / duration: 1:40:42
+- 文稿来源 / transcript: 官方逐字稿 · 18218 words · timestamps are exact
+- 校验 / verification: 7 quotes matched verbatim, 6 numbers traced to the transcript, review score 8/10
+
+**固定功能网卡和可编程 DPU 都存在厂商不公开固件、指令集不透明的问题，Oxide 转而用 AMD Versal FPGA 自研网卡 Redhawk，把数据路径和操作系统驱动端到端全部自己掌控。**
+
+为什么听 / why: 硬核网络硬件工程访谈，适合关心芯片级自主可控、FPGA 工具链和操作系统-硬件协同设计的工程师，娱乐化开场较长可跳过。
+
+### 核心论点 / points
+
+[10:20] (Ry Goodfellow) **「天启四骑士」网卡都是黑盒** — Oxide 最初选型时把候选固定功能网卡戏称为「天启四骑士」，最终选了 Chelsio T6 深度合作，但即便如此也拿不到固件，遇到 ring 停止收发这类问题时只能靠和厂商的支持工单去猜，没有自主排查的能力。T7 芯片本该是下一代方案，但上市时间线对不上，逼得团队重新评估整个赛道。
+
+[18:30] (Ry Goodfellow) **DPU 比固定功能网卡更难理解，不是更灵活** — SmartNIC 这个名字正在消亡，取而代之的是 Pensando、Intel IPU、AWS Nitro 之类的 DPU，它们大多可编程，但微架构、指令集、编译器保证全都不透明。Ry 的判断是：固定功能芯片至少行为有限、可推理；一旦引入可编程数据面，复杂度呈指数上升，而这些厂商既不公开细节，客户也拿不到审计所需的理解深度，安全模型上形成巨大漏洞。
+
+[33:40] (Ry Goodfellow) **35瓦功耗预算逼出FPGA这条路** — 团队原本和AMD接触是想把FPGA当加速器用，结果Robert Mustacchi无意中发现Versal系列FPGA能以约35瓦功耗配置出200G的Certes硬核收发器，比老一代Xilinx Alveo FPGA（22纳米，2x100G就要两百多瓦）省电得多。实际工程预算定在约70瓦，秘诀是把FPGA自带的ARM Cortex子系统直接置于reset状态、永不启动，从功耗里整个扣除。
+
+[1:04:00] (Ry Goodfellow) **造了一门叫H-Tickle的类型化配置语言** — 配置AMD这些IP核（光是以太网IP就有约8000个可调参数）的官方接口是Tcl/tickle，而且文档只是教你用GUI点出配置、GUI再吐出tickle脚本——完全没有代码评审的空间。团队逆向出tickle接口后，做了一个类似TypeScript之于JavaScript的类型化版本「H-Tickle」，配上语言服务器，几秒钟就能发现配置错误，而不是等FPGA综合跑一两个小时后才发现一个字符串拼错了。
+
+[1:33:00] (Ry Goodfellow) **Ethernet一上来就通，PCIe和预编码才是真磨人** — 用环回线测试以太网链路几乎立刻就通了，真正的坑在别处：两条PCIe x8链路各自单独能起来，但同时起来会失败，目前靠VHDL里写的时序逻辑强制错峰复位来绕过，根因还未查清。另一个坑是接入Tofino交换机时对端全是乱码，查了半天发现是以太网的「预编码」(precoding)协商不一致——NVIDIA网卡默认关闭预编码而Tofino默认开启，双方不一致，比特就完全对不上。
+
+[1:38:20] (Ry Goodfellow) **目标不是网卡跑多快，是让客户问不出这个问题** — demo里常见的「网卡能跑线速」是个廉价把戏，因为那种测试往往只测到网卡本身而不进虚拟机。Oxide因为同时拥有操作系统、驱动、FPGA和DMA引擎，可以端到端设计，让200/400/800G的带宽承诺一路兑现到客户真正消费带宽的地方——虚拟机内部，彻底改变「你们网络多快」这个对话本身。
+
+[1:40:05] (Ry Goodfellow) **可编程交换芯片把「见鬼的硬件bug」变得可调试** — Ry把Tofino可编程交换芯片和假想中换成固定功能ASIC的平台做对比：固定功能芯片出了诡异问题只能干瞪眼，而Tofino可以用动态追踪等手段真正深入排查，这种可编程性和指令集架构能让团队构建在固定功能平台上根本做不到的东西，这正是支撑团队继续啃FPGA网卡这块硬骨头的动力来源。
+
+### 原话 / verbatim quotes
+
+[18:34] Ry Goodfellow: "Yeah, I think the name SmartNIX is certainly sunsetting. The line of technology, I don't think, is sunsetting"
+    译 / zh: 我觉得SmartNIC这个名字肯定在消亡，但我不认为这条技术路线本身在消亡
+
+[22:50] Ry Goodfellow: "it's almost even a worse situation for us to be in from a comprehensibility perspective because there's so much more complexity"
+    译 / zh: 从可理解性的角度看，这对我们来说几乎是个更糟糕的处境，因为复杂度要高得多
+
+[35:50] Ry Goodfellow: "Robert was not thrilled about that number but he also was like you know what it might be worth it like to escape the apocalypse"
+    译 / zh: Robert对这个数字不太满意，但他也说，你知道吗，为了逃离天启四骑士，这可能值得
+
+[1:00:10] Ry Goodfellow: "The documentation that the vendors provide for configuring this IP is not actually the tickle interface that you actually use. It's like PDFs that instruct you how to use a GUI"
+    译 / zh: 厂商提供的配置这个IP的文档，根本不是你实际要用的tickle接口，而是教你怎么用GUI的PDF
+
+[1:34:40] Ry Goodfellow: "everything we were sending to the Tofino, like it was just looking at like just like scrambled nonsense. Like what the hell are you sending me?"
+    译 / zh: 我们发给Tofino的所有东西，看起来就是一堆乱码。你他妈到底在给我发什么
+
+[1:38:55] Ry Goodfellow: "we want to build a 200, a 400, an 800 gigabit data path end-to-end all the way into our VMs, which is our customer's point of consumption of bandwidth, and say, this is what you're going to get"
+    译 / zh: 我们要建一条200G、400G、800G的端到端数据路径，一路通到虚拟机——那才是客户真正消费带宽的地方，然后告诉他们：这就是你能拿到的速度
+
+[1:39:40] Ry Goodfellow: "when you get enough ASICs out there like weird shit happens"
+    译 / zh: 当你把足够多的ASIC部署出去之后，总会出现各种诡异的鬼事
+
+### 数字 / figures
+
+- FPGA通信处理器功耗预算: 约70瓦（目标更接近35瓦） [33:40]
+- 老一代Xilinx Alveo FPGA功耗: 2x100G约两百瓦左右 [31:10]
+- Versal FPGA制程: 6/7纳米（老Alveo为22纳米） [32:00]
+- 以太网IP可配置参数数量: 约8000个 [57:40]
+- PCIe链路配置: 2x8（非1x16） [1:30:50]
+- Certes每通道速率: 约53Gbps（4通道PAM4调制） [28:00]
+
+### 术语 / glossary
+
+- DPU/IPU (数据处理单元/基础设施处理单元): 可编程网卡芯片，本质是插在PCIe总线上的一台小电脑
+- Certes (SerDes) (串化/解串器硬核模块): FPGA里把高速串行信号转换成低频并行数据流的硬件芯片
+- H-Tickle (Holo Tickle) (类型化Tcl方言): Oxide自造的带类型、枚举检查的FPGA IP配置语言，弥补裸Tcl无类型易出错的问题
+- Fmax (频率上限): FPGA逻辑在保证时序收敛前提下能跑的最高时钟频率
+- precoding (以太网预编码): 以太网物理层的比特排列方案，收发两端必须协商一致否则信号变乱码
+
+谁该听 / who: 关心芯片级自主可控、网络硬件/驱动协同设计的系统工程师，以及想了解FPGA工具链真实痛点的硬件团队负责人
+可跳过 / skip: 开场约10分钟的黎曼猜想、Discord年龄验证闲聊可以跳过，不影响正文理解
+标签 / tags: 网络硬件, FPGA, Oxide, DPU/SmartNIC, 硬件软件协同设计, 开源基础设施
 
 ==============================================================================
 
@@ -132774,6 +132849,81 @@
 
 ==============================================================================
 
+## 黄仁勋：防御AI网络攻击靠的不是更强模型，是便宜又多
+
+- URL: https://ourword.ai/podcast/p/2026-01-01-ch-milken-institute-黄仁勋-防御ai网络攻击靠的不是更强模型-是便宜又多/
+- 节目 / show: Milken Institute (https://ourword.ai/podcast/s/ch-milken-institute/)
+- 原集标题 / original episode: Leading in the Age of AI: A Conversation with NVIDIA CEO Jensen Huang | Global Conference 2026
+- 发布 / published: 2026-01-01 · 时长 / duration: 46:21
+- 文稿来源 / transcript: 音频转写 · 7816 words · timestamps are exact
+- 校验 / verification: 8 quotes matched verbatim, 3 numbers traced to the transcript, review score 8/10
+
+**黄仁勋认为应对像Claude Code这类能写代码也能攻破代码的强力AI模型，答案不是造一个更强的模型对抗，而是把开源模型大量铺开形成「白细胞群」式防御。**
+
+为什么听 / why: 黄仁勋少见地系统讲了NVIDIA投资逻辑、AI安全立场和就业论证，信息密度高，但关于中国芯片和税收的部分立场表态居多、新信息少。
+
+### 核心论点 / points
+
+[2:05] (Jensen Huang) **智能体AI吃掉的算力是生成式AI的一千倍** — 黄仁勋说ChatGPT的生成能力只是起点，真正的转折是Anthropic的Claude Code这类智能体系统出现——它能理解、推理、规划、调用工具完成实际工作，而编程只是第一站，因为几乎所有公司都想把重复性工作「代码化」。他给出的数字是：要让AI完成理解、推理、规划、使用工具这整套动作，所需算力比单纯生成式AI多了约一千倍，再乘以用户数增长百倍，这就是GPU需求暴涨、二手卡价格反而上涨的原因。
+
+[13:30] (Jensen Huang) **投资CoreWeave不是左右倒右手的循环交易** — 外界质疑NVIDIA投CoreWeave、Nebius、Nscale是「左手倒右手」的循环交易，黄仁勋反驳说NVIDIA只投一块钱，对方还得自己去募另外九块，NVIDIA的锚定投资是给其他投资人信心的信号，而不是制造虚假需求。他强调这是因为NVIDIA能看到这些公司真实的需求管道，是「高度知情的投资人」。
+
+[14:35] (Jensen Huang) **OpenAI和Anthropic刚刚转为正毛利，这改变了投资逻辑** — 过去三到六个月最大的变化是OpenAI、Anthropic等AI原生公司的毛利率转为大幅为正，一旦产品赚钱，公司的目标就是拼命扩大产能，这也是它们疯狂抢算力的原因。黄仁勋说正因为如此他希望AI生态现在能自己造血，不再需要NVIDIA持续「撑腰」投资。
+
+[23:04] (Jensen Huang) **对抗强力攻击型AI,答案是开源白细胞群而非更强模型** — 针对Anthropic专为编程设计的模型Mythos是否该限制流通的问题，黄仁勋给出一个反直觉答案：防御超级力量的办法不是另一个超级力量，而是「大量廉价的力量」。他的类比是免疫系统里的白细胞群——让开源模型大量铺开，训练它们检测威胁、定位入侵来源并关闭漏洞，靠的是防御方的数量优势，而不是单点的模型强弱。
+
+[30:23] (Jensen Huang) **放射科医生没被AI取代，反而成了医院的利润中心** — 黄仁勋用放射科举例反驳「AI取代工作」的预测：十年前有科学家说放射科会被AI首先消灭，计算机视觉确实在扫描识别上做到了超人类水平，但放射科并没有消失——医生现在能看更多片子、接诊更多病人，放射科反而成了医院利润最高的科室之一，医院因此想雇更多放射科医生。他由此提出工作的「目的」和「任务」是两回事：任务被自动化，目的没有消失。
+
+[35:35] (Jensen Huang) **不会用AI的应届生，会输给会用AI的应届生** — 黄仁勋承认转型中确实存在「错位」:如果你是应届毕业生却不是AI的熟练使用者，你会在求职中输给同岗位里会用AI的同龄人——这是一种过去不存在、今天却成为必需的技能门槛。但他同时说，这不等于所有岗位都会消失，而是「每个岗位都会被影响」,有的岗位被创造，有的被消除。
+
+[39:47] (Jensen Huang) **对Anthropic与五角大楼的分歧：CEO不该替政府做决定** — 谈到Anthropic与美国政府在国防合作上的分歧，黄仁勋表态他希望双方能和解，并称赞Anthropic「文化很深、贡献很大」,但明确说自己不完全同意Anthropic的立场。他的原则是：技术公司的CEO不是民选官员，只要政府在宪法和法律框架内、为保卫国家使用技术，公司就不该阻挡，不同意可以通过选票和言论去反对，而不是拒绝配合国防用途。
+
+[44:01] (Jensen Huang) **科学家过去要几个月探索的新想法，现在AI一天就能做完** — 黄仁勋说他当天早上刚和一位教授、一位科学家聊过，科学研究中原本需要几个月去探索一个新想法的过程，现在用AI一天就能完成。他说自己因此把对公司的预算期望提高了约一百倍——别人说能做到什么，他脑子里会自动乘以一百。
+
+### 原话 / verbatim quotes
+
+[2:05] Jensen Huang: "in order to use external tools, you have to generate commands. And so when you use the browser, you have to generate words, control something else."
+    译 / zh: 要使用外部工具，你必须生成指令。所以当你用浏览器时，你得生成词语去控制别的东西。
+
+[7:16] Jensen Huang: "AI is not just an application. AI actually reinvented the computer industry. AI invented a whole new industry."
+    译 / zh: AI不只是一个应用。AI实际上重新发明了计算机产业。AI创造了一整个全新的产业。
+
+[18:56] Jensen Huang: "The one thing that I am worried about is the worst outcome for AI for our nation. It's not that another country gets AI. Everybody should have AI."
+    译 / zh: 我唯一担心的是对我们国家来说AI最糟糕的结果。不是别的国家获得了AI。每个人都应该拥有AI。
+
+[24:07] Jensen Huang: "you can't count on the fact that your AI is better than their AI. But you can count on the fact that you've got more AI than they got. That you can count on."
+    译 / zh: 你不能指望自己的AI比对方的AI更强。但你可以指望自己拥有的AI比对方多。这个你可以指望。
+
+[31:24] Jensen Huang: "the fundamental thing that everybody is missing...is that they misunderstand that the purpose of a job and the task of the job are related, not the same."
+    译 / zh: 大家都忽略的根本问题是……他们误解了，一份工作的目的和这份工作的任务是相关的，但不是同一回事。
+
+[35:35] Jensen Huang: "if you're a college student graduating now, if you graduate and you're not an expert AI user, you're not going to take a job from another kid who's graduating who is an AI expert user. That's a dislocation."
+    译 / zh: 如果你现在是一个应届大学生，如果你毕业了却不是AI的熟练使用者，你抢不过另一个同样毕业、却是AI熟练使用者的孩子的工作。这就是一种错位。
+
+[41:55] Jensen Huang: "I would defer to their judgment. And if I don't agree with them, I can apply and exercise my rights as a citizen to vote next time."
+    译 / zh: 我会尊重他们的判断。如果我不同意，我可以行使我作为公民的权利，在下次投票中表达。
+
+[45:07] Jensen Huang: "whatever expectations I have for the company, you've got to increase the budget. about 100x. So if people tell me they can do something, I've got 100x in my head now."
+    译 / zh: 不管我对公司原本抱有什么期待，预算都得往上调，大概调一百倍。所以现在别人跟我说能做成什么事，我脑子里自动就是一百倍。
+
+### 数字 / figures
+
+- 智能体AI相较生成式AI所需算力倍数: 约1000倍 [3:06]
+- 去年初创公司投资总额: 1000亿美元 [33:30]
+- 黄仁勋若加州推行财富税可能面临的税额: 约80亿美元 [36:36]
+
+### 术语 / glossary
+
+- agentic AI (智能体AI): 能自主理解意图、规划步骤并调用工具完成任务的AI系统
+- five-layer cake (五层蛋糕): 黄仁勋描述AI产业结构的比喻：能源、芯片、基础设施、模型、应用五个层级
+- Mythos (Mythos): Anthropic专为编程设计、可用于检测与利用代码漏洞的模型
+
+谁该听 / who: 关注AI基础设施投资逻辑、科技政策与AI对就业影响争论的创业者和投资人
+可跳过 / skip: 36:36到39:47关于加州财富税的个人表态部分信息量较低，可跳过
+标签 / tags: 算力需求, AI投资逻辑, AI安全, 就业影响, 开源模型, 国防与AI政策
+
+==============================================================================
+
 ## 黄仁勋：一款AI编程工具三周下载量超过Linux三十年总量
 
 - URL: https://ourword.ai/podcast/p/2026-01-01-ch-morgan-stanley-黄仁勋-一款ai编程工具三周下载量超过linux三十年总量/
@@ -154261,6 +154411,77 @@
 谁该听 / who: 对苹果史、乔布斯个人思想演变感兴趣的创业者和产品人，以及想看互联网商业化早期判断的人。
 可跳过 / skip: 开头两分钟关于HTML和静态网页基础概念的铺垫，对熟悉互联网历史的人可以跳过。
 标签 / tags: 苹果, Next, Pixar, 互联网商业化, 面向对象编程, 乔布斯
+
+==============================================================================
+
+## 乔布斯：苹果没有毁于增长，是毁于斯卡利带来的腐败价值观
+
+- URL: https://ourword.ai/podcast/p/1995-04-01-ch-all-your-videos-乔布斯-苹果没有毁于增长-是毁于斯卡利带来的腐败价值观/
+- 节目 / show: All your Videos (https://ourword.ai/podcast/s/ch-all-your-videos/)
+- 原集标题 / original episode: Steve Jobs 1995 Interview
+- 发布 / published: 1995-04-01 · 时长 / duration: 1:23:59
+- 文稿来源 / transcript: YouTube 字幕 · 14069 words · timestamps are exact
+- 校验 / verification: 6 quotes matched verbatim, 6 numbers traced to the transcript, review score 8/10
+
+**乔布斯认为苹果衰落的根源不是规模变大，而是约翰·斯卡利把麦金塔从走量产品改成了追逐短期暴利的摇钱树，错失了本该属于自己的市场份额。**
+
+为什么听 / why: 这是乔布斯1995年的罕见深谈，信息密度极高——从苹果内斗、NeXT失败反思到Pixar内幕和互联网预言，没有废话段落。
+
+### 核心论点 / points
+
+[20:32] (Steve Jobs) **给家长教育券，让学校像汽车一样竞争** — 乔布斯提出一个具体方案：加州每个学生每年公立教育花费约4400美元，比买车(每年约2000美元)贵一倍还多，但家长却没有像买车那样货比三家的信息和选择权，因为感觉是「免费」的。他主张把这4400美元做成教育券发给家长，只能用于认证学校，这样学校会开始像疯了一样向家长营销，也会有更多新学校冒出来，整体质量会像市场竞争一样提升——哪怕会有一批公立学校因此倒闭。
+
+[23:33] (Steve Jobs) **技术解决不了教育问题，这是人的问题** — 乔布斯曾经在二十多岁时相信技术能解决世界上大多数问题，现在他承认事实并非如此。他用电视节目做类比：人们以为是电视网络的阴谋在喂养低俗内容，但真相是电视网络只是在给观众他们真正想要的东西——大多数美国人就是想打开电视、关掉大脑。教育也是同样的道理，问题的根子是人、组织和政治，不是缺少电脑，「给每个孩子一台电脑」这种简单方案不会奏效。
+
+[27:37] (Steve Jobs) **软件领域最好和最差的人才相差百倍** — 乔布斯用出租车司机和厨师做对比：最好和最差的出租车司机效率差距大概两倍，最好和最差的厨师大概三倍，但在软件领域，最好和最差的人之间的差距是一百倍甚至更多，好程序员和伟大程序员之间也有二三十到五十倍的差距。正因为这个巨大的动态范围，他认为无论做什么事都值得不计代价去争取世界上最好的人，哪怕不得不痛苦地辞退不合格的人。
+
+[38:51] (Steve Jobs) **苹果衰落不是因为变大，是因为斯卡利** — 乔布斯反驳了「苹果做大就必然变质」的说法：他离职时苹果已是20亿美元、全美第350大公司，增长率并不低。真正的问题是约翰·斯卡利把一套腐败的价值观带到了苹果高层，这套价值观腐蚀了留下的人、赶走了不愿同流合污的人，又引入了更多腐败者，而这些人唯一在乎的是自己的财富和荣耀，根本不关心怎么做出伟大的电脑，也没花时间去搞懂。
+
+[39:54] (Steve Jobs) **为了四年暴利，苹果赔上了整个未来** — 麦金塔原本的愿景是做成一个人人可用的「电器」,尽可能铺开市场份额，苹果本可以拿下33%的市场份额，现在却跌到个位数。斯卡利团队选择追逐利润而非市场份额，让苹果连续四年成为美国最赚钱的公司之一，但代价是那个本该属于自己的时刻一去不复返，麦金塔会在未来几年内「死掉」,而当时在苹果任何岗位上的人都没有经历过麦金塔诞生的那个阶段，没人知道配方是什么。
+
+[47:02] (Steve Jobs) **亲自游说国会两周，却被一人叫停百万台捐赠** — 乔布斯发现一条税法：企业向大学捐赠科研用的科学仪器或电脑可以多抵税，他想把这条法律延伸到K到8年级、去掉科研要求，这样苹果能以1000万美元的成本把电脑捐给全美10万所学校。他拒绝雇说客，自己跑去国会游说了两周，见了三分之二的众议员和过半参议员，法案在众议院以史上税务法案最高赞成票数通过，却被当时的众议院议长鲍勃·多尔在卡特跛脚鸭会期拒绝排上议程而胎死腹中。
+
+[1:00:26] (Steve Jobs) **互联网最珍贵之处：微软永远拿不走它** — 乔布斯认为互联网和万维网是当时计算领域最激动人心的事，原因有三：电脑正在变成沟通工具，网络是拼图里缺失的那一块；它会消灭经济中大量的中间层，让凤凰城一家三人小公司的网站可以和IBM的一样好，实现制造商到客户的直接分销；第三点最关键——微软不拥有互联网，而且他认为微软大概永远也无法拥有它，这是整个行业里唯一一个微软可能永远抢不走的东西，政府应该继续把互联网作为公共信托来资助，而不是私有化。
+
+[1:12:35] (Steve Jobs) **死亡是生命最伟大的发明，也是创业的根源** — 乔布斯提出一个比喻：生命最初可能是没有死亡的，但后来发现没有死亡生命运作得不好，因为那样就没有给年轻人腾出空间——他们不知道世界五十年前、二十年前是什么样子，只看到今天的世界、不带成见地去梦想它可以变成什么样。大公司和人一样，会在某种世界观里「安顿下来」,再加上基层到高层的沟通往往要十年才能传到能做决策的人那里，这就是创业公司永远有机会的根本原因。
+
+### 原话 / verbatim quotes
+
+[24:34] Steve Jobs: "the majority of the people in this country want to turn on the television and turn off their brain and that's what they get"
+    译 / zh: 这个国家大多数人就是想打开电视、关掉大脑，而他们得到的正是这个。
+
+[27:37] Steve Jobs: "the difference between and the best person and the worst person is about a 100 to one or more"
+    译 / zh: 最好的人和最差的人之间的差距大约是一百比一，甚至更多。
+
+[58:21] Steve Jobs: "next step is it's really started to get adopted by some very large corporate customers and is now the most popular object-oriented system in the world"
+    译 / zh: NeXTSTEP已经开始被一些非常大的企业客户采用，现在是全世界最流行的面向对象系统。
+
+[1:03:28] Steve Jobs: "it's it's the one thing in the industry that Microsoft probably could never own"
+    译 / zh: 这是这个行业里唯一一个微软大概永远也无法拥有的东西。
+
+[1:12:35] Steve Jobs: "I've always felt that death is the greatest invention of life"
+    译 / zh: 我一直认为死亡是生命最伟大的发明。
+
+[1:15:43] Steve Jobs: "about half of what separates the successful entrepreneurs from the nonsuccessful ones is pure perseverance"
+    译 / zh: 区分成功创业者和不成功创业者的因素里，大约一半纯粹就是坚持。
+
+### 数字 / figures
+
+- 1995年加州公立学校生均年支出: 约4400美元 [19:32]
+- 乔布斯离开苹果时的公司规模: 20亿美元，美国第350大公司 [37:50]
+- 苹果在乔布斯离职后的增长倍数: 5倍(靠麦金塔) [38:51]
+- NeXT软件业务上一年度收入: 5000万美元，首次盈利 [58:21]
+- 1995年互联网联邦政府年度资助: 约5000万到7500万美元 [1:03:28]
+- 加州占全球互联网流量比例: 超过三分之一 [1:04:29]
+
+### 术语 / glossary
+
+- object-oriented (面向对象): 一种软件设计范式，乔布斯认为未来所有软件都会用这种方式编写
+- Glide slope (滑行下降曲线): 乔布斯用来形容苹果因装机量庞大而缓慢衰落、而非立刻崩溃的状态
+
+谁该听 / who: 关心科技公司兴衰逻辑的创业者、对苹果历史和乔布斯早期思想感兴趣的从业者
+可跳过 / skip: 开头约5分钟关于童年电视记忆和肯尼迪遇刺的个人回忆，与科技判断关系不大
+标签 / tags: 苹果, 乔布斯, 教育改革, 互联网, NeXT, Pixar
 
 ==============================================================================
 

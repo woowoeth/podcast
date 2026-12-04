@@ -1,0 +1,221 @@
+{
+ "id": "oxideandfriend-0562a59589",
+ "slug": "2026-12-03-oxideandfriend-oxide-放弃智能网卡-自己用-fpga-手搓网卡摆脱黑盒",
+ "fingerprint": "55cd75e51b9f6286",
+ "source_id": "oxideandfriend",
+ "source": "Oxide and Friends",
+ "source_zh": "Oxide and Friends",
+ "cat": "ai",
+ "cat_by": "episode",
+ "cat_why": "AI基础设施硬件系统设计的技术讲解，属于产业与技术机制",
+ "tier": 3,
+ "lang": "en",
+ "title_original": "People Who Are Really Serious About Packets Should Make Their Own NICs",
+ "published": "2026-12-03T15:00:00Z",
+ "duration": 6042,
+ "audio": "https://media.transistor.fm/99a1e968/ed131121.mp3",
+ "link": "https://share.transistor.fm/s/99a1e968",
+ "image": "https://img.transistorcdn.com/2Xe8dieaANv-HlgrdQ4u9mjsUQu397Eg8-AWguPDWpg/rs:fill:0:0:1/w:1400/h:1400/q:60/mb:500000/aHR0cHM6Ly9pbWct/dXBsb2FkLXByb2R1/Y3Rpb24udHJhbnNp/c3Rvci5mbS9jOTM2/ZDY5YzU5MmMyNzIz/YWVlNTdkNzlkMTFh/MTVkZC5wbmc.jpg",
+ "youtube_id": "cE_EFvZ23EI",
+ "video_len": 6042,
+ "transcript_url": "https://share.transistor.fm/s/99a1e968/transcription.json",
+ "digest": {
+  "title": "Oxide 放弃智能网卡，自己用 FPGA 手搓网卡摆脱黑盒",
+  "dek": "固定功能网卡和可编程 DPU 都存在厂商不公开固件、指令集不透明的问题，Oxide 转而用 AMD Versal FPGA 自研网卡 Redhawk，把数据路径和操作系统驱动端到端全部自己掌控。",
+  "why": "硬核网络硬件工程访谈，适合关心芯片级自主可控、FPGA 工具链和操作系统-硬件协同设计的工程师，娱乐化开场较长可跳过。",
+  "points": [
+   {
+    "t": 620,
+    "h": "「天启四骑士」网卡都是黑盒",
+    "body": "Oxide 最初选型时把候选固定功能网卡戏称为「天启四骑士」，最终选了 Chelsio T6 深度合作，但即便如此也拿不到固件，遇到 ring 停止收发这类问题时只能靠和厂商的支持工单去猜，没有自主排查的能力。T7 芯片本该是下一代方案，但上市时间线对不上，逼得团队重新评估整个赛道。",
+    "spk": "Ry Goodfellow"
+   },
+   {
+    "t": 1110,
+    "h": "DPU 比固定功能网卡更难理解，不是更灵活",
+    "body": "SmartNIC 这个名字正在消亡，取而代之的是 Pensando、Intel IPU、AWS Nitro 之类的 DPU，它们大多可编程，但微架构、指令集、编译器保证全都不透明。Ry 的判断是：固定功能芯片至少行为有限、可推理；一旦引入可编程数据面，复杂度呈指数上升，而这些厂商既不公开细节，客户也拿不到审计所需的理解深度，安全模型上形成巨大漏洞。",
+    "spk": "Ry Goodfellow"
+   },
+   {
+    "t": 2020,
+    "h": "35瓦功耗预算逼出FPGA这条路",
+    "body": "团队原本和AMD接触是想把FPGA当加速器用，结果Robert Mustacchi无意中发现Versal系列FPGA能以约35瓦功耗配置出200G的Certes硬核收发器，比老一代Xilinx Alveo FPGA（22纳米，2x100G就要两百多瓦）省电得多。实际工程预算定在约70瓦，秘诀是把FPGA自带的ARM Cortex子系统直接置于reset状态、永不启动，从功耗里整个扣除。",
+    "spk": "Ry Goodfellow"
+   },
+   {
+    "t": 3840,
+    "h": "造了一门叫H-Tickle的类型化配置语言",
+    "body": "配置AMD这些IP核（光是以太网IP就有约8000个可调参数）的官方接口是Tcl/tickle，而且文档只是教你用GUI点出配置、GUI再吐出tickle脚本——完全没有代码评审的空间。团队逆向出tickle接口后，做了一个类似TypeScript之于JavaScript的类型化版本「H-Tickle」，配上语言服务器，几秒钟就能发现配置错误，而不是等FPGA综合跑一两个小时后才发现一个字符串拼错了。",
+    "spk": "Ry Goodfellow"
+   },
+   {
+    "t": 5580,
+    "h": "Ethernet一上来就通，PCIe和预编码才是真磨人",
+    "body": "用环回线测试以太网链路几乎立刻就通了，真正的坑在别处：两条PCIe x8链路各自单独能起来，但同时起来会失败，目前靠VHDL里写的时序逻辑强制错峰复位来绕过，根因还未查清。另一个坑是接入Tofino交换机时对端全是乱码，查了半天发现是以太网的「预编码」(precoding)协商不一致——NVIDIA网卡默认关闭预编码而Tofino默认开启，双方不一致，比特就完全对不上。",
+    "spk": "Ry Goodfellow"
+   },
+   {
+    "t": 5900,
+    "h": "目标不是网卡跑多快，是让客户问不出这个问题",
+    "body": "demo里常见的「网卡能跑线速」是个廉价把戏，因为那种测试往往只测到网卡本身而不进虚拟机。Oxide因为同时拥有操作系统、驱动、FPGA和DMA引擎，可以端到端设计，让200/400/800G的带宽承诺一路兑现到客户真正消费带宽的地方——虚拟机内部，彻底改变「你们网络多快」这个对话本身。",
+    "spk": "Ry Goodfellow"
+   },
+   {
+    "t": 6005,
+    "h": "可编程交换芯片把「见鬼的硬件bug」变得可调试",
+    "body": "Ry把Tofino可编程交换芯片和假想中换成固定功能ASIC的平台做对比：固定功能芯片出了诡异问题只能干瞪眼，而Tofino可以用动态追踪等手段真正深入排查，这种可编程性和指令集架构能让团队构建在固定功能平台上根本做不到的东西，这正是支撑团队继续啃FPGA网卡这块硬骨头的动力来源。",
+    "spk": "Ry Goodfellow"
+   }
+  ],
+  "quotes": [
+   {
+    "t": 1114,
+    "spk": "Ry Goodfellow",
+    "raw": "Yeah, I think the name SmartNIX is certainly sunsetting. The line of technology, I don't think, is sunsetting",
+    "zh": "我觉得SmartNIC这个名字肯定在消亡，但我不认为这条技术路线本身在消亡"
+   },
+   {
+    "t": 1370,
+    "spk": "Ry Goodfellow",
+    "raw": "it's almost even a worse situation for us to be in from a comprehensibility perspective because there's so much more complexity",
+    "zh": "从可理解性的角度看，这对我们来说几乎是个更糟糕的处境，因为复杂度要高得多"
+   },
+   {
+    "t": 2150,
+    "spk": "Ry Goodfellow",
+    "raw": "Robert was not thrilled about that number but he also was like you know what it might be worth it like to escape the apocalypse",
+    "zh": "Robert对这个数字不太满意，但他也说，你知道吗，为了逃离天启四骑士，这可能值得"
+   },
+   {
+    "t": 3610,
+    "spk": "Ry Goodfellow",
+    "raw": "The documentation that the vendors provide for configuring this IP is not actually the tickle interface that you actually use. It's like PDFs that instruct you how to use a GUI",
+    "zh": "厂商提供的配置这个IP的文档，根本不是你实际要用的tickle接口，而是教你怎么用GUI的PDF"
+   },
+   {
+    "t": 5680,
+    "spk": "Ry Goodfellow",
+    "raw": "everything we were sending to the Tofino, like it was just looking at like just like scrambled nonsense. Like what the hell are you sending me?",
+    "zh": "我们发给Tofino的所有东西，看起来就是一堆乱码。你他妈到底在给我发什么"
+   },
+   {
+    "t": 5935,
+    "spk": "Ry Goodfellow",
+    "raw": "we want to build a 200, a 400, an 800 gigabit data path end-to-end all the way into our VMs, which is our customer's point of consumption of bandwidth, and say, this is what you're going to get",
+    "zh": "我们要建一条200G、400G、800G的端到端数据路径，一路通到虚拟机——那才是客户真正消费带宽的地方，然后告诉他们：这就是你能拿到的速度"
+   },
+   {
+    "t": 5980,
+    "spk": "Ry Goodfellow",
+    "raw": "when you get enough ASICs out there like weird shit happens",
+    "zh": "当你把足够多的ASIC部署出去之后，总会出现各种诡异的鬼事"
+   }
+  ],
+  "facts": [
+   {
+    "k": "FPGA通信处理器功耗预算",
+    "v": "约70瓦（目标更接近35瓦）",
+    "t": 2020
+   },
+   {
+    "k": "老一代Xilinx Alveo FPGA功耗",
+    "v": "2x100G约两百瓦左右",
+    "t": 1870
+   },
+   {
+    "k": "Versal FPGA制程",
+    "v": "6/7纳米（老Alveo为22纳米）",
+    "t": 1920
+   },
+   {
+    "k": "以太网IP可配置参数数量",
+    "v": "约8000个",
+    "t": 3460
+   },
+   {
+    "k": "PCIe链路配置",
+    "v": "2x8（非1x16）",
+    "t": 5450
+   },
+   {
+    "k": "Certes每通道速率",
+    "v": "约53Gbps（4通道PAM4调制）",
+    "t": 1680
+   }
+  ],
+  "terms": [
+   {
+    "term": "DPU/IPU",
+    "zh": "数据处理单元/基础设施处理单元",
+    "def": "可编程网卡芯片，本质是插在PCIe总线上的一台小电脑"
+   },
+   {
+    "term": "Certes (SerDes)",
+    "zh": "串化/解串器硬核模块",
+    "def": "FPGA里把高速串行信号转换成低频并行数据流的硬件芯片"
+   },
+   {
+    "term": "H-Tickle (Holo Tickle)",
+    "zh": "类型化Tcl方言",
+    "def": "Oxide自造的带类型、枚举检查的FPGA IP配置语言，弥补裸Tcl无类型易出错的问题"
+   },
+   {
+    "term": "Fmax",
+    "zh": "频率上限",
+    "def": "FPGA逻辑在保证时序收敛前提下能跑的最高时钟频率"
+   },
+   {
+    "term": "precoding",
+    "zh": "以太网预编码",
+    "def": "以太网物理层的比特排列方案，收发两端必须协商一致否则信号变乱码"
+   }
+  ],
+  "who": "关心芯片级自主可控、网络硬件/驱动协同设计的系统工程师，以及想了解FPGA工具链真实痛点的硬件团队负责人",
+  "skip": "开场约10分钟的黎曼猜想、Discord年龄验证闲聊可以跳过，不影响正文理解",
+  "tags": [
+   "网络硬件",
+   "FPGA",
+   "Oxide",
+   "DPU/SmartNIC",
+   "硬件软件协同设计",
+   "开源基础设施"
+  ],
+  "quality": {
+   "transcript_source": "feed",
+   "transcript_detail": "application/json",
+   "words": 18218,
+   "wpm": 180.9,
+   "timed": true,
+   "verified_quotes": 7,
+   "grounded_facts": 6,
+   "points": 7,
+   "pruned": 1,
+   "approx_timestamps": false
+  }
+ },
+ "generated": "2026-12-04T03:35:01Z",
+ "triage": {
+  "score": 7.0,
+  "why": "硬件设计的一手实践讨论，涵盖设计决策与调试挑战，参与者是亲历工程师",
+  "kind": "一手访谈",
+  "basis": "notes",
+  "rubric": "3960d9cba5"
+ },
+ "review": {
+  "score": 8.0,
+  "dims": {
+   "density": 9,
+   "faithful": 9,
+   "selection": 8,
+   "concrete": 9,
+   "chinese": 8
+  },
+  "verdict": "上站",
+  "why": "信息密度高（要点都是判断机制数字而非转述），逐条准确对照原文，涵盖黑盒问题→FPGA→H-Tickle→实调试完整路线。H-Tickle工具与预编码问题讲得具体生动。",
+  "worst": "",
+  "model": "haiku",
+  "evidence": "full",
+  "rubric": "33dcd8b985"
+ },
+ "model": "claude-cli:sonnet"
+}

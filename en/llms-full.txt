@@ -1,6 +1,6 @@
 # Podcast — The world is too loud. Read what matters.
 
-2063 entries. Source: https://ourword.ai/podcast/en/ · Generated from the sources listed in https://ourword.ai/podcast/en/llms.txt
+2066 entries. Source: https://ourword.ai/podcast/en/ · Generated from the sources listed in https://ourword.ai/podcast/en/llms.txt
 
 ==============================================================================
 
@@ -66,6 +66,74 @@ why listen: The founder of an AI detection company clarifies the real limits of 
 who it is for: Anyone building content or education platforms, starting a company around AI-generated content, or thinking about the boundaries between AI writing and original work.
 what to skip: 20:59-23:01, the section on personal AI influencer experiments and livestream commerce anecdotes has low information density and can be skipped.
 tags: AI detection, Content authenticity, EdTech, Creator economy, Platform incentives, AI writing
+
+==============================================================================
+
+## Oxide ditches SmartNICs, hand-codes its own NIC with FPGA to escape the black box
+
+- URL: https://ourword.ai/podcast/en/p/2026-12-03-oxideandfriend-oxide-放弃智能网卡-自己用-fpga-手搓网卡摆脱黑盒/
+- show: Oxide and Friends (https://ourword.ai/podcast/en/s/oxideandfriend/)
+- original episode: People Who Are Really Serious About Packets Should Make Their Own NICs
+- published: 2026-12-03 · duration: 1:40:42
+- transcript: Official transcript · 18218 words · timestamps are exact
+- verification: 7 quotes matched verbatim, 6 numbers traced to the transcript, review score 8/10
+
+**Both fixed-function NICs and programmable DPUs suffer from closed-source firmware and opaque instruction sets; Oxide instead developed its own NIC, Redhawk, using AMD's Versal FPGA, controlling the entire datapath and OS driver stack end-to-end.**
+
+why listen: Deep-dive interview on network hardware engineering; suited for engineers concerned with chip-level autonomy, FPGA toolchains, and OS-hardware co-design. The entertaining intro segment can be skipped.
+
+### points
+
+[10:20] (Ry Goodfellow) **Fixed-function NICs were all black boxes—no firmware, no debugging ability** — Oxide mockingly called candidate fixed-function NICs the ‘Apocalypse Four Horsemen’. Despite committing to deep partnership with Chelsio T6, the team couldn't obtain firmware; when encountering problems like ring transmission stopping, they could only guess through vendor support tickets, with no independent debugging ability. The T7 chip was intended as the next step, but timeline misalignment forced a complete re-evaluation of the category.
+
+[18:30] (Ry Goodfellow) **DPUs are more opaque than fixed-function NICs, not more flexible** — SmartNIC as a category is dying, replaced by ‘DPU’labels: Pensando, Intel IPU, AWS Nitro. Most are programmable, but their microarchitectures, instruction sets, and compiler guarantees are entirely opaque. Ry's assessment: fixed-function chips are limited but predictable; programmable dataplanes explode in complexity geometrically, while vendors disclose nothing and customers can't audit deeply enough for a solid security model. This creates a massive vulnerability.
+
+[33:40] (Ry Goodfellow) **A 35-watt power budget made FPGA the only viable option** — The team initially approached AMD interested in FPGA as an accelerator, but Robert Mustacchi discovered that the Versal FPGA could configure a Certes high-speed transceiver at roughly 35 watts supporting 200G—dramatically more efficient than the previous-generation Xilinx Alveo FPGA (22nm, 2x100G drawing 200+ watts). The actual engineering budget is about 70 watts. The trick: power off the ARM Cortex subsystem that comes built-in with the FPGA, hold it in permanent reset, never boot it—and entirely exclude it from the power budget.
+
+[1:04:00] (Ry Goodfellow) **H-Tickle proved typing and language servers solve FPGA config brittleness** — Configuring AMD's IP cores (the Ethernet IP alone has about 8000 tunable parameters) uses Tcl/tickle as the official interface, documented only by showing GUI steps that emit tickle scripts—zero code review capability. The team reverse-engineered the tickle interface and built a typed variant called ‘H-Tickle’, akin to TypeScript to JavaScript, complete with a language server. Configuration errors are caught in seconds instead of waiting 1-2 hours for FPGA synthesis to fail on a typo.
+
+[1:33:00] (Ry Goodfellow) **Ethernet worked immediately—PCIe and precoding ended up being the real killers** — Ethernet loopback testing worked almost immediately. The real pain was elsewhere: the two PCIe x8 links boot fine separately but fail simultaneously—currently worked around with VHDL timing logic forcing staggered resets, root cause still unknown. Another surprise: connecting to a Tofino switch produced garbage, eventually traced to Ethernet ‘precoding’ mismatch—NVIDIA NICs default precoding off, Tofino defaults it on, bits misalign entirely.
+
+[1:38:20] (Ry Goodfellow) **The goal is not network speed, but making customers stop asking** — The standard demo trick is ‘line rate’performance, but those tests measure only the NIC itself, not into a VM. Because Oxide owns the OS, driver, FPGA, and DMA engine, it can design end-to-end. 200/400/800G bandwidth commitments fully deliver inside VMs, where customers actually consume traffic—fundamentally changing the conversation about network speed.
+
+[1:40:05] (Ry Goodfellow) **Programmable switches transform mysterious hardware bugs into debuggable problems** — Ry contrasts Tofino with a hypothetical fixed-function ASIC: a fixed-function chip with a bizarre bug is a dead end, while Tofino enables dynamic tracing and genuine deep debugging. This programmability and ISA flexibility enable work impossible on fixed-function platforms—and that's what sustains the drive to solve the hard NIC FPGA work.
+
+### verbatim quotes
+
+[18:34] Ry Goodfellow: "Yeah, I think the name SmartNIX is certainly sunsetting. The line of technology, I don't think, is sunsetting"
+
+[22:50] Ry Goodfellow: "it's almost even a worse situation for us to be in from a comprehensibility perspective because there's so much more complexity"
+
+[35:50] Ry Goodfellow: "Robert was not thrilled about that number but he also was like you know what it might be worth it like to escape the apocalypse"
+
+[1:00:10] Ry Goodfellow: "The documentation that the vendors provide for configuring this IP is not actually the tickle interface that you actually use. It's like PDFs that instruct you how to use a GUI"
+
+[1:34:40] Ry Goodfellow: "everything we were sending to the Tofino, like it was just looking at like just like scrambled nonsense. Like what the hell are you sending me?"
+
+[1:38:55] Ry Goodfellow: "we want to build a 200, a 400, an 800 gigabit data path end-to-end all the way into our VMs, which is our customer's point of consumption of bandwidth, and say, this is what you're going to get"
+
+[1:39:40] Ry Goodfellow: "when you get enough ASICs out there like weird shit happens"
+
+### figures
+
+- FPGA network processor power budget: about 70 watts (target closer to 35 watts) [33:40]
+- Previous-generation Xilinx Alveo FPGA power: about 200 watts for 2x100G [31:10]
+- Versal FPGA process node: 6/7 nanometers (old Alveo was 22 nanometers) [32:00]
+- Ethernet IP configurable parameters: about 8000 [57:40]
+- PCIe link configuration: 2x8 (not 1x16) [1:30:50]
+- Certes per-lane speed: about 53Gbps (4-lane PAM4 modulation) [28:00]
+
+### glossary
+
+- DPU/IPU: A programmable NIC chip, essentially a small computer plugged into the PCIe bus.
+- Certes (SerDes): An FPGA hard macro that converts high-speed serial signals to low-frequency parallel data streams.
+- H-Tickle (Holo Tickle): Oxide's typed FPGA IP configuration language with enum checking, compensating for bare Tcl's lack of type safety.
+- Fmax: The maximum clock frequency an FPGA design can run while maintaining timing closure.
+- precoding: An Ethernet physical layer bit arrangement scheme; transmitter and receiver must negotiate consistently or the signal becomes corrupted.
+
+who it is for: Systems engineers concerned with chip-level autonomy and network hardware/driver co-design, and hardware team leads wanting to understand real FPGA toolchain pain points.
+what to skip: The opening ~10 minutes of Riemann hypothesis and Discord age verification banter can be skipped without affecting the main discussion.
+tags: Network Hardware, FPGA, Oxide, DPU/SmartNIC, Hardware/Software Co-Design, Open-Source Infrastructure
 
 ==============================================================================
 
@@ -122241,6 +122309,73 @@ tags: Compute infrastructure, Nvidia, Inference economics, Token economics, Open
 
 ==============================================================================
 
+## Defend AI Attacks With Cheap Abundance, Not Stronger Models
+
+- URL: https://ourword.ai/podcast/en/p/2026-01-01-ch-milken-institute-黄仁勋-防御ai网络攻击靠的不是更强模型-是便宜又多/
+- show: Milken Institute (https://ourword.ai/podcast/en/s/ch-milken-institute/)
+- original episode: Leading in the Age of AI: A Conversation with NVIDIA CEO Jensen Huang | Global Conference 2026
+- published: 2026-01-01 · duration: 46:21
+- transcript: Machine transcription · 7816 words · timestamps are exact
+- verification: 8 quotes matched verbatim, 3 numbers traced to the transcript, review score 8/10
+
+**Huang argues that against powerful AI models like Claude Code that can both write and break code, the answer is not to build a stronger model in return, but to proliferate open-source models in massive numbers, forming a ‘white blood cell swarm’defense.**
+
+why listen: Huang unusually covers NVIDIA's investment logic, AI safety stance, and employment arguments systematically and densely, but on Chinese semiconductors and taxation, he mostly states positions with little new information.
+
+### points
+
+[2:05] (Jensen Huang) **Agentic Systems Will Drive the Next 1,000-Fold Computing Surge** — Huang says ChatGPT's generative ability is just the starting point. The real inflection point is agentic systems like Anthropic's Claude Code—these can understand, reason, plan, and call tools to complete real work. Programming is just the first application because almost every company wants to ‘codify’repetitive work. His numbers: achieving understanding, reasoning, planning, and tool-use at the agentic level requires ~1000x more compute than pure generative AI. Multiply by 100x user growth, and you get the reason for the GPU demand surge and rising prices for used cards.
+
+[13:30] (Jensen Huang) **NVIDIA's CoreWeave Investment Signals Real Demand, Not Circular Trades** — Huang defends against claims that NVIDIA investing in CoreWeave, Nebius, and Nscale is a shell game. NVIDIA invests $1; they have to raise another $9 themselves. NVIDIA's anchor investment is a signal of confidence to other investors, not an attempt to create artificial demand. He calls NVIDIA a ‘highly informed investor’because they can see real demand pipelines in these companies.
+
+[14:35] (Jensen Huang) **AI Companies Switching to Profit Changes the Investment Game** — Over the past three to six months, the biggest change is that AI-native companies like OpenAI and Anthropic have switched to significantly positive gross margins. Once a product makes money, the company goal becomes maximizing capacity, which is why they're aggressively buying compute. Huang hopes the AI ecosystem can now self-fund and no longer needs NVIDIA to continuously subsidize through investment.
+
+[23:04] (Jensen Huang) **Defend Against AI Attacks With Open-Source Swarms, Not Stronger Models** — When asked about restricting Anthropic's Mythos model (designed for programming and finding code vulnerabilities), Huang gives a counterintuitive answer. Defense against superhuman capability requires not another superhuman, but ‘cheap, abundant power’. His analogy is the immune system's white blood cells—deploy open-source models widely, train them to detect threats, locate intrusions, close vulnerabilities. The defense relies on quantity advantage, not single-point model strength.
+
+[30:23] (Jensen Huang) **AI Didn't Kill Radiology; It Made It a Profit Engine** — Huang counters ‘AI will replace work’predictions using radiology as an example. Ten years ago, scientists predicted radiology would be first to vanish to AI. Computer vision did exceed human performance on scan recognition. But radiology didn't disappear—doctors now read more scans, see more patients, and radiology became one of a hospital's highest-profit departments. Hospitals want to hire more radiologists. This shows the difference between a job's ‘purpose’and ‘tasks’—tasks get automated, but purpose doesn't vanish.
+
+[35:35] (Jensen Huang) **Graduates Without AI Skills Will Lose to Those With Them** — Huang acknowledges transition creates ‘mismatch’. If you graduate without being a skilled AI user, you'll lose to peers in the same job who are skilled with AI. This is a skill gap that didn't exist before but is now essential. But this doesn't mean all jobs disappear—it means ‘every job will be affected’. Some roles are created, some eliminated.
+
+[39:47] (Jensen Huang) **Corporate CEOs Aren't Democratic Officials and Shouldn't Act Like Them** — On Anthropic's disagreement with the U.S. government over defense cooperation, Huang says he hopes they reconcile. He praises Anthropic as having ‘deep culture’and ‘major contributions’but explicitly disagrees with their position. His principle: technology company CEOs are not elected officials. As long as government operates within constitutional and legal frameworks and uses tech to defend the nation, companies shouldn't block it. If you disagree, oppose through voting and speech—not by refusing to cooperate on defense.
+
+[44:01] (Jensen Huang) **What Took Scientists Months Now Takes AI One Day** — That morning, Huang spoke with a professor and a scientist. Research that previously took months to explore a new idea now takes AI a day. This makes him raise budget expectations by roughly 100x—when others say they can do something, he mentally multiplies by one hundred.
+
+### verbatim quotes
+
+[2:05] Jensen Huang: "in order to use external tools, you have to generate commands. And so when you use the browser, you have to generate words, control something else."
+
+[7:16] Jensen Huang: "AI is not just an application. AI actually reinvented the computer industry. AI invented a whole new industry."
+
+[18:56] Jensen Huang: "The one thing that I am worried about is the worst outcome for AI for our nation. It's not that another country gets AI. Everybody should have AI."
+
+[24:07] Jensen Huang: "you can't count on the fact that your AI is better than their AI. But you can count on the fact that you've got more AI than they got. That you can count on."
+
+[31:24] Jensen Huang: "the fundamental thing that everybody is missing...is that they misunderstand that the purpose of a job and the task of the job are related, not the same."
+
+[35:35] Jensen Huang: "if you're a college student graduating now, if you graduate and you're not an expert AI user, you're not going to take a job from another kid who's graduating who is an AI expert user. That's a dislocation."
+
+[41:55] Jensen Huang: "I would defer to their judgment. And if I don't agree with them, I can apply and exercise my rights as a citizen to vote next time."
+
+[45:07] Jensen Huang: "whatever expectations I have for the company, you've got to increase the budget. about 100x. So if people tell me they can do something, I've got 100x in my head now."
+
+### figures
+
+- Agentic AI compute requirements relative to generative AI: ~1000x [3:06]
+- Startup investment total last year: $100 billion [33:30]
+- Huang's potential California wealth tax liability: ~$8 billion [36:36]
+
+### glossary
+
+- agentic AI: AI systems that autonomously understand intent, plan steps, and call tools to complete tasks.
+- five-layer cake: Huang's metaphor for AI industry structure: energy, chips, infrastructure, models, applications.
+- Mythos: Anthropic's model designed for programming, capable of detecting and exploiting code vulnerabilities.
+
+who it is for: Founders and investors focused on AI infrastructure investment logic, tech policy, and the debate over AI's impact on employment.
+what to skip: 36:36–39:47: California wealth tax personal takes have low information density and can be skipped.
+tags: Compute demand, AI investment logic, AI safety, Employment impact, Open-source models, Defense and AI policy
+
+==============================================================================
+
 ## An AI coding tool reached Linux's 30-year download volume in just three weeks
 
 - URL: https://ourword.ai/podcast/en/p/2026-01-01-ch-morgan-stanley-黄仁勋-一款ai编程工具三周下载量超过linux三十年总量/
@@ -142680,6 +142815,71 @@ why listen: A rare interview before Apple's peak: Jobs himself breaks down why h
 who it is for: Entrepreneurs and product builders interested in Apple's history and Jobs' intellectual evolution, and those who want to see how entrepreneurs judged the internet's commercialization in its early stages.
 what to skip: The first two minutes explaining basic HTML and static web concepts—skippable for those familiar with internet history.
 tags: Apple, Next, Pixar, Internet commercialization, Object-oriented programming, Steve Jobs
+
+==============================================================================
+
+## Jobs: Apple wasn't destroyed by growth, but by the corrupt values Sculley brought
+
+- URL: https://ourword.ai/podcast/en/p/1995-04-01-ch-all-your-videos-乔布斯-苹果没有毁于增长-是毁于斯卡利带来的腐败价值观/
+- show: All your Videos (https://ourword.ai/podcast/en/s/ch-all-your-videos/)
+- original episode: Steve Jobs 1995 Interview
+- published: 1995-04-01 · duration: 1:23:59
+- transcript: YouTube captions · 14069 words · timestamps are exact
+- verification: 6 quotes matched verbatim, 6 numbers traced to the transcript, review score 8/10
+
+**Jobs attributed Apple's decline not to its growing size, but to John Sculley's transformation of Macintosh from a volume product into a short-term profit machine, costing Apple the market share that should have been its own.**
+
+why listen: This is a rare 1995 deep conversation with Jobs, densely packed with information—from Apple's internal conflicts and NeXT's failures to Pixar's workings and internet predictions, with no filler.
+
+### points
+
+[20:32] (Steve Jobs) **Give parents education vouchers so schools compete like car markets** — Jobs proposed a concrete plan: California spends roughly $4,400 a year on public education per student—more than double what it costs to buy a car ($2,000 a year)—yet parents have neither the information nor the choice to shop for schools the way they do for cars, because it feels "free." He advocated turning that $4,400 into education vouchers for parents, redeemable only at accredited schools. Schools would then start marketing aggressively to parents, and new schools would proliferate; overall quality would improve through market competition—even if many public schools went under in the process.
+
+[23:33] (Steve Jobs) **Technology won't fix education—it's fundamentally a people problem** — Jobs once believed in his twenties that technology could solve most of the world's problems. He now acknowledged that this was not true. He drew an analogy to television: people assume broadcasters are conspiring to serve up lowbrow content, but the truth is that networks simply give audiences what they want—most Americans just want to turn on the TV and turn off their minds. Education follows the same logic. The root problem is people, organizations, and politics, not the lack of computers. Simple solutions like "give every child a computer" won't work.
+
+[27:37] (Steve Jobs) **The best and worst software engineers differ by a hundredfold** — Jobs contrasted taxi drivers and chefs: the best and worst taxi drivers differ in efficiency by roughly a factor of two, chefs by roughly three. But in software, the gap between the best and worst is a hundredfold or more, and between good and great programmers, thirty to fifty times over. Because of this vast dynamic range, he believed it was worth any cost to recruit the world's best people for any task, even if it meant painfully firing those who didn't measure up.
+
+[38:51] (Steve Jobs) **Apple's decline came from Sculley's corruption, not growth itself** — Jobs rejected the idea that Apple's decline was inevitable with size: when he left, Apple was already a $2 billion company, America's 350th largest, with solid growth. The real problem was John Sculley introducing a corrupt value system into Apple's leadership. This value system corrupted those who remained, drove out those unwilling to compromise their principles, and attracted more corrupt actors. All these people cared about was their own wealth and glory; they had no interest in building great computers and had never invested the time to understand how.
+
+[39:54] (Steve Jobs) **Four years of profit-chasing cost Apple its entire future** — Macintosh was originally envisioned as an accessible appliance for everyone, designed to capture maximum market share. Apple could have taken 33 percent; instead, it fell into single digits. Sculley's team chose profit over share, keeping Apple among America's most profitable companies for four consecutive years. But the cost was irreversible: the moment that should have been Apple's was gone forever, Macintosh would die within years, and no one left at Apple had lived through Macintosh's creation—no one knew the formula anymore.
+
+[47:02] (Steve Jobs) **Jobs lobbied Congress for two weeks but one man blocked the donation** — Jobs discovered a tax loophole: corporations could deduct donations of scientific instruments or computers for university research. He wanted to extend it to K–8, remove the research requirement, so Apple could donate computers to 100,000 schools nationwide for $10 million. He refused to hire a lobbyist and personally spent two weeks on Capitol Hill, meeting two-thirds of House members and more than half the Senate. The bill passed the House with record-breaking support for a tax measure, only to die when House Speaker Bob Dole refused to put it on the agenda during the lame-duck Carter period.
+
+[1:00:26] (Steve Jobs) **The internet's greatest asset: Microsoft can never own it** — Jobs saw the internet and World Wide Web as the most exciting thing in computing at the time, for three reasons: computers were becoming communication tools, and the network was the missing piece of the puzzle. It would eliminate swaths of middlemen in the economy, letting a three-person startup in Phoenix build a website as good as IBM's, enabling direct manufacturer-to-customer distribution. Most critically—Microsoft didn't own the internet, and he believed Microsoft likely never could. This was the one thing in the entire industry that Microsoft might never be able to seize. Government should continue funding the internet as a public trust, not privatize it.
+
+[1:12:35] (Steve Jobs) **Death is life's greatest invention—and why startups will always thrive** — Death is life's greatest invention, he offered, in a metaphor: life may once have existed without it, but then it was discovered that life without death didn't work—there was no room for young people. They don't remember what the world looked like fifty or twenty years ago; they see only today's world and dream of what it could become, unencumbered by yesterday's assumptions. Big companies, like people, eventually settle into a worldview. Communications from the bottom to the top often take a decade to reach the person who can decide anything. This is why startups will always have a chance.
+
+### verbatim quotes
+
+[24:34] Steve Jobs: "the majority of the people in this country want to turn on the television and turn off their brain and that's what they get"
+
+[27:37] Steve Jobs: "the difference between and the best person and the worst person is about a 100 to one or more"
+
+[58:21] Steve Jobs: "next step is it's really started to get adopted by some very large corporate customers and is now the most popular object-oriented system in the world"
+
+[1:03:28] Steve Jobs: "it's it's the one thing in the industry that Microsoft probably could never own"
+
+[1:12:35] Steve Jobs: "I've always felt that death is the greatest invention of life"
+
+[1:15:43] Steve Jobs: "about half of what separates the successful entrepreneurs from the nonsuccessful ones is pure perseverance"
+
+### figures
+
+- California's per-student annual public school spending (1995): ~$4,400 [19:32]
+- Apple's size when Jobs departed: $2 billion, America's 350th largest company [37:50]
+- Apple's growth after Jobs left: 5x (driven by Macintosh) [38:51]
+- NeXT software revenue, prior year: $50 million, first profitable [58:21]
+- Federal funding for internet (1995): ~$50–75 million per year [1:03:28]
+- California's share of global internet traffic: Over one-third [1:04:29]
+
+### glossary
+
+- object-oriented: A software design paradigm; Jobs believed all future software would be written this way.
+- glide slope: Jobs's metaphor for Apple's slow decline due to its massive installed base, not a sudden collapse.
+
+who it is for: Founders concerned with how tech companies rise and fall, and practitioners interested in Apple's history and Jobs's early thinking.
+what to skip: The first ~5 minutes of childhood TV memories and JFK assassination recollections have little bearing on the tech arguments.
+tags: Apple, Jobs, Education reform, Internet, NeXT, Pixar
 
 ==============================================================================
 

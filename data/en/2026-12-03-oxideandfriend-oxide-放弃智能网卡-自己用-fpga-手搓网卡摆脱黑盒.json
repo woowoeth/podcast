@@ -1,0 +1,127 @@
+{
+ "slug": "2026-12-03-oxideandfriend-oxide-放弃智能网卡-自己用-fpga-手搓网卡摆脱黑盒",
+ "of": "oxideandfriend-0562a59589",
+ "source_lang": "en",
+ "title": "Oxide ditches SmartNICs, hand-codes its own NIC with FPGA to escape the black box",
+ "dek": "Both fixed-function NICs and programmable DPUs suffer from closed-source firmware and opaque instruction sets; Oxide instead developed its own NIC, Redhawk, using AMD's Versal FPGA, controlling the entire datapath and OS driver stack end-to-end.",
+ "why": "Deep-dive interview on network hardware engineering; suited for engineers concerned with chip-level autonomy, FPGA toolchains, and OS-hardware co-design. The entertaining intro segment can be skipped.",
+ "who": "Systems engineers concerned with chip-level autonomy and network hardware/driver co-design, and hardware team leads wanting to understand real FPGA toolchain pain points.",
+ "skip": "The opening ~10 minutes of Riemann hypothesis and Discord age verification banter can be skipped without affecting the main discussion.",
+ "tags": [
+  "Network Hardware",
+  "FPGA",
+  "Oxide",
+  "DPU/SmartNIC",
+  "Hardware/Software Co-Design",
+  "Open-Source Infrastructure"
+ ],
+ "points": [
+  {
+   "h": "Fixed-function NICs were all black boxes—no firmware, no debugging ability",
+   "body": "Oxide mockingly called candidate fixed-function NICs the ‘Apocalypse Four Horsemen’. Despite committing to deep partnership with Chelsio T6, the team couldn't obtain firmware; when encountering problems like ring transmission stopping, they could only guess through vendor support tickets, with no independent debugging ability. The T7 chip was intended as the next step, but timeline misalignment forced a complete re-evaluation of the category."
+  },
+  {
+   "h": "DPUs are more opaque than fixed-function NICs, not more flexible",
+   "body": "SmartNIC as a category is dying, replaced by ‘DPU’labels: Pensando, Intel IPU, AWS Nitro. Most are programmable, but their microarchitectures, instruction sets, and compiler guarantees are entirely opaque. Ry's assessment: fixed-function chips are limited but predictable; programmable dataplanes explode in complexity geometrically, while vendors disclose nothing and customers can't audit deeply enough for a solid security model. This creates a massive vulnerability."
+  },
+  {
+   "h": "A 35-watt power budget made FPGA the only viable option",
+   "body": "The team initially approached AMD interested in FPGA as an accelerator, but Robert Mustacchi discovered that the Versal FPGA could configure a Certes high-speed transceiver at roughly 35 watts supporting 200G—dramatically more efficient than the previous-generation Xilinx Alveo FPGA (22nm, 2x100G drawing 200+ watts). The actual engineering budget is about 70 watts. The trick: power off the ARM Cortex subsystem that comes built-in with the FPGA, hold it in permanent reset, never boot it—and entirely exclude it from the power budget."
+  },
+  {
+   "h": "H-Tickle proved typing and language servers solve FPGA config brittleness",
+   "body": "Configuring AMD's IP cores (the Ethernet IP alone has about 8000 tunable parameters) uses Tcl/tickle as the official interface, documented only by showing GUI steps that emit tickle scripts—zero code review capability. The team reverse-engineered the tickle interface and built a typed variant called ‘H-Tickle’, akin to TypeScript to JavaScript, complete with a language server. Configuration errors are caught in seconds instead of waiting 1-2 hours for FPGA synthesis to fail on a typo."
+  },
+  {
+   "h": "Ethernet worked immediately—PCIe and precoding ended up being the real killers",
+   "body": "Ethernet loopback testing worked almost immediately. The real pain was elsewhere: the two PCIe x8 links boot fine separately but fail simultaneously—currently worked around with VHDL timing logic forcing staggered resets, root cause still unknown. Another surprise: connecting to a Tofino switch produced garbage, eventually traced to Ethernet ‘precoding’ mismatch—NVIDIA NICs default precoding off, Tofino defaults it on, bits misalign entirely."
+  },
+  {
+   "h": "The goal is not network speed, but making customers stop asking",
+   "body": "The standard demo trick is ‘line rate’performance, but those tests measure only the NIC itself, not into a VM. Because Oxide owns the OS, driver, FPGA, and DMA engine, it can design end-to-end. 200/400/800G bandwidth commitments fully deliver inside VMs, where customers actually consume traffic—fundamentally changing the conversation about network speed."
+  },
+  {
+   "h": "Programmable switches transform mysterious hardware bugs into debuggable problems",
+   "body": "Ry contrasts Tofino with a hypothetical fixed-function ASIC: a fixed-function chip with a bizarre bug is a dead end, while Tofino enables dynamic tracing and genuine deep debugging. This programmability and ISA flexibility enable work impossible on fixed-function platforms—and that's what sustains the drive to solve the hard NIC FPGA work."
+  }
+ ],
+ "terms": [
+  {
+   "term": "DPU/IPU",
+   "def": "A programmable NIC chip, essentially a small computer plugged into the PCIe bus."
+  },
+  {
+   "term": "Certes (SerDes)",
+   "def": "An FPGA hard macro that converts high-speed serial signals to low-frequency parallel data streams."
+  },
+  {
+   "term": "H-Tickle (Holo Tickle)",
+   "def": "Oxide's typed FPGA IP configuration language with enum checking, compensating for bare Tcl's lack of type safety."
+  },
+  {
+   "term": "Fmax",
+   "def": "The maximum clock frequency an FPGA design can run while maintaining timing closure."
+  },
+  {
+   "term": "precoding",
+   "def": "An Ethernet physical layer bit arrangement scheme; transmitter and receiver must negotiate consistently or the signal becomes corrupted."
+  }
+ ],
+ "facts": [
+  {
+   "k": "FPGA network processor power budget",
+   "v": "about 70 watts (target closer to 35 watts)"
+  },
+  {
+   "k": "Previous-generation Xilinx Alveo FPGA power",
+   "v": "about 200 watts for 2x100G"
+  },
+  {
+   "k": "Versal FPGA process node",
+   "v": "6/7 nanometers (old Alveo was 22 nanometers)"
+  },
+  {
+   "k": "Ethernet IP configurable parameters",
+   "v": "about 8000"
+  },
+  {
+   "k": "PCIe link configuration",
+   "v": "2x8 (not 1x16)"
+  },
+  {
+   "k": "Certes per-lane speed",
+   "v": "about 53Gbps (4-lane PAM4 modulation)"
+  }
+ ],
+ "quotes": [
+  {
+   "text": "Yeah, I think the name SmartNIX is certainly sunsetting. The line of technology, I don't think, is sunsetting",
+   "translated": false
+  },
+  {
+   "text": "it's almost even a worse situation for us to be in from a comprehensibility perspective because there's so much more complexity",
+   "translated": false
+  },
+  {
+   "text": "Robert was not thrilled about that number but he also was like you know what it might be worth it like to escape the apocalypse",
+   "translated": false
+  },
+  {
+   "text": "The documentation that the vendors provide for configuring this IP is not actually the tickle interface that you actually use. It's like PDFs that instruct you how to use a GUI",
+   "translated": false
+  },
+  {
+   "text": "everything we were sending to the Tofino, like it was just looking at like just like scrambled nonsense. Like what the hell are you sending me?",
+   "translated": false
+  },
+  {
+   "text": "we want to build a 200, a 400, an 800 gigabit data path end-to-end all the way into our VMs, which is our customer's point of consumption of bandwidth, and say, this is what you're going to get",
+   "translated": false
+  },
+  {
+   "text": "when you get enough ASICs out there like weird shit happens",
+   "translated": false
+  }
+ ],
+ "model": "claude-cli:sonnet"
+}
