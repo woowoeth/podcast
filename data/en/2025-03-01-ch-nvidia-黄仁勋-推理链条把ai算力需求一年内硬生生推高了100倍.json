@@ -1,0 +1,131 @@
+{
+ "slug": "2025-03-01-ch-nvidia-黄仁勋-推理链条把ai算力需求一年内硬生生推高了100倍",
+ "of": "ch-nvidia-b556ac07ce",
+ "source_lang": "en",
+ "title": "Jensen Huang: Reasoning chains pushed AI compute demand up 100-fold in a single year",
+ "dek": "Reasoning models step through problems via chain of thought, generating tokens at 100x the volume of traditional single-pass answers—the AI compute demand curve the world underestimated all year.",
+ "why": "This is pure technical roadmap and product announcement, dense with information but repetitive across product generations—best for catching key numbers and architectural turning points, you don't need every word.",
+ "who": "Engineers and investors tracking AI compute infrastructure investment, chip and network procurement decisions, or NVIDIA's roadmap for the next two to three years.",
+ "skip": "Mid-section product model listings (enterprise customer logos, DGX family hardware specs cycling through) have low information density—fast forward.",
+ "tags": [
+  "AI compute",
+  "Inference",
+  "NVIDIA",
+  "Hardware roadmap",
+  "Robotics",
+  "Data centers"
+ ],
+ "points": [
+  {
+   "h": "Everyone miscalculated AI compute demand this past year",
+   "body": "Huang argues agentic AI's core is reasoning—breaking problems into chains of thought, using repeated verification and multiple solution paths to find the best answer. Where ChatGPT gave answers in a single pass generating hundreds of tokens, reasoning models now generate thousands or tens of thousands to fully think through a problem. The result: token count is 100x higher, or model complexity requires 10x faster compute to maintain latency; compounded together, actual compute demand is about 100x higher than last year's estimates."
+  },
+  {
+   "h": "Verifiable answers let reinforcement learning bypass the annotation bottleneck",
+   "body": "The critical bottleneck in training reasoning models is data: human annotation can't keep pace with AI learning speed. The solution is reinforcement learning plus verifiable results—pick domains where humans already know the right answer (quadratic equations, Pythagorean theorem, constraint problems like Sudoku), let AI attempt repeatedly, score and reward based on verification results, essentially self-training with synthetic data. Huang says hundreds of topics, millions of examples, tens of thousands of tokens generated per attempt, and stacked together this reaches the ‘trillions of tokens’ scale needed to train a model."
+  },
+  {
+   "h": "GM entrusts its next-generation autonomous fleet entirely to NVIDIA",
+   "body": "NVIDIA announced that GM chose it as its autonomous fleet partner, covering training, simulation, and in-vehicle computing, plus manufacturing and enterprise AI. Huang also emphasized the overlooked Halos security framework—7 million lines of code get line-by-line third-party security audit, covering chips, systems, system software, and algorithms, and has accumulated over 1,000 patents, with the goal of ensuring autonomous driving remains explainable and traceable while becoming autonomous."
+  },
+  {
+   "h": "Inference is fundamentally a factory where throughput and latency conflict",
+   "body": "Huang sketched inference compute as a graph: x-axis is tokens per second per user (latency), y-axis is factory total throughput. The two naturally conflict—to make AI for one user both fast and smart, you can't simultaneously batch-serve more users; to serve more users and earn more, you sacrifice single-user latency. The ideal factory maximizes the area under this Pareto curve rather than chasing any single dimension alone, which is why he repeatedly emphasizes ‘having as many flops, bandwidth, and memory as possible’."
+  },
+  {
+   "h": "Dynamo, the operating system for the AI factory, is not data center VMware",
+   "body": "Huang announced open-sourcing NVIDIA Dynamo, specifically for managing tensor parallelism, pipeline parallelism, expert parallelism, and dynamic batching during inference, plus splitting ‘prefill’ (digesting context, compute-intensive) and ‘decoding’ (token-by-token generation, bandwidth-intensive) to schedule GPU resources separately. He likened it to the steam-era dynamo generator—water in, electricity out; this software is tokens in, intelligence out, the true operating system for the AI factory, replacing VMware's role in traditional data centers."
+  },
+  {
+   "h": "Blackwell makes Hopper unmarketable even if given away",
+   "body": "Huang showed that at equivalent power consumption, Blackwell with MVLink72 plus Dynamo delivers 40x Hopper's performance on inference workloads, and stated bluntly ‘once Blackwell ships in volume, you can't even give Hopper away.’ He also compared a 100-megawatt data center: Hopper runs 45,000 chips, 1,400 racks, 300 million tokens per second; with Blackwell at the same power budget, token output jumps dramatically—the basis for his saying ‘buy more, earn more.’"
+  },
+  {
+   "h": "Silicon photonics saves 180 watts and $6,000 per GPU",
+   "body": "As GPU count scales to hundreds of thousands or millions, traditional transceivers become a hard power constraint: each GPU needs 6 transceivers at 30 watts and $1,000 each, totaling 180 watts and $6,000 overhead per GPU; at million-GPU scale, transceivers alone consume 180 megawatts. NVIDIA invented the world's first 1.6 terabits-per-second co-packaged optics (CPO) system to solve this, using microring resonator (MRM) technology to put light in and light out directly into the switch, eliminating transceivers entirely; a single data center saves the power equivalent of over 100 Rubin Ultra racks."
+  },
+  {
+   "h": "50-million robot shortage spurs physics engine partnership with DeepMind, Disney",
+   "body": "Huang predicts the world will face at least a 50-million-labor shortage by century's end, and companies will gladly spend $50,000 annually to plug the gap with robots—a massive market. He announced NVIDIA's joint development with DeepMind and Disney Research of a physics engine called Newton, designed specifically for robot training—supporting fine-grained rigid and soft body simulation, haptic feedback, and real-time-plus execution. He live-demonstrated it with robot dog Blue, showing how it provides ‘verifiable physical rewards’ signals for reinforcement learning, mirroring the same logic language models use for RL with verifiable results."
+  }
+ ],
+ "terms": [
+  {
+   "term": "agentic AI",
+   "def": "AI that perceives context, reasons, plans, and autonomously calls tools to take action"
+  },
+  {
+   "term": "physical AI",
+   "def": "AI that understands friction, inertia, object permanence, and other physical-world laws, foundational for robotics"
+  },
+  {
+   "term": "Chain of Thought / reasoning model",
+   "def": "AI that decomposes problems into multi-step reasoning before answering, rather than in a single pass"
+  },
+  {
+   "term": "NVLink",
+   "def": "NVIDIA's high-speed GPU-to-GPU interconnect technology that scales multiple GPUs into a single giant GPU"
+  },
+  {
+   "term": "CPO (co-packaged optics)",
+   "def": "Optical transceiver elements packaged directly into switch silicon, eliminating standalone transceiver power and cost"
+  },
+  {
+   "term": "reinforcement learning with verifiable rewards",
+   "def": "RL training on tasks with definite right-wrong answers, bypassing the human annotation bottleneck"
+  }
+ ],
+ "facts": [
+  {
+   "k": "Inference compute demand increase",
+   "v": "About 100x compared to last year's same-period estimates"
+  },
+  {
+   "k": "Blackwell vs. Hopper inference performance (MVLink72 + Dynamo)",
+   "v": "40x"
+  },
+  {
+   "k": "MVLink72 rack memory bandwidth",
+   "v": "570 terabits per second, 1 exaflops compute"
+  },
+  {
+   "k": "Per-GPU transceiver overhead (at million-GPU scale)",
+   "v": "180 watts, $6,000"
+  },
+  {
+   "k": "First co-packaged optics (CPO) switch bandwidth",
+   "v": "1.6 terabits per second, Radix 512 ports"
+  },
+  {
+   "k": "Global labor shortage (by end of century)",
+   "v": "At least 50 million people"
+  }
+ ],
+ "quotes": [
+  {
+   "text": "the computation requirement the scaling law of AI is more resilient and in fact hyper accelerated the amount of computation we need at this point as a result of agentic AI as a result of reasoning is easily a hundred times more than we thought we needed this time last year",
+   "translated": false
+  },
+  {
+   "text": "the time for autonomous vehicles has arrived and we're work looking forward to building with GM",
+   "translated": false
+  },
+  {
+   "text": "inference is token Generation by a factory and a factory is revenue and profit generating or lack of and so this Factory has to be built",
+   "translated": false
+  },
+  {
+   "text": "the Dynamo was the first instrument that started the last Industrial Revolution the industrial revolution of energy water comes in electricity comes out it's pretty fantastic",
+   "translated": false
+  },
+  {
+   "text": "when Blackwell starts shipping in volume you couldn't give Hoppers away and this is what I mean",
+   "translated": false
+  },
+  {
+   "text": "we're probably going to have to pay robots $50,000 a year to come to work and so this is going to be a very very large industry",
+   "translated": false
+  }
+ ],
+ "model": "claude-cli:sonnet"
+}
