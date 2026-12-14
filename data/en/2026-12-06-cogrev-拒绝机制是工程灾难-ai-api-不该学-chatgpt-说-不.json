@@ -1,0 +1,111 @@
+{
+ "slug": "2026-12-06-cogrev-拒绝机制是工程灾难-ai-api-不该学-chatgpt-说-不",
+ "of": "cogrev-aef288c2dc",
+ "source_lang": "en",
+ "title": "Rejections are engineering disasters: AI APIs shouldn't copy ChatGPT's refusals",
+ "dek": "TypeSafe's founder argues LLMs' true users are code, not humans—so reliability should prioritize robustness and decomposition over refusal-based safety and deterministic outputs.",
+ "why": "A former OpenAI core researcher clarifies the underexplored product philosophy where models are APIs and code is the caller, dense with technical detail but essential for engineers and AI product leaders.",
+ "who": "Backend engineers invoking LLMs as code dependencies, AI product architects, and practitioners seeking to understand this contrarian philosophy where models serve code, not humans.",
+ "skip": "Skip the opening chat about personal background and early OpenAI experiences without losing the core argument.",
+ "tags": [
+  "API Design",
+  "Reinforcement Learning",
+  "Post-Training",
+  "Developer Tools",
+  "AI Reliability",
+  "Startup Story"
+ ],
+ "points": [
+  {
+   "h": "Mode collapse produces conservatism rather than intelligence",
+   "body": "Diogo refutes LeCun's claim that long-sequence LLMs must collapse—mathematically obvious but empirically wrong. The real culprit is mode collapse: Chat models become conservative generating coherent long text, like GANs that drop minorities for stability, avoiding the distribution tail to maintain consistency. This fluent writing comes at the cost of miscalibration on decision tasks—explaining why the same model excels at copywriting but fails at structured judgment."
+  },
+  {
+   "h": "Rejections make APIs crash randomly, an engineering disaster",
+   "body": "Diogo opposes any rejection mechanism in Jev, not for safety but engineering: running as a backend dependency, random refusals cause the caller's program to crash randomly. He compares intelligence to a database—no one expects a database to refuse queries because data looks strange. ChatGPT can refuse because it serves humans; but on a general API serving code, refusal violates program reliability itself."
+  },
+  {
+   "h": "RLCD redefines the objective, not parameter tuning",
+   "body": "RLCD (reinforcement learning for calibrated decisions) isn't an algorithmic RLHF variant but a new north star: RLHF optimizes instruction-following, RLVR optimizes verifiable reward, RLCD directly optimizes program reliability. Diogo stresses task definition beats algorithm—even though DPO skips PPO, its goal is still human preference ordering, so it's still RLHF family. This is why he refuses to chase benchmarks like MMLU: they optimize the wrong north star."
+  },
+  {
+   "h": "Machine users' loops outweigh all human queries worldwide",
+   "body": "Jev hit a trillion tokens per day in its first week, with numbers still climbing at night—evidence calls come mainly from automated machine processes, not human explorers. Diogo thinks all human-written queries worldwide can't match one power user's loop. This inverts traditional user acquisition—for developer platforms, sign-ups mean nothing; real value comes from power users embedding Jev into production systems."
+  },
+  {
+   "h": "Reliability demands robustness over deterministic output",
+   "body": "The team redefined reliability: not ‘same input gives same output’ but ‘similar input gives similar output’. They test by injecting semantically irrelevant tokens; the model should return similar results. This targets real enterprise failures—tiny prompt shifts shouldn't cause sharp result swings. Determinism can be optional, but costs intelligence per dollar; robustness comes first."
+  },
+  {
+   "h": "System prompts are global variables; decomposition is the way",
+   "body": "Diogo suggests breaking complex work into many small, independently evaluable questions. When one answer fails, don't rewrite prompts and pray—add new questions, adjust thresholds, file the failure as a test case, and permanently fix it. He compares system prompts to ‘abhorrent global variables’—everything crammed in. This marks a shift from relying on one model's complex instructions to relying on many small model judgments, compounding reliability with each fix."
+  },
+  {
+   "h": "LLMs are fundamentally System One thinkers",
+   "body": "Jev positions itself as a System One model that skips hidden reasoning. Diogo says these pre-trained, highly compressed intelligence ensembles are System One thinkers by nature—what models can and can't do is empirical, not technical. Even though Anthropic used RLVR to break through on System Two tasks, Jev won't go that route because it violates the machine's native contract, explaining why reasoning chains decay monotonically with hop count—not a bug, but architectural necessity."
+  },
+  {
+   "h": "Developer community resonance, not research, saved the product",
+   "body": "TypeSafe's stealth-mode market testing was grim: over half of test subjects didn't understand what it was; non-technical teams saw it as a vitamin, not a painkiller. But the product broke through not from marketing or market research but developer community resonance—passionate developers vibrate at the same frequency, infecting everyone else. This overturns product-market fit dogma: the market said no until technical evangelists flipped the script."
+  },
+  {
+   "h": "KV cache locks coding agents into monolithic design",
+   "body": "KV cache's pursuit of efficiency traps developers on one model, endlessly appending state—totally violating software engineering: no state management, no abstraction, no decomposition. To avoid calling cheaper models to parse state, developers resort to inefficient primitives for coordination. Diogo plans to release docs showing what becomes possible freed from this constraint—it's the root architectural limit of today's coding agents."
+  }
+ ],
+ "terms": [
+  {
+   "term": "mode collapse",
+   "def": "Models abandon marginal distribution regions to maintain output consistency and coherence."
+  },
+  {
+   "term": "RLCD",
+   "def": "Reinforcement learning optimizing program reliability as the objective, distinct from RLHF or RLVR."
+  },
+  {
+   "term": "intelligence per dollar",
+   "def": "Effective intelligence output achieved per unit of computational cost."
+  },
+  {
+   "term": "jagged frontier",
+   "def": "Uneven capability distribution where a model excels at some tasks but struggles sharply at others."
+  },
+  {
+   "term": "System One / System Two",
+   "def": "Fast, intuitive thinking versus slow, deliberate reasoning from cognitive psychology."
+  }
+ ],
+ "facts": [
+  {
+   "k": "Market validation respondents who didn't understand Jev's value",
+   "v": "Over 50%"
+  }
+ ],
+ "quotes": [
+  {
+   "text": "How can we solve Millennium Prize problems in math, but still not automate even the most basic of work?",
+   "translated": false
+  },
+  {
+   "text": "I think intelligence will be more like a database than a coworker.",
+   "translated": false
+  },
+  {
+   "text": "My sense is that if every single human being in the world like just wrote a couple of queries, that would be a rounding error compared to like one power users for loop that is just like creating value.",
+   "translated": false
+  },
+  {
+   "text": "You fix the bug by adding that question in, adding the threshold, maybe remembering that as a test case, and now it is just solved forever.",
+   "translated": false
+  },
+  {
+   "text": "I believe that these like pre-trained super condensations of intelligence are fundamentally System One thinkers.",
+   "translated": false
+  },
+  {
+   "text": "it locks you in into one model, right? And in order to do it efficiently, you need to like keep on appending to it. So now you're not doing best software practices like state management, abstraction, decomposition.",
+   "translated": false
+  }
+ ],
+ "model": "claude-cli:sonnet"
+}

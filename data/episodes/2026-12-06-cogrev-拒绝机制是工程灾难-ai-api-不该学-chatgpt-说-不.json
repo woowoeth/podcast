@@ -1,0 +1,202 @@
+{
+ "id": "cogrev-aef288c2dc",
+ "slug": "2026-12-06-cogrev-拒绝机制是工程灾难-ai-api-不该学-chatgpt-说-不",
+ "fingerprint": "bca62a767914d20c",
+ "source_id": "cogrev",
+ "source": "The Cognitive Revolution",
+ "source_zh": "Cognitive Revolution",
+ "cat": "ai",
+ "cat_by": "episode",
+ "cat_why": "LLM API工程设计、强化学习应用、AI可靠性机制",
+ "tier": 1,
+ "lang": "en",
+ "title_original": "Jev, the System 1 Model: TypeSafe AI's Diogo Almeida on Maximizing Intelligence/$, from Latent.Space",
+ "published": "2026-12-06T12:15:25Z",
+ "duration": 9413,
+ "audio": "https://pdst.fm/e/mgln.ai/e/1113/pscrb.fm/rss/p/traffic.megaphone.fm/RINTP6259809047.mp3",
+ "link": "https://www.cognitiverevolution.ai/jev-the-system-1-model-typesafe-ai-s-diogo-almeida-on-maximizing-intelligence-from-latent-space/",
+ "image": "https://megaphone-images.spotifycdn.com/podcasts/6be597fc-eefb-11f1-b75c-6701395b201d/image/1895d763f65ad48d8c61176d67d00445.png?max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+ "youtube_id": "",
+ "video_len": 0,
+ "transcript_url": "https://www.cognitiverevolution.ai/jev-the-system-1-model-typesafe-ai-s-diogo-almeida-on-maximizing-intelligence-from-latent-space/",
+ "digest": {
+  "title": "拒绝机制是工程灾难：AI API 不该学 ChatGPT 说「不」",
+  "dek": "TypeSafe 创始人认为 LLM 的真正用户是代码而非人类，所以可靠性该靠拒绝式安全让位于鲁棒性与问题分解，而不是追求确定性输出。",
+  "why": "前 OpenAI 核心研究员讲清楚了「模型即API、调用者是代码」这条少被讨论的产品哲学，技术细节密集但值得工程师和AI产品负责人细听。",
+  "points": [
+   {
+    "t": 786,
+    "h": "模式坍塌换来的是保守而非智能",
+    "body": "Diogo 反驳 LeCun「LLM 长序列必崩溃」的论点——数学上看似明显，实践里却错了。真正原因是模式坍塌：Chat 模型为了生成连贯长文本会变得极度保守，像 GANs 放弃少数类来换稳定一样，避开分布尾部维持一致性。这让模型写作流畅，却在需要校准的决策任务上失准，解释了为什么同一模型写文案得心应手、做结构化判断却不行。",
+    "spk": "Diogo Almeida"
+   },
+   {
+    "t": 1118,
+    "h": "拒绝会让 API 随机崩溃，是工程灾难",
+    "body": "Diogo 反对 Jev 做任何拒绝机制，理由不是安全而是工程基础：作为后台依赖运行的代码库，随机拒绝请求会让调用方的程序随机崩溃。他把智能比作数据库——没人期待数据库因为数据「不对劲」就拒答查询。ChatGPT 可以拒绝，因为那是面向人类的产品；但在面向代码调用的通用 API 上，拒绝违反了程序可靠性本身。",
+    "spk": "Diogo Almeida"
+   },
+   {
+    "t": 2137,
+    "h": "RLCD 不是调参，是重新定义任务目标",
+    "body": "RLCD（校准决策的强化学习）不是 RLHF 的算法变体，而是全新的「北极星」：RLHF 优化指令跟随，RLVR 优化可验证回报，RLCD 直接优化程序可靠性。Diogo 强调任务定义比算法重要得多，甚至 DPO 虽不用 PPO，但目标仍是人类偏好排序，所以仍属 RLHF 家族。这也是他拒绝追逐 MMLU 等公开基准的原因——它们优化的是错误的北极星。",
+    "spk": "Diogo Almeida"
+   },
+   {
+    "t": 2795,
+    "h": "机器用户的 for 循环顶全世界人类的查询",
+    "body": "Jev 发布首周 token 用量破万亿/天的里程碑，且数字在夜间也持续增长，说明调用主要来自机器自动化流程而非人类尝试者。Diogo 认为全世界人类写的查询加起来，也抵不过一个超级用户的 for 循环创造的价值。这颠倒了传统用户获取逻辑——对开发者平台而言，注册数无意义，真正价值在于把 Jev 嵌入生产系统的那批高级用户。",
+    "spk": "Diogo Almeida"
+   },
+   {
+    "t": 3204,
+    "h": "可靠性该追求鲁棒而非确定",
+    "body": "团队重新定义可靠性：不是「相同输入给相同输出」的确定性，而是「相似输入给相似输出」的鲁棒性。他们用加入语义无关的标识符来测试，模型应给出相似结果。这针对的是企业真实出错场景——prompt 细微变化不该导致结果剧变。确定性可以作为可选项，但代价是牺牲 intelligence per dollar，鲁棒性才是第一优先级。",
+    "spk": "Diogo"
+   },
+   {
+    "t": 4272,
+    "h": "系统提示是全局变量陷阱，分解才是正道",
+    "body": "Diogo 建议把复杂工作拆成许多小的、可独立评估的问题。某个答案出错时，不是重写提示词祈祷，而是添加新问题、调整阈值、把失败案例记为测试用例，这样就永久修复了。他把系统提示词比作「令人厌恶的全局变量」——把一切都塞进去。这标志着从依赖单一模型复杂指令，转向依赖模型多次小判断的可组合系统，每次修复都在累积可靠性。",
+    "spk": "Diogo"
+   },
+   {
+    "t": 5701,
+    "h": "LLM是System One思维者的本质定位",
+    "body": "Jev 自我定位为不做隐藏推理的 System One 模型。Diogo 说这些预训练的高度压缩智能集合，本质上就是 System One 思维者，模型能做什么不能做是经验问题而非技术问题。即便 Anthropic 用 RLVR 在 System Two 任务上取得突破，Jev 不会走这条路，因为这违反了机器原生的承诺，也解释了为什么多跳推理性能会随跳数单调递减——这不是 bug，是架构的必然。",
+    "spk": "Diogo"
+   },
+   {
+    "t": 6327,
+    "h": "开发者社群共鸣，不是市场研究救了产品",
+    "body": "TypeSafe 隐身期做市场验证结果很沮丧，超过一半被测试者根本不理解这是什么，非技术团队把它当「维生素」而非「止疼药」。但产品最终爆发既非营销也非市场研究，而是开发者社群的共鸣——有激情的开发者让灵魂在同一频率上共振，感染了其他所有人。这颠覆了「产品市场适配」的传统叙事：市场起初说不需要，直到技术信徒的力量翻转了局面。",
+    "spk": "Diogo Almeida"
+   },
+   {
+    "t": 8517,
+    "h": "KV缓存绑架了编码代理的架构设计",
+    "body": "KV 缓存为追求效率把开发者锁定在一个模型上，只能不断往上追加状态，这完全违反软件工程实践：没有状态管理、没有抽象、没有分解。为避免调用更便宜模型来理解状态，开发者只能用低效的基础锁来协调。Diogo 计划发布文档说明如果从这个约束中解放出来，能做哪些事——这是当前编码代理架构的根本限制。",
+    "spk": "Diogo Almeida"
+   }
+  ],
+  "quotes": [
+   {
+    "t": 599,
+    "spk": "Diogo Almeida",
+    "raw": "How can we solve Millennium Prize problems in math, but still not automate even the most basic of work?",
+    "zh": "「我们怎么能解决数学的千禧年大奖问题，却还是不能自动化最基本的工作呢？」"
+   },
+   {
+    "t": 1348,
+    "spk": "Diogo Almeida",
+    "raw": "I think intelligence will be more like a database than a coworker.",
+    "zh": "「我觉得智能会更像数据库，而不是同事。」"
+   },
+   {
+    "t": 2795,
+    "spk": "Diogo Almeida",
+    "raw": "My sense is that if every single human being in the world like just wrote a couple of queries, that would be a rounding error compared to like one power users for loop that is just like creating value.",
+    "zh": "「我的感觉是，如果全世界每个人都写几个查询，那对比一个超级用户的 for 循环创造的价值，就是个四舍五入误差。」"
+   },
+   {
+    "t": 4272,
+    "spk": "Diogo Almeida",
+    "raw": "You fix the bug by adding that question in, adding the threshold, maybe remembering that as a test case, and now it is just solved forever.",
+    "zh": "「你通过添加一个问题、调整阈值、可能把这个失败案例记为测试用例来修复这个 bug，现在它就永久解决了。」"
+   },
+   {
+    "t": 5701,
+    "spk": "Diogo",
+    "raw": "I believe that these like pre-trained super condensations of intelligence are fundamentally System One thinkers.",
+    "zh": "我相信这些预训练的高度压缩的智能集合，在本质上就是 System One 思维者。"
+   },
+   {
+    "t": 8517,
+    "spk": "Diogo Almeida",
+    "raw": "it locks you in into one model, right? And in order to do it efficiently, you need to like keep on appending to it. So now you're not doing best software practices like state management, abstraction, decomposition.",
+    "zh": "它把你锁定在一个模型里。为了高效运行，你只能不断往里添加状态。这样一来，你就无法进行状态管理、抽象和分解这些软件工程最佳实践。"
+   }
+  ],
+  "facts": [
+   {
+    "k": "市场验证中不理解Jev价值的被测试者比例",
+    "v": "超过 50%",
+    "t": 6327
+   }
+  ],
+  "terms": [
+   {
+    "term": "mode collapse",
+    "zh": "模式坍塌",
+    "def": "模型为追求输出稳定而放弃对分布尾部情况的表达能力"
+   },
+   {
+    "term": "RLCD",
+    "zh": "校准决策的强化学习",
+    "def": "以程序可靠性为优化目标的强化学习范式，区别于RLHF/RLVR"
+   },
+   {
+    "term": "intelligence per dollar",
+    "zh": "单位成本智能",
+    "def": "衡量每单位算力花费能换来多少有效智能产出的指标"
+   },
+   {
+    "term": "jagged frontier",
+    "zh": "锯齿形能力边界",
+    "def": "模型在不同任务上能力强弱极不均衡，像锯齿一样起伏"
+   },
+   {
+    "term": "System One / System Two",
+    "zh": "系统一/系统二思维",
+    "def": "直觉快速反应 vs 需要刻意推理的慢速思维，借自认知心理学"
+   }
+  ],
+  "who": "面向把 LLM 当做代码依赖来调用的后端工程师、AI 产品架构师，以及想理解「模型面向代码而非人类」这一反共识产品哲学的从业者。",
+  "skip": "开场关于个人背景与 OpenAI 早期经历的闲聊可以跳过，不影响理解核心论点。",
+  "tags": [
+   "API设计",
+   "强化学习",
+   "后训练",
+   "开发者工具",
+   "AI可靠性",
+   "创业故事"
+  ],
+  "quality": {
+   "transcript_source": "page",
+   "transcript_detail": "show page",
+   "words": 32673,
+   "wpm": 208.3,
+   "timed": false,
+   "verified_quotes": 6,
+   "grounded_facts": 1,
+   "points": 9,
+   "pruned": 3,
+   "approx_timestamps": true
+  }
+ },
+ "generated": "2026-12-14T02:41:33Z",
+ "triage": {
+  "score": 7.0,
+  "why": "一手访谈，有具体技术细节（RLCD、非文本模型）和框架对比（数据库 vs. 聊天助手），但缺字幕核实实际深度。",
+  "kind": "一手访谈",
+  "basis": "notes",
+  "rubric": "3960d9cba5"
+ },
+ "review": {
+  "score": 8.0,
+  "dims": {
+   "density": 8,
+   "faithful": 8,
+   "selection": 8,
+   "concrete": 8,
+   "chinese": 8
+  },
+  "verdict": "上站",
+  "why": "信息密度高，每条要点都是判断或机制而非转述。忠实原意，数字准确，中文清晰，具体性强。微有表述不够谨慎之处但不影响核心价值。",
+  "worst": "[13:06]「真正原因是模式坍塌」略显绝对，原文是「他的解释」，改为「Diogo认为原因是」更谨慎。",
+  "model": "haiku",
+  "evidence": "full",
+  "rubric": "33dcd8b985"
+ },
+ "model": "claude-cli:sonnet"
+}
