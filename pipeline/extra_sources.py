@@ -355,7 +355,7 @@ EXTRA: list[dict] = [
        residential=True, desc="WSJ 日更商业深度，数字与机制可回报道"),
   dict(id="lightstar", name="卫诗婕｜漫谈Light the Star", zh="漫谈Light the Star",
        cat="ai", tier=2, lang="zh",
-       feed="https://feed.xyzfm.space/4jjdlpq3khc9",
+       feed="https://www.ximalaya.com/album/82977187.xml",
        residential=True, desc="科技商业深度访谈，一手人物与产业判断密集"),
   dict(id="bizthisway", name="商业就是这样", zh="商业就是这样",
        cat="biz", tier=2, lang="zh",
