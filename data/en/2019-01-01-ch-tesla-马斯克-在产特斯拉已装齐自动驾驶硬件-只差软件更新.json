@@ -1,0 +1,126 @@
+{
+ "slug": "2019-01-01-ch-tesla-马斯克-在产特斯拉已装齐自动驾驶硬件-只差软件更新",
+ "of": "ch-tesla-7c2660c204",
+ "source_lang": "en",
+ "title": "Musk: Production Teslas have all autonomous-driving hardware, only software remains",
+ "dek": "Tesla's custom chips give the entire in-production S/X/3 lineup 144 trillion operations per second of autonomous driving compute—7 times Nvidia's Xavier approach. Musk says the remaining work is software.",
+ "why": "One livestream publicly reveals three years of custom chip details, fleet data flywheel mechanics, and robotaxi economics—information-dense but some predictions have since been contradicted by reality.",
+ "who": "Investors and engineers tracking Tesla's valuation, the autonomous-driving technology debate (vision vs. lidar), and the robotaxi business model.",
+ "skip": "The opening until approximately 1:09:00 consists of blank footage before the livestream started, with repeated subtitle noise like ‘Thank you’, containing no actual content—you can skip it directly.",
+ "tags": [
+  "Autonomous driving",
+  "Custom chips",
+  "Robotaxi",
+  "Data flywheel",
+  "Technology route"
+ ],
+ "points": [
+  {
+   "h": "Three years from hiring to full-line production with custom chip",
+   "body": "Pete Bannon asked Musk in February 2016 whether he'd fund a fully custom chip. Musk countered: ‘Can we win?’ After an affirmative answer, he approved it. The team completed design in 18 months, taped out in August 2017, powered on successfully at year-end, qualified for production in July 2018, and ran the full autonomous-driving stack on employee cars in December 2018. Model S/X switched in March 2019, Model 3 in April. Total time from hiring to full-line production: just over three years, enabled by Tesla's existing in-house power, packaging, and system-validation teams doing parallel engineering."
+  },
+  {
+   "h": "Custom FSD computer delivers 7 times the compute of Nvidia's autonomous solution",
+   "body": "The same 35-billion-operation neural network for narrow cameras achieves 110 frames per second on old hardware, but jumps to 2,300 frames per second with the new FSD computer's four neural network accelerators—a 21x improvement. Compared to Nvidia Drive Xavier's 21 trillion operations per second from a single chip, Tesla's dual-chip solution reaches 144 trillion operations per second while keeping total power consumption at 72 watts and costs roughly 20% lower than the previous approach. Musk added: all production Model S/X/3 have already switched to this hardware—S/X about a month ago, Model 3 about ten days ago—‘everything needed now is software improvement’."
+  },
+  {
+   "h": "Fleet data scale is a moat impossible for competitors to replicate",
+   "body": "When asked whether he worried about Aurora stealing Tesla's technology, Musk said the real thing to protect is the neural network weights, but acknowledged an encryption scheme where ‘even Tesla doesn't know what the weights are’ would be hard to achieve. Instead, he emphasized a harder-to-replicate advantage: the fleet itself. Tesla owns 100 times more vehicles equipped with full autonomous-driving hardware than all competitors combined. By quarter-end, 500,000 cars with eight cameras and 12 ultrasonic sensors will be in the fleet, growing to over 1 million by next year, all running the FSD computer. These vehicles continuously feedback real-world driving data to refine the weights—analogous to how Google built its search engine on billions of user queries."
+  },
+  {
+   "h": "Simulation is self-grading practice, not a substitute for real miles",
+   "body": "Andrej Karpathy explained that training neural networks is not scarce on data volume but on data diversity and authenticity. Simulation fails on both counts—it struggles to model appearance, physics, and traffic dynamics, and cannot imagine the weird edge cases that actually occur: a trailer towing another trailer towing a car, or construction sites where children, animals, and pedestrians mingle and avoid each other. Musk added: simulation is fundamentally self-grading. Any scenario you think to simulate, of course you solve. But reality's long tail is full of situations you never thought to anticipate."
+  },
+  {
+   "h": "Fleet learns to detect unsafe merges without manual annotation",
+   "body": "Taking unsafe-merge detection as an example: the team didn't write explicit rules like ‘check if the turn signal is on’. Instead, when a vehicle actually merged from an adjacent lane in front of a Tesla, the system automatically reviewed the recording and backfilled a label: ‘merge will happen in 1.3 seconds’. These auto-generated labels trained the neural network. The model was then deployed in ‘shadow mode’—making predictions but not controlling the vehicle—continuously collecting false-positive cases to feed back into training. After several loops until the error rate became acceptable, they finally enabled control. The unsafe-merge detector launched three months ago was trained this way, with ‘not a single human labeler harmed’ in the process."
+  },
+  {
+   "h": "Each additional nine in safety requires exponentially more visual intelligence",
+   "body": "Andrej Karpathy explained that reaching L4/L5 means pushing accident rates below 99.99% or beyond—a certain number of nines. Each additional nine requires exponential capability increases. The key: extreme visual understanding. Can you tell plastic bags from tires at the roadside? What does the sign say? Will the person looking at their phone cross into your lane? This information exists only in the visual realm, since the entire road infrastructure was designed for human eyes. Therefore, Karpathy concluded, LiDAR is just a shortcut—it sidesteps the real core challenge of visual recognition, creating an illusion of progress but ultimately remaining a crutch at best, good for impressive demos."
+  },
+  {
+   "h": "High-definition maps are a proven pitfall, not the solution",
+   "body": "When asked whether Tesla would use HD maps and lane markings to lock down autonomous-driving areas like competitors, Musk flatly rejected it. HD GPS maps and lane markings make the system extremely fragile—any road construction or temporary detour breaks it. He revealed that Tesla internally did briefly try an HD lane-marking approach before concluding it was a catastrophic mistake and reverting. His principle: vision must handle everything. Map data can only serve as a hint—say, letting the car drive more confidently in familiar neighborhoods—never as a critical dependency."
+  },
+  {
+   "h": "Robotaxi rollout next year—disagreement is only about the timeline",
+   "body": "Musk broke autonomous-driving deployment into three phases: functionality this year reaches ‘completeness’, next year around Q2 reaches reliability where you don't need to watch the road, then comes regulatory approval. He predicted some jurisdictions will approve driverless driving next year, at which point the fleet would gain the capability through a single OTA update. He quipped: ‘the only fair criticism is I'm sometimes late with timelines, but I eventually deliver’, citing Roadster, Model S, Model 3, solar roof, and Powerwall—all previously dismissed as impossible by outsiders but eventually realized."
+  }
+ ],
+ "terms": [
+  {
+   "term": "data engine",
+   "def": "Continuous cycle of fleet-discovered errors, automated labeling, retraining, and redeployment."
+  },
+  {
+   "term": "shadow mode",
+   "def": "A new model that only makes predictions without controlling the vehicle, letting engineers validate performance before enabling actual control."
+  },
+  {
+   "term": "fleet learning",
+   "def": "Using in-service vehicles to automatically collect and label training data, eliminating the need for human annotation."
+  },
+  {
+   "term": "imitation learning",
+   "def": "Using actual human driving trajectories as supervisory signals to train neural networks to mimic human driving behavior."
+  },
+  {
+   "term": "chiplet",
+   "def": "A chip design approach that combines discrete chips manufactured at different process nodes onto a single substrate."
+  }
+ ],
+ "facts": [
+  {
+   "k": "Same neural network frame rate (old → new hardware)",
+   "v": "110 fps → 2,300 fps, 21x improvement"
+  },
+  {
+   "k": "FSD computer total power consumption",
+   "v": "72 watts (target below 100 watts)"
+  },
+  {
+   "k": "Navigate on Autopilot cumulative driving distance",
+   "v": "70 million miles"
+  },
+  {
+   "k": "Successful auto lane-changes accepted",
+   "v": "9 million"
+  },
+  {
+   "k": "Tesla's predicted Robotaxi cost per mile",
+   "v": "below $0.18, vs. gasoline cars ~$0.62, Uber/Lyft $2–3"
+  }
+ ],
+ "quotes": [
+  {
+   "text": "All Tesla cars being produced right now have everything necessary for full self-driving. All you need to do is improve the software.",
+   "translated": false
+  },
+  {
+   "text": "What we're going to explain to you today is that LiDAR is a fool's errand. And anyone relying on LiDAR is doomed.",
+   "translated": false
+  },
+  {
+   "text": "I think simulation, you're fundamentally grading your own homework.",
+   "translated": false
+  },
+  {
+   "text": "LiDAR is really a shortcut. It sidesteps the fundamental problems, the important problem of visual recognition that is necessary for autonomy. And so it gives a full sense of progress and is ultimately a crutch.",
+   "translated": false
+  },
+  {
+   "text": "I think the high precision, the high-type, high-precision GPS maps and lanes are a really bad idea. The system becomes extremely brittle.",
+   "translated": false
+  },
+  {
+   "text": "I feel very confident predicting autonomous robo-taxis for Tesla next year.",
+   "translated": false
+  },
+  {
+   "text": "Manufacturing is insanely difficult. A lot of people I talk to think, like, if you just have the right design, you can like instantly make as much of that thing as the world wants. This is not true.",
+   "translated": false
+  }
+ ],
+ "model": "claude-cli:sonnet"
+}
