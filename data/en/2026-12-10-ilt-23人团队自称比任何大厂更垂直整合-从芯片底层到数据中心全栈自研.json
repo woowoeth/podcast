@@ -1,0 +1,119 @@
+{
+ "slug": "2026-12-10-ilt-23人团队自称比任何大厂更垂直整合-从芯片底层到数据中心全栈自研",
+ "of": "ilt-cb0e34dc11",
+ "source_lang": "en",
+ "title": "23 engineers own data centers and built full stack from ground up",
+ "dek": "Flapping Airplanes isn't betting on smarter models, but on using megakernel and co-design to squeeze every last drop of GPU resources—humans read about 1 billion tokens over 30 years, but models need 100 trillion just to barely qualify.",
+ "why": "Two founders explain GPU, training, and data efficiency from the ground up—essential for understanding compute and model efficiency bottlenecks; their candid entrepreneurship and fundraising talk is valuable too.",
+ "who": "Engineers investigating compute efficiency and model training fundamentals; investors seeking to understand the debate over compute narrative implications for chip stocks.",
+ "skip": "38:54–39:58: low-signal chat about the Doom demo and what makes software good; skip it.",
+ "tags": [
+  "Compute efficiency",
+  "GPU systems",
+  "Data efficiency",
+  "Startup fundraising",
+  "DeepSeek",
+  "Model architecture"
+ ],
+ "points": [
+  {
+   "h": "Model progress might be benchmark gaming, not real generalization",
+   "body": "Asher flags an overlooked risk: since adoption hinges on benchmark scores, data suppliers reverse-engineer 'what data helps you game the benchmark,' creating a hidden test-set training loop. Benchmarks soar; models stay 'very much worse than humans' on unoptimized tasks. Example: frontier math went from 50% to 99%, which sounds stunning. Human median on the same problems: 0%. It never was their strength. He's directly challenging the industry's assumption that rising benchmarks equal rising general intelligence."
+  },
+  {
+   "h": "Ten labs trapped in compute arms race, running identical plays",
+   "body": "Asher sketches the current landscape: roughly ten labs—six or seven American, three or four Chinese—train models on nearly identical architectures, scale, and datasets. (He notes Kimi 'essentially bought all of Anthropic's data.') Result: all models look the same. The whole industry became 'who can stockpile the most compute,' just like Google made everyone too scared to touch search. Big labs are discouraging anyone from trying anything new. Asher admits this landscape makes him 'somewhat depressed,' but also 'very glad'—because it means there's still room to bet that 'history hasn't ended.'"
+  },
+  {
+   "h": "Human brains run 10 petaflops but learn from billions of tokens",
+   "body": "Ben works through the math: the human brain has roughly 300 trillion synapses firing about four times per second, corresponding to roughly 1 quadrillion synaptic firings per second. At about 10 flops per firing, that's roughly 10 petaflops. Multiply by roughly 1 billion seconds (30 years of adulthood) and you get roughly 10^25 flops—the same ballpark as today's best pretrained models. But the data picture inverts: big-lab models train on 100 trillion to 1 quadrillion tokens; humans consume only 1 billion to 10 billion tokens of natural language over a lifetime. They ran an experiment: take the world's highest-quality data, train a model on 1-100 billion tokens. 'It's basically as dumb as a rock.' This suggests an algorithmic gap, not just scale—a data-efficiency chasm between brains and models."
+  },
+  {
+   "h": "Megakernel: demolish operation boundaries to wring out every flop",
+   "body": "Ben explains with a whiteboard diagram: traditional GPU code treats matrix multiply, attention, and other ops as separate kernels with global sync barriers between them. Result: some SMs finish early and idle waiting (stragglers). Megakernel merges all sub-operations into one, gaining full control. Now you can interleave compute-bound and memory-bound ops, prefetch memory before you need it, even schedule network comms to regions closer to NVLink to save roughly one microsecond of latency. Ben compares it to 'squeezing wet sand'—the more complex the system, the more waste (water) trapped inside; but the harder it is to squeeze out."
+  },
+  {
+   "h": "Efficiency gains won't kill compute demand—they'll unlock tenfold model gains",
+   "body": "Ben does the math: Nvidia sells roughly half a trillion dollars in GPU annually. Even capturing an additional 10% value means $50 billion in incremental revenue globally. But the real leverage is model-hardware co-design. If model architecture itself adapted to H100's 132 usable SMs and their diverse capabilities—instead of relying on generic, uniform matmul operations—you'd unlock another order of magnitude in model expressiveness. He calls out Kimi's model as 'beautifully designed' but hardware-hostile with poor inference utilization, while DeepSeek executed far better. He adds a geopolitical note: if co-design happens inside Chinese labs, they'll optimize for Huawei chips, not Nvidia. Implication: American labs need to co-design too."
+  },
+  {
+   "h": "The American DeepSeek isn't open-source—it's system-level co-design",
+   "body": "Ben challenges a popular misconception: many startups chase the 'American DeepSeek' label, assuming it means open source. Wrong. What sets DeepSeek apart from other Chinese models like Alibaba, Kimi, and GLM is deep co-design across system and architecture—MLA reduces attention's memory footprint, sparse attention handles massive batch decoding, dual-pipe parallelism balances expert loads. 'DeepSeek's papers read less like AI papers, more like systems papers written by systems people.' Flapping Airplanes wants to build 'an American-style DeepSeek': same co-design depth, but optimizing for user experience over cost minimization. As Ben puts it: 'China's always beaten us on cost; we've always beaten them on quality.' Co-design, not open source, is the magic."
+  },
+  {
+   "h": "23 engineers own data centers and built full stack from ground up",
+   "body": "Ben describes the organization as having 'the highest vertical integration per capita on the planet': 23 engineers own land, operate a data center, and built full stacks from the kernel layer upward—complete pretraining, post-training, and inference stacks. Only the chips themselves are external; almost everything else is in-house. The team breaks into pretraining, moonshot research, systems, and data-center groups, but with one strict rule: heavy cross-team rotation. Rarely does anyone stay on the same team for a full quarter without moving. The goal: let kernel people and pretraining people align architectural details directly at the whiteboard, without cross-team comms overhead."
+  },
+  {
+   "h": "Superintelligence narrative sparked backlash; they target housing and latency instead",
+   "body": "Ben frames an uncomfortable reality: AI in America is awkward. Trillions in annual capex spent on buildout, yet the dominant public message is 'this will automate all jobs—possibly extinguish humanity,' sparking local data-center backlash. Many labs treat raw intelligence as the endpoint, grounded in genuine belief that superintelligence solves everything—but that also creates 'god-in-a-box' fear. Flapping Airplanes chose narrower targets: universal housing, cheaper and lower-latency inference. Their north star is 'post-WWII American economic recovery,' not superintelligence. Narrower, more concrete, more legible. The bet: tangible progress is public-legible; existential scenarios are not."
+  },
+  {
+   "h": "Long compute by 2028, but watch for capacity oversupply risk",
+   "body": "Asher reflects on semiconductor cycles: by historical patterns, 2028 should bring an AI capacity 'winter'—supply chains only sensed real demand around mid-2025, and full capacity comes roughly two years later, bringing an oversupply wave by late 2027. The real question: can demand keep pace? If not, we could replay the undersupply scenario from COVID—when chip makers, scarred by 2023 (when 'ChatGPT year was actually terrible for semiconductor manufacturers'), stayed conservative on expansion and ended up short. But Asher is 'net long on compute,' noting that models already show superhuman math capability. That signals real economic value in physical-world applications—robots, etc.—will eventually materialize. His bet: demand will stay ahead of the supply curve."
+  }
+ ],
+ "terms": [
+  {
+   "term": "megakernel",
+   "def": "Fuse GPU sub-operations into single kernel, eliminating sync barriers to extract more performance."
+  },
+  {
+   "term": "scaling laws",
+   "def": "The empirical pattern that model performance improves steadily as training data and compute increase."
+  },
+  {
+   "term": "co-design",
+   "def": "Align model architecture with underlying chip capabilities for maximum efficiency."
+  },
+  {
+   "term": "MoE",
+   "def": "Model composed of multiple 'expert' sub-networks, activating only a subset per inference."
+  }
+ ],
+ "facts": [
+  {
+   "k": "Brain compute (estimated)",
+   "v": "about 10 petaflops"
+  },
+  {
+   "k": "Flapping Airplanes team size",
+   "v": "23 people"
+  },
+  {
+   "k": "H100 usable SMs",
+   "v": "132 (144 manufactured, 12 disabled by yield)"
+  },
+  {
+   "k": "Human-cat genetic similarity",
+   "v": "about 92%"
+  },
+  {
+   "k": "Human genome size",
+   "v": "3.2 billion base pairs, roughly 800 megabytes (compressed: roughly 400 megabytes)"
+  }
+ ],
+ "quotes": [
+  {
+   "text": "the median human score in frontier math is 0%. Like, it's not even 1%. It's 0%. This is not the thing that makes humans useful in the, you know, for the most part in the real world.",
+   "translated": false
+  },
+  {
+   "text": "we're not opposed to that. But we're delighted that we get to make the bet here. Like, it's not the end of history, and you can totally go do interesting new things.",
+   "translated": false
+  },
+  {
+   "text": "If you take the most high quality data the world has ever seen, you take one to 10 billion tokens of it and you train a model on it, the model is roughly as dumb as a rock.",
+   "translated": false
+  },
+  {
+   "text": "I think this is actually our biggest advantage is that, I mean, my joke is that we are the most vertically integrated company in the world per capita, right?",
+   "translated": false
+  },
+  {
+   "text": "she told me that she was going to love me, even if I lost all the money, which like, I really appreciated.",
+   "translated": false
+  }
+ ],
+ "model": "claude-cli:sonnet"
+}

@@ -1,0 +1,211 @@
+{
+ "id": "ilt-cb0e34dc11",
+ "slug": "2026-12-10-ilt-23人团队自称比任何大厂更垂直整合-从芯片底层到数据中心全栈自研",
+ "fingerprint": "18d9390a20250e51",
+ "source_id": "ilt",
+ "source": "Invest Like the Best",
+ "source_zh": "Invest Like the Best",
+ "cat": "ai",
+ "cat_by": "episode",
+ "cat_why": "芯片、GPU系统优化、算力效率的技术机制讨论",
+ "tier": 1,
+ "lang": "en",
+ "title_original": "Ben & Asher Spector - Inside the AI Lab Teaching Models to Learn Like Humans - [Invest Like the Best, EP.504]",
+ "published": "2026-12-10T13:00:00Z",
+ "duration": 5654,
+ "audio": "https://traffic.megaphone.fm/CLS9020335976.mp3",
+ "link": "https://colossus.com/episode/the-efficiency-frontier/",
+ "image": "https://megaphone-images.spotifycdn.com/podcasts/e01de2ae-f45b-11f1-9cb4-ebfea97a7852/image/59710b5d453593671a244db037a444d1.jpg?max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+ "youtube_id": "",
+ "video_len": 0,
+ "transcript_url": "https://traffic.megaphone.fm/CLS9020335976.mp3",
+ "digest": {
+  "title": "23人团队自称比任何大厂更垂直整合：从芯片底层到数据中心全栈自研",
+  "dek": "Flapping Airplanes押注的不是更聪明的模型，而是用megakernel和co-design把每一块GPU资源榨干——人类三十年只读了十亿token，模型却要吞下百万亿token才勉强及格。",
+  "why": "两位创始人把GPU、训练、数据效率的底层机制讲得极细，适合想理解算力和模型效率真实瓶颈的人；创业和融资部分的坦诚也值得一听。",
+  "points": [
+   {
+    "t": 489,
+    "h": "模型的进步可能是在刷榜而非真正泛化",
+    "body": "Asher指出一个容易被忽视的风险：模型厂商知道采用率依赖于跑分，于是数据供应商会反过来研究「什么数据能帮你刷榜」，形成一个变相在测试集上训练的循环。结果是评测分数突飞猛进，但模型在很多没被专门优化的领域依然「非常不如人类」。他举例说，frontier math从50%刷到99%听起来惊人，但人类在这道题上的中位数得分是0%——这从来不是人类有用的原因所在。这段话直接质疑了行业默认的「跑分提升=通用智能提升」的叙事。",
+    "spk": "Asher"
+   },
+   {
+    "t": 731,
+    "h": "行业陷入「历史终结」式的算力军备竞赛",
+    "body": "Asher描述当下格局：大约十家实验室（六七家美国、三四家中国）用几乎相同的架构、相同规模、甚至相同数据训练模型——他提到Kimi「几乎把Anthropic的数据全买了」。结果所有模型都长得差不多，整个行业变成「谁能攒到最多算力」的游戏，像极了当年Google让所有人不敢碰搜索引擎一样，大厂也在劝退所有人别尝试新东西。他承认这个局面让他「某种程度上很沮丧」，但也因此「很高兴」——因为这意味着还有空间下注「历史没有终结」。",
+    "spk": "Asher"
+   },
+   {
+    "t": 1463,
+    "h": "人脑约10拍闪，但只用十亿级token就学会了",
+    "body": "Ben给出一套具体推算：人脑约300万亿突触，每秒触发约四次，对应约每秒一千万亿次突触放电，每次按约10 flops估算，得出人脑算力约10拍闪，乘以约十亿秒（30年成年期）得到约10^25 flops——和现在一个优秀预训练模型的算力量级相当。但数据侧完全不同：大厂预训练模型内部可能用到百万亿甚至千万亿token，而人类一生自然语言输入量级只有十亿到百亿token。他们做过实验：拿世界最高质量的数据，只喂一到一百亿token训练模型，「这个模型基本上和石头一样蠢」——说明人和模型之间存在算法层面、而非单纯规模层面的巨大数据效率差距。",
+    "spk": "Ben"
+   },
+   {
+    "t": 1964,
+    "h": "Megakernel：拆掉GPU操作之间的边界来榨干算力",
+    "body": "Ben用黑板图解释：传统GPU编程把矩阵乘法、attention等操作当成一个个独立的kernel，中间有全局同步屏障，导致有的SM提前跑完、空闲等待（straggler）。Megakernel把所有子操作揉进一个操作里，获得完全控制权，从而可以把compute-bound和memory-bound的操作交错执行、提前预取内存、甚至把网络通信调度到离NVLink更近的die上节省约一微秒延迟。Ben把这个过程比作「挤湿沙子」——系统越复杂，沙子里藏的水（浪费的性能）就越多，但也越难挤出来。",
+    "spk": "Ben"
+   },
+   {
+    "t": 2518,
+    "h": "效率提升不是利空算力，而是解锁十倍模型表达力",
+    "body": "Ben算了一笔账：英伟达一年卖出约五千亿美元的GPU，哪怕只多榨出10%价值，就是全球每年500亿美元增量。但真正的大头在于模型与硬件的co-design——如果让模型架构本身适配H100一次能做132件不同事情的特性，而不是像现在这样用同质化的大算子，可能带来另一个数量级的模型能力提升。他点名Kimi的模型「设计得很漂亮」但对硬件不友好、推理利用率差，而DeepSeek在这方面做得好得多，并补充了一个带有政策色彩的判断：如果co-design都发生在中国实验室，他们会为华为芯片而非英伟达芯片做优化。",
+    "spk": "Ben"
+   },
+   {
+    "t": 2779,
+    "h": "美版DeepSeek不是开源，而是系统级co-design",
+    "body": "Ben纠正了一个流行的误解：很多公司争抢「美国版DeepSeek」的标签，以为DeepSeek的特殊之处是开源。他认为真正让DeepSeek与阿里、Kimi、GLM等中国开源模型区分开的，是它在系统与架构层面的深度co-design——MLA降低attention的内存压力、稀疏attention支撑超大batch size解码、专家间负载均衡的dual pipe并行。他说DeepSeek的论文「读起来不像AI论文，更像系统人写的论文」。Flapping Airplanes想做的是「带着美国特色的DeepSeek」：同样做深度co-design，但更看重极致体验而非极致省钱，因为「中国人一直更擅长在成本上打败我们，我们一直更擅长在质量上打败他们」。",
+    "spk": "Ben"
+   },
+   {
+    "t": 3203,
+    "h": "23人公司自己造数据中心、芯片层以上全栈自研",
+    "body": "Ben用「人均垂直整合度全球最高」来形容公司：23人团队拥有土地、数据中心、从芯片底层往上的完整kernel栈、预训练栈、后训练栈和推理栈——除了芯片本身，几乎所有环节都自己做。团队按预训练、moonshot研究、系统、数据中心分组，但规则是鼓励跨组轮换，很少有人在同一个团队待满一个季度不挪动，目的是让搞kernel的人和搞预训练的人能直接在黑板前对齐架构细节，而不需要跨团队沟通成本。",
+    "spk": "Ben"
+   },
+   {
+    "t": 3499,
+    "h": "ASI叙事制造了数据中心的社会反弹，他们选了更具体的目标",
+    "body": "Ben认为当前AI在美国处境有点尴尬：一年投入万亿美元资本开支搞建设，但公众听到的主流信息却是「这东西会让所有工作自动化，甚至可能导致人类灭绝」，结果各地出现对数据中心的抵制。他说很多实验室把发展智能本身当成终极目标，这背后有真诚的信念——相信超级智能能解决一切问题，但也制造了「盒子里装着上帝」式的恐惧。Flapping Airplanes选择了更具体的目标：让每个人都有房子住、让推理更便宜更低延迟，对标的愿景是「二战后美国的经济复兴」而不是追逐ASI本身。",
+    "spk": "Ben"
+   },
+   {
+    "t": 3742,
+    "h": "对算力净看多，但警惕2028年可能的产能过剩",
+    "body": "Asher谈到资本市场对CoreWeave的反应时坦承自己反复想过：按半导体传统周期规律，2028年前后本该是算力的「寒冬」，因为供应链从2025年中才真正意识到需求、到产能释放需要约两年，2027下半年会有「巨大的VR产能洪流」涌入市场。真正的问题是需求能否跟上——如果跟不上，会重演新冠期间芯片厂因2023年「ChatGPT那一年对半导体制造商其实是糟糕的一年」而对扩产保持保守、最终产能不足的剧本。但他最终「net long on compute」，理由是模型已经在数学等领域展现出超人类能力，这让他相信机器人等物理世界应用的经济价值迟早会兑现。",
+    "spk": "Asher"
+   }
+  ],
+  "quotes": [
+   {
+    "t": 671,
+    "spk": "Asher",
+    "raw": "the median human score in frontier math is 0%. Like, it's not even 1%. It's 0%. This is not the thing that makes humans useful in the, you know, for the most part in the real world.",
+    "zh": "人类在frontier math上的中位数得分是0%，连1%都不到，是0%。这不是让人类在现实世界里大多数情况下有用的那个东西。"
+   },
+   {
+    "t": 1220,
+    "spk": "Ben",
+    "raw": "we're not opposed to that. But we're delighted that we get to make the bet here. Like, it's not the end of history, and you can totally go do interesting new things.",
+    "zh": "我们并不反对那套做法。但我们很高兴能在这里下注——这不是历史的终结，你完全可以去做有趣的新事情。"
+   },
+   {
+    "t": 1654,
+    "spk": "Ben",
+    "raw": "If you take the most high quality data the world has ever seen, you take one to 10 billion tokens of it and you train a model on it, the model is roughly as dumb as a rock.",
+    "zh": "如果你拿世界上最高质量的数据，取其中一到一百亿token训练一个模型，这个模型基本上和石头一样蠢。"
+   },
+   {
+    "t": 3313,
+    "spk": "Ben",
+    "raw": "I think this is actually our biggest advantage is that, I mean, my joke is that we are the most vertically integrated company in the world per capita, right?",
+    "zh": "我觉得这其实是我们最大的优势——我开玩笑说，按人均算，我们是全世界垂直整合度最高的公司。"
+   },
+   {
+    "t": 5289,
+    "spk": "Asher",
+    "raw": "she told me that she was going to love me, even if I lost all the money, which like, I really appreciated.",
+    "zh": "她告诉我，就算我把钱全亏光了，她也还是会爱我，这一点我真的很感激。"
+   }
+  ],
+  "facts": [
+   {
+    "k": "人脑估算算力",
+    "v": "约10拍闪（10 petaflops）",
+    "t": 1463
+   },
+   {
+    "k": "Flapping Airplanes团队规模",
+    "v": "23人",
+    "t": 3203
+   },
+   {
+    "k": "H100可用SM数量",
+    "v": "132个（制造144个，12个因良率禁用）",
+    "t": 2024
+   },
+   {
+    "k": "人类与猫的基因相似度",
+    "v": "约92%",
+    "t": 1777
+   },
+   {
+    "k": "人类基因组大小",
+    "v": "32亿碱基对，约800兆字节（压缩后约400兆字节）",
+    "t": 1716
+   }
+  ],
+  "terms": [
+   {
+    "term": "megakernel",
+    "zh": "巨核",
+    "def": "把多个GPU子操作合并成一个内核统一调度，消除操作间同步屏障以榨取更多性能"
+   },
+   {
+    "term": "scaling laws",
+    "zh": "规模法则",
+    "def": "模型性能随训练数据和算力增加而持续提升的经验规律"
+   },
+   {
+    "term": "co-design",
+    "zh": "软硬件协同设计",
+    "def": "让模型架构与底层芯片特性相互适配以获得最大效率"
+   },
+   {
+    "term": "MoE",
+    "zh": "混合专家模型",
+    "def": "模型由多个「专家」子网络组成，每次推理只激活其中一部分"
+   }
+  ],
+  "who": "关注算力效率、模型训练底层机制的工程师，以及想理解算力叙事分歧（是否利空芯片股）的投资人",
+  "skip": "38:54-39:58 关于Doom演示和好软件价值的闲聊段落信息量较低，可跳过",
+  "tags": [
+   "算力效率",
+   "GPU系统",
+   "数据效率",
+   "创业融资",
+   "DeepSeek",
+   "模型架构"
+  ],
+  "quality": {
+   "transcript_source": "asr",
+   "transcript_detail": "local:whisper-large-v3-turbo",
+   "words": 22175,
+   "wpm": 235.3,
+   "timed": true,
+   "verified_quotes": 5,
+   "grounded_facts": 5,
+   "points": 9,
+   "pruned": 6,
+   "approx_timestamps": false
+  }
+ },
+ "generated": "2026-12-15T03:16:13Z",
+ "triage": {
+  "score": 7.0,
+  "why": "创业者访谈，立场清晰数字具体，但缺乏一手失败案例或产品具体说明，难判深度",
+  "kind": "一手访谈",
+  "basis": "notes",
+  "rubric": "3960d9cba5"
+ },
+ "review": {
+  "score": 7.0,
+  "dims": {
+   "density": 8,
+   "faithful": 7,
+   "selection": 9,
+   "concrete": 9,
+   "chinese": 8
+  },
+  "verdict": "上站",
+  "why": "信息密度够、判断与机制清晰、数字准确，但Kimi一处标注不准——把原文「硬件整体利用率差」(crappy utilization)标为「推理利用率差」。其余做到位。",
+  "worst": "[41:58]Kimi模型部分：原文指的是GPU硬件整体utilization糟糕，不仅仅是推理阶段的利用率问题",
+  "model": "haiku",
+  "evidence": "full",
+  "rubric": "33dcd8b985"
+ },
+ "model": "claude-cli:sonnet"
+}
