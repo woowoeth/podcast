@@ -1,0 +1,114 @@
+{
+ "slug": "2026-12-10-latentspace-lovable-的对手不是补贴的编程工具-而是替人写网站的开发者-瓶颈已从写代码",
+ "of": "latentspace-f413becf85",
+ "source_lang": "en",
+ "title": "Lovable's competitor is not the subsidized coding tools but the developers who build websites for people; the bottleneck has moved from writing code to setting up a business",
+ "dek": "Lovable's co-founder and CTO says users compare Lovable with paying a developer a few thousand dollars to build a website, not with the subsidized Codex or Claude Code; the overhead of writing code is turning into the overhead of copying API keys and wiring up a dozen services, so they have extended into backends, databases, payments and running a business.",
+ "why": "This episode explains how a vibe coding product grew from 'generating a front end' into hosting, databases, payments and business operations, and the engineering trade-offs behind it: scaling multi-agent parallelism depends on being able to verify, the harness should steer the model less, and per-message pricing gets its margins wrecked by how verbose a model is.",
+ "who": "Developers and founders who follow AI coding products and agent engineering, and anyone who wants to understand how a vibe coding product expanded from generating code into hosting and running a business.",
+ "skip": "About 2:03–3:58 is the joint-podcast introduction and a Deepgram ad.",
+ "tags": [
+  "Lovable",
+  "Vibe coding",
+  "AI coding",
+  "Multi-agent",
+  "Harness"
+ ],
+ "points": [
+  {
+   "h": "From landing pages to full stack: backend, Postgres, inference, email and payments added one by one",
+   "body": "Asked what Lovable has shipped beyond marketing pages and landing pages, the guest says it did start with landing pages, but early on they judged that models could already do full-stack development, so they first added backend compute and then a database, which is simply Postgres. Around that they kept adding services: LLM inference on the platform, sending email, handling payments. He says the method is to see where users hit friction and remove it item by item; building a somewhat complex product often means signing up for 10, 20 or 30 different services and entering a credit card for each, and while the overhead used to be writing code, it is increasingly copying API keys and connecting services."
+  },
+  {
+   "h": "Scaling multi-agent work depends on being able to verify the result",
+   "body": "Asked whether there is a scaling pattern for 100 or 1,000 agents in parallel, the guest says that as long as you can verify what you are doing, you can start scaling; if the feedback signal on what the agents are doing is poor, both parallel work and long-horizon work are very hard. When building software, build errors and type errors are easy to verify; but Lovable users often want to build a business, and he says 80% of users come to create value for others and monetize in some way, where what needs verifying is whether the product actually provides value to its users, which is much harder. You can look at product metrics and whether people pay for a given version, and on that basis fan out many agents to explore improvements, from small things like landing-page copy to bigger things like the onboarding flow or whole parts of the product."
+  },
+  {
+   "h": "Per-message pricing had its margins wrecked by more verbose new models, so pricing moved to actual output tokens",
+   "body": "Asked about internal benchmarks and evals, the guest is reminded of pricing: they used to charge one credit per message, and when a new model came out it could be more verbose, which hit gross margin. He says the team has always wanted to give users the best model and at times lost quite a lot of money doing so. Over time they changed the pricing model to be based on actual output tokens, so that when switching between models, at least differences in verbosity do not blow up costs."
+  },
+  {
+   "h": "A lot of work on the harness was 'de-harnessing': not over-optimizing for any one model",
+   "body": "The guest says the work around the harness is the biggest piece, and they ended up de-harnessing a lot. The reason is that they switch between different models: they might have optimized the harness heavily for one model, but when the next generation or a different model family arrives, that work is thrown away. So they put a lot of work into adapting their systems quickly to whichever model, in a sense fitting around the model, rather than oversteering it."
+  },
+  {
+   "h": "Against the subsidized Codex and Claude Code, the comparison is the few thousand dollars of hiring a developer",
+   "body": "The host asks how Lovable survives when Codex and Claude Code subscriptions are heavily subsidized and Lovable does not benefit from that. The guest says it comes down to what you actually pay and the value you get: it is ridiculously low compared with before. If you hired him to build a website, you might pay a few thousand dollars; many people used to hire a professional developer for a simple website or something more complex, whereas now they build it themselves with Lovable, faster, and he says he often feels Lovable did it better than he would, and much cheaper, by orders of magnitude. As for tools like ChatGPT that can also write code, he says the difference is what happens after the code is written: you still need somewhere to host it, a database somewhere else, and an analytics platform somewhere else, and Lovable makes all of this simple."
+  },
+  {
+   "h": "Early on they tried to build for future models and over-invested; his advice now is to build for what works today",
+   "body": "Asked how to prepare for models six months out, the guest says that at the beginning of Lovable they did exactly that, wanting to build a system that could leverage the next generation of models, and ended up over-investing in the system. Since then he has gone around giving the advice to build for what works today, because there is so much value in capturing the intelligence of current models and applying it to something, and it is dangerous to skip today's huge opportunity in order to optimize for the future. He also says there is no single right answer and you have to be smart; now, when building the systems that orchestrate agents and run sandboxes, they think about scale, and he thinks they are bottlenecked by the amount of DRAM in the world rather than by the architecture."
+  },
+  {
+   "h": "Rewriting Vite in Rust: one engineer put together a first version in about a week because inputs and outputs are verifiable",
+   "body": "The host mentions that they rewrote Vite in Rust. The guest says it is much easier to rewrite things now than before, while acknowledging there are still complicated parts; one engineer on the team looked at it and said they could optimize it a lot and just needed to rewrite Vite, and his reaction was, rewrite Vite, what are you talking about. The engineer was able to throw it together in about a week, followed by continued work. The host points out that a build tool or compiler is fine as long as the inputs match the outputs, so it is verifiable; the guest adds that if the tool has good test cases it is much easier. He explains the motive as scale: running it locally you don't care about a few hundred megabytes of RAM, but multiplied by a million a day they do, so it made sense to optimize general open-source software for their use case, and the rewrite is now open source."
+  },
+  {
+   "h": "The next bottleneck is on the business side: incorporating a company, bank accounts, a credit card for the agent",
+   "body": "Asked about the next low-level problem they would like to solve that is bottlenecking them, the guest says it is around business things. Earlier he mentioned they want to help users do marketing and sales outbound, have an agent answer support requests, and even help incorporate a company, set up a bank account, and provide a credit card plus another credit card for the agent. He says that if they do incorporation, Estonia has a great API for incorporating businesses, so they might do something there; things that involve the real world are the next frontier of capabilities, where they cannot just write code but need to talk with people."
+  }
+ ],
+ "terms": [
+  {
+   "term": "harness",
+   "def": "The engineering layer around a model that handles prompts, tool calls, context and output processing"
+  },
+  {
+   "term": "drafts",
+   "def": "Forking the preview to try different options in a separate environment, then switching quickly between drafts"
+  },
+  {
+   "term": "slop",
+   "def": "Repetitive, low-effort AI-generated design or content"
+  },
+  {
+   "term": "Vite",
+   "def": "A front-end build tool; the Lovable team rewrote a version in Rust to cut memory use at scale"
+  }
+ ],
+ "facts": [
+  {
+   "k": "Share of users who come to create value and monetize",
+   "v": "80%"
+  },
+  {
+   "k": "Agents that can explore the same problem in parallel (example)",
+   "v": "100"
+  },
+  {
+   "k": "Valuation mentioned in the episode intro",
+   "v": "$13 billion"
+  },
+  {
+   "k": "Annualized revenue mentioned in the episode intro",
+   "v": "600 million"
+  },
+  {
+   "k": "Time to a first version of the Rust rewrite of Vite (about)",
+   "v": "a week"
+  }
+ ],
+ "quotes": [
+  {
+   "text": "before the overhead used to be writing the code, and that is, uh, shifting more and more to, like, copying over API keys and using these different, uh, different services, right?",
+   "translated": "Before, the overhead used to be writing the code, and that is shifting more and more to copying over API keys and using these different services."
+  },
+  {
+   "text": "I think as long as you're able to, to verify what you're doing, you can, you can start scaling it out, right?",
+   "translated": "I think as long as you're able to verify what you're doing, you can start scaling it out."
+  },
+  {
+   "text": "80% of our users come to, uh, create value for others and, and monetize in, in some sort of way.",
+   "translated": "80% of our users come to create value for others and monetize in some sort of way."
+  },
+  {
+   "text": "we've ended up de-harnessing a lot, right?",
+   "translated": "We've ended up de-harnessing a lot."
+  },
+  {
+   "text": "since then I've kind of gone around giving the advice of like, \"Hey, build for what works today,\"",
+   "translated": "Since then I've kind of gone around giving the advice of, 'Hey, build for what works today.'"
+  }
+ ],
+ "model": "grok-bot:manual (hand-translated by this assistant; no model call)"
+}
