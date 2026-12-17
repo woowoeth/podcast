@@ -1,0 +1,130 @@
+{
+ "slug": "2026-12-17-latentspace-dyno-用多路复用把递送变成-ai-问题-省掉约百万美元的猴子实验",
+ "of": "latentspace-e79c42021d",
+ "source_lang": "en",
+ "title": "Dyno turns delivery into an AI problem with multiplexing, skipping a roughly $1 million monkey experiment",
+ "dek": "Dyno Therapeutics co-founders Adrian Veres and Sam Sinai say that by barcoding each viral protein shell and testing hundreds of thousands in parallel in a monkey, they turn \"which shell goes to which organ\" into an AI problem. Their Leap system designs candidates directly, and about half beat the best humans within roughly 20 attempts, skipping a discovery experiment that used to take about a year and a million dollars.",
+ "why": "A rare episode that makes concrete what \"building models for bio\" actually means: why barcoded multiplexing is like going from CPU to GPU, how a black box becomes an interpretable \"gray box,\" how out-of-distribution design avoids hallucination, immune evasion and redosing, and how agents trigger a Jevons-paradox of hiring.",
+ "who": "Researchers, biotech practitioners and investors interested in AI for biology, gene-therapy delivery and high-throughput experiment design.",
+ "skip": "After about 73:00 the founders recount their personal backgrounds and how they met.",
+ "tags": [
+  "AI for drugs",
+  "Gene therapy",
+  "Multiplexing",
+  "Protein design",
+  "Latent Space"
+ ],
+ "points": [
+  {
+   "h": "The Leap system skips a roughly year-long, roughly $1 million discovery experiment",
+   "body": "Veres says that in gene delivery, designing delivery vehicles and testing which ones carry genes to a specific part of the body used to take about a year per discovery round, at up to about $1 million per attempt. Dyno moved that discovery experiment entirely into a machine learning system that proposes candidates directly, which, tested on the same data, do better than humans and better than an equivalent discovery experiment would find. They call the system Leap. Sinai offers an analogy: given a million tweets with no more than ten likes and asked to produce tweets with over ten thousand, Leap can skip the step of making lots of initial ideas and directly propose tweets more liked than anything a human could put out after seeing them all."
+  },
+  {
+   "h": "Not overstating it: about half the results beat the historical best within about 20 attempts",
+   "body": "Veres deliberately avoids overstating the system: about half its output is better than anything they've seen before and better than any human, and in a very low number of attempts, around twenty. He notes these \"ten-like tweets\" are themselves slow and expensive to obtain, not scraped from Twitter but costing about a million dollars and a year per round. In silico they can generate on the order of a billion candidates; in vivo a discovery round in a monkey typically measures about 200,000. The model's generalization lets them skip the discovery experiment that would have cost 200,000 measurements, a year and about a million dollars."
+  },
+  {
+   "h": "Barcoded multiplexing: biology goes from CPU to GPU",
+   "body": "Veres says one core technology is multiplexing: each viral protein shell (capsid) packages a piece of DNA that happens to encode the identity of the shell around it. So after injecting hundreds of thousands of different shells, dissecting out a specific brain region (such as the substantia nigra relevant to Parkinson's) and reading its DNA is a direct physical measurement of which shells reached it. He likens this to CPU versus GPU: robots automating experiments in parallel are like CPUs, while multiplexing lets one skilled staffer by hand match the data-generation bandwidth of a warehouse of robots. Unlike directed evolution, which sees only the surviving \"winners,\" they control data diversity and know what failed, training on the failures too."
+  },
+  {
+   "h": "From black box to \"gray box\": adding mechanistic understanding prevents hallucination",
+   "body": "Sinai says that when Dyno started in 2015 there was no AlphaFold or ESM, only black-box algorithms: inject many samples, ignore the underlying mechanism, and feed the signal to machine learning. Once AlphaFold and others arrived, they could add mechanistic hypotheses, such as whether a shell binds a given receptor, fine-tune structure-based models with in vitro data, and build a \"gray box\" mechanistic map that is no longer purely black box. He says the core curse of black-box optimization is that it starts to hallucinate out of distribution without knowing it; these independent mechanistic signals act as bedrock, telling you \"this doesn't look right anymore\" when the black box tries to fool you. Veres adds that anyone putting this into a person will ask how it works, and you can't just say it came from a black box and they should trust you."
+  },
+  {
+   "h": "Immune evasion is more like \"paraphrasing\"; redosing needs several different shells",
+   "body": "Sinai says the protein shell comes from a mild virus called AAV, and once naturally infected a person may raise neutralizing antibodies, so a gene therapy using the same virus would do nothing or even be toxic through immune overreaction; he notes that statistically two of four people have been exposed enough. The fix is to find what the immune system recognizes on the natural virus and make their shell different there so it appears new. He likens such immune evasion to \"paraphrasing\" rather than a wholly new design, often doable with a linear model, so when he reads a paper calling paraphrasing a design he first asks whether a linear model could have done it. Redosing requires making another shell that reaches the same places but is different, a technological unlock they focus on."
+  },
+  {
+   "h": "Agents don't replace experts; they trigger a Jevons paradox of hiring",
+   "body": "Asked how they use agentic AI, Sinai says biomolecular models aim to reduce the experiments you must run, while agents reduce the number of experts you must consult; but so far agents have not replaced any expert and instead let one expert do much more, so his appetite for hiring has gone up, not down, which the host calls a classic Jevons paradox. He says gene therapy used to need many experts with different skills brought together, and now they can do the same task with fewer experts whose work is covered by agents. The challenge remains whether you can trust that an agent's advice is not a hallucination, since they don't get many tries and must run long experiments."
+  },
+  {
+   "h": "Open-sourcing Psi with Nvidia, then using Phi to let biologists run their own experiments",
+   "body": "Sinai says their stack has a set of biomolecular models, one of which, DinoSci, is an open-weight mini-protein design model trained with Nvidia, which has supported them from the start with expertise and compute; since that part is not strategic to keep in-house, they collaborated to release it. He cites a recent Anthropic agentic run testing many models on designing mini-proteins, which found no single model is best at every type of protein, and theirs is just another in the collection that does well on the class of proteins they care about. Above the models sits an agent layer called Phi, popular internally with experimental biologists who never wanted to touch machine learning and now run hundreds of experiments themselves mostly by prompting, with GPU allocation and even IP conflicts handled for them."
+  },
+  {
+   "h": "Software-engineer parents build gene therapies for their children, with AI lowering the expert barrier",
+   "body": "Veres says the agent application that struck him most is the impact on parents building gene therapies for their families. Some diseases may afflict just 15 children worldwide, and the geneticist tells them to go home and love their kid because nothing can be done; some parents refuse and do it themselves. Some efforts predate the AI era, in cases costing about $30 million, proving it is possible and how many years it takes. He imagines a software-engineer parent whose last biology was a college gen-ed, now needing a molecular biologist, a doctor, manufacturing and regulatory experts; a modern AI system that tutors them to have a productive conversation with those experts is already a huge impact. Dyno does delivery, so it gets to work with these families and provide the vehicle."
+  },
+  {
+   "h": "The north star is \"genetic agency\": putting control in more people's hands",
+   "body": "Sinai says Dyno's north star is \"genetic agency\", the ability to take action at the genetic level to live a healthier life, not just for the brain but muscle and heart, and, as it becomes safer, for conditions people don't usually associate with gene therapy but where it could be a better option. He draws an analogy: two centuries ago surgery was a dangerous branch of medicine you went to only out of options and could often die from; surgery gave you control over your anatomy, and they want delivery vehicles and their payloads to extend the same control to the genetic level throughout the body. He notes population differences may mean the system doesn't work for some groups at first, so they need to expand coverage and give agency to more people."
+  }
+ ],
+ "terms": [
+  {
+   "term": "capsid",
+   "def": "A viral protein shell used to package and deliver DNA"
+  },
+  {
+   "term": "multiplexing",
+   "def": "Barcoding each sample to measure thousands in parallel in one experiment"
+  },
+  {
+   "term": "AAV (adeno-associated virus)",
+   "def": "A mild virus commonly used as a gene-therapy delivery vehicle"
+  },
+  {
+   "term": "blood-brain barrier",
+   "def": "A protective layer around brain blood vessels that filters out viruses and large molecules"
+  },
+  {
+   "term": "out-of-distribution",
+   "def": "Regions beyond the training data where a model is prone to unreliable output"
+  },
+  {
+   "term": "genetic agency",
+   "def": "Dyno's stated goal of letting people act at the genetic level to live healthier lives"
+  }
+ ],
+ "facts": [
+  {
+   "k": "Amino acids encoding one protein shell",
+   "v": "700"
+  },
+  {
+   "k": "Attempts Leap needs to beat the historical best (about)",
+   "v": "20"
+  },
+  {
+   "k": "Measurements per in vivo discovery round (about)",
+   "v": "about 200,000"
+  },
+  {
+   "k": "Share with a neutralizing response to AAV (example)",
+   "v": "2 of 4 people"
+  },
+  {
+   "k": "Cost of parent-built gene therapies (some cases)",
+   "v": "about $30 million"
+  }
+ ],
+ "quotes": [
+  {
+   "text": "seven hundred letters to, to cure every brain disease. That's why we're doing this.",
+   "translated": "seven hundred letters to, to cure every brain disease. That's why we're doing this."
+  },
+  {
+   "text": "about half of the stuff it does is better than anything we've seen before and better than any human in very low number of attempts, so twenty or something.",
+   "translated": "about half of the stuff it does is better than anything we've seen before and better than any human in very low number of attempts, so twenty or something."
+  },
+  {
+   "text": "the analogies to anybody in, you know, CS, going from CPU to GPU is, is actually exactly the right intuition.",
+   "translated": "the analogies to anybody in, you know, CS, going from CPU to GPU is, is actually exactly the right intuition."
+  },
+  {
+   "text": "the core sort of curse of black box optimization has always been that things start to hallucinate out of distribution, and you don't know when you are hallucinating.",
+   "translated": "the core sort of curse of black box optimization has always been that things start to hallucinate out of distribution, and you don't know when you are hallucinating."
+  },
+  {
+   "text": "One way to- Summarize what we do is we apply machine learning to design viruses to do good things.",
+   "translated": "One way to- Summarize what we do is we apply machine learning to design viruses to do good things."
+  },
+  {
+   "text": "What we find is that when we get the same expert with access to more agents, I wanna hire more of them because they can do a lot more.",
+   "translated": "What we find is that when we get the same expert with access to more agents, I wanna hire more of them because they can do a lot more."
+  }
+ ],
+ "model": "grok-bot:manual (hand-translated by this assistant; no model call)"
+}
