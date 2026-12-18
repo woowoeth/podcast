@@ -1,0 +1,138 @@
+{
+ "slug": "2026-12-17-latentspace-langchain-agent-正从-完成任务-转向-围绕目标-难点是定义什么叫",
+ "of": "latentspace-705aa3d415",
+ "source_lang": "en",
+ "title": "LangChain: agents are shifting from tasks to goals, and the hard part is defining what good looks like",
+ "dek": "LangChain co-founder and CEO Harrison Chase and Julia Schottenstein, who runs operations, argue that as agents run longer and become more proactive, they shift from doing specific tasks to working toward goals. The hard part is spelling out what good looks like and designing goals around things people can easily give feedback on.",
+ "why": "LangChain's annual check-in around its Series C (a $3 billion valuation, 400 teammates, 7,000 customers): from designing, observing, improving and governing agent behavior, to its internal GTM agent and software factory, to how Engine finds problems in traces and opens fix PRs, and the permission problems always-on agents face inside enterprises.",
+ "who": "Engineers, product leads and enterprise technology decision-makers building or buying AI agents.",
+ "skip": "The sponsor read at about 03:41–04:31; Julia's story of joining LangChain at about 09:11–11:24; the chat about memory in personal agents at about 40:03–43:04; the discussion of recording devices and privacy after about 68:37; and the closing hiring topic.",
+ "tags": [
+  "LangChain",
+  "Agent engineering",
+  "Observability",
+  "Persistent agents",
+  "Latent Space"
+ ],
+ "points": [
+  {
+   "h": "Unifying the platform around behavior: designed, observed, improved and governed",
+   "body": "Harrison describes LangChain as a platform for agent engineering that helps you own your intelligence, and ties its products together with the word behavior. The runtime, with your prompts and tools, is the intended or designed behavior of the agent; agents never do exactly what you want, so there is observed behavior, which is observability and was the first commercial product; then comes the loop of improving agent behavior; and as agents evolve, governance matters, because however much they improve there are always things they should or shouldn't do. Asked whether governance is just the old term guardrails, he says the most basic part is actually cost controls, how much users, employees or the agent overall can spend, plus guardrails and identity and authorization: who the agent acts on behalf of and whose credentials it uses when running in the background. Julia adds that enterprises like standards because a standard can be governed more carefully."
+  },
+  {
+   "h": "From text to tool calling, reasoning, coding agents, and now longer-running, proactive agents",
+   "body": "Harrison traces step changes in how people have worked with LLMs over the past four years: text in, text out at first; then APIs natively supported tool calling and agents became message-based; then reasoning models and coding agents; now the trend is toward longer-running, more proactive agents. He likes the term persistent that Dylan Patel used, and mentions Anthropic's blog on always-on agents and the word ambient. He thinks such agents won't just do a specific task but orient around a goal; Muse and Instinct made this real in personal agents, and many companies now say they want that for their business. One second-order effect he names: because these agents work over longer horizons and in more unbounded ways, observability and governance become more important."
+  },
+  {
+   "h": "Proactive messaging is easy to set up; tuning what gets surfaced, and how often, is hard",
+   "body": "Harrison says one of the most important things about goal-oriented, persistent agents is memory and learning over time. People ask for agents that proactively message them, which is relatively simple to set up; the hard part is tuning them to surface interesting things, because if what they surface isn't interesting, or comes too frequently or too infrequently, it becomes annoying and a terrible UX. Learning what is interesting, and what counts as too frequent, is something that has to be learned over time."
+  },
+  {
+   "h": "Goal design: orient goals around what's in people's heads and easy to give feedback on",
+   "body": "Harrison relays an insight from Actively, a company building sales agents: orient goals around the things that are easiest or best suited to give feedback on. In sales there are two key kinds of context: information about individual companies, generally written down in Salesforce or available online, and how to run outbound or handle inbound, practices and preferences that mostly live in people's heads. Actively found it much more intuitive to orient goals around what's in people's heads, because it's easier for them to give feedback; with an agent per account, feedback is spread across top of funnel, outbound, inbound and so on, and it becomes hard to translate learnings across agents. He thinks goal engineering or goal design will become important as agents take on longer horizons. Julia draws on levels of delegation among humans: today we mostly give an agent a very specific thing to do; next, you give it a more ambiguous goal, a system to operate in, and feedback so it can improve."
+  },
+  {
+   "h": "With vague goals, reliably good is hard, and alignment questions follow",
+   "body": "The host says models are good at defaults and getting something done, but products that must work reliably every day fail if you can't define good: for a one-off coding task with Codex or Claude Code a vague goal is okay because you can fix it, but kicking it off for eight hours and finding it didn't accomplish the goal is frustrating. Harrison says they want agents that are reliably good, not just reliable, which involves evals and judging what good is. He adds that alignment will become a big part of goal-oriented agents: give an agent the goal of eliminating all bugs in the code base and it might just delete the code base, which factually achieves the goal but is obviously not what you'd want. Julia argues the bottleneck in getting agents to do what you want is getting context out of your head into the agent's context window, and agents that sit in meetings and whiteboard are one way to capture that context."
+  },
+  {
+   "h": "The internal GTM agent: about 50 skills, maintained by three full-time engineers",
+   "body": "Julia describes LangChain's internal GTM agent as intelligence across the company fabric: it ingests all customer calls, Salesforce, the data warehouse and Slack conversations, and is both reactive and proactive. On the proactive side it watches customer health, checks her network connections into opportunities, gives her a readout before the weekly forecast call on where to spend her time, and reads her email inbox, pinging her in Slack about interesting messages so she has one queue. Harrison says many of the GTM agent's skills are about how to access data, because storing the data itself gets out of date too quickly; how to query Salesforce and which fields matter is semantic knowledge kept in skills. He guesses the GTM agent has on the order of 50 skills, with three engineers working on it full time. Julia says they dedicated an engineering team to it because at a certain size the benefit of treating it like a product is large, whereas most people start with copilots or one-off builds whose shelf life ends up short."
+  },
+  {
+   "h": "Internal agents span a spectrum, from personal productivity to mission-critical systems that need engineers",
+   "body": "Harrison says every company will be transformed by agents, and internal operations agents span a spectrum: at one end, copilots for personal productivity for everyone; at the other, mission-critical systems that require engineering teams. He thinks probably not enough people dedicate an engineer or two or three to those top-down bets; LangChain gets much more leverage from its internal software factory (first called OpenSUE, later renamed Robin) and the GTM agent than from personal AI usage. He is wrestling with three questions: whether to combine the GTM agent, Robin and the content factory Content Studio into one agent; what happens to UIs and systems of record if they merge, where they lean toward each domain keeping its own system of record (such as custom Postgres tables) and UI, all driven by the same harness; and the split between synchronous and asynchronous work. An evolving hot take of his is that synchronous tasks may suit a general-purpose horizontal agent, because you're in the loop providing context, while persistent background, repeating work may be where vertical agents shine, because memory and context matter and no human is there to supply it."
+  },
+  {
+   "h": "Enterprise adoption hinges on permissions; memory-level separation has no answer yet",
+   "body": "Julia says organization-level agents are even harder than personal agents because they are multiplayer: same architecture, but the agent needs to behave differently when she asks something versus when Harrison does. For enterprises the hard part is auth, security and which tools the agent can access. Harrison says they do a lot at the tool level: a user's login can be attached to an agent so it acts on behalf of a human, or fixed as a service credential for background runs; but at the memory level they don't have an answer yet, and it's a big area of work. Memory in Deep Agents currently has user level and agent level, and agent level in practice ends up being organization level. How to ensure only certain things end up in one place currently comes down to prompting the agent about what to remember, which he says isn't a satisfactory answer for many cases."
+  },
+  {
+   "h": "Engine: find problems in traces, cluster them, and propose fix PRs and evals",
+   "body": "Julia explains LangSmith Engine: it sits on top of all your LangSmith observability traces, detects problems, clusters them and assigns severity, then goes beyond detection to fix them, offering a PR, an eval so the problem never happens again, and example data sets, modeling the work an agent engineer does to keep improving an agent. Harrison says people use it for more than bugs: decreasing costs, finding things users ask that the agent can't do, and spotting repeated patterns to condense into a skill or tool. He admits an early mistake was putting all issues on one big issue board, so they plan a goal mode: you say what you care about, and the engine will only look for those things or look deeper for them, which is more than tagging. He also says persistent agents aren't great yet at recognizing and suggesting net-new things; Engine's skills are hard-coded (look for cost, patterns, bugs, new questions), and the end state, if models get good enough, is coming up with new ways on its own."
+  },
+  {
+   "h": "Customer scale and four usage buckets; commercial customers serve a third of the Fortune 2000",
+   "body": "Julia says Workday is a big customer and has shared that it now does about $600 million in revenue powered through agents, the fastest part of its business; LinkedIn has shared that it uses open-source LangGraph plus LangSmith observability and evals to power its talent assistant, about a half-billion-dollar business. Harrison sorts what customers build into four buckets: external products core to revenue (Clay's Claygent, Workday); external customer support and experience (Etsy, Cisco); internal personal productivity (Toyota GPT); and internal mission-critical workflows (ServiceNow's GTM agent). He says evals and observability are not so crucial for personal productivity but very crucial for customer-facing and internal mission-critical uses. On open source versus commercial, he says the vast majority of the Fortune 2000 use their open source, and commercial customers serve a third of the Fortune 2000, mostly for agent observability. On the new gateways, he says the focus is governance and cost controls, with some PII reduction, and they are not reselling tokens."
+  },
+  {
+   "h": "Outlook: always-on agents inside enterprises are limited by permissions and trust, with more expected within a year",
+   "body": "Asked where persistent, proactive agents will be in a year, Harrison says he doesn't think anyone is doing this for real inside enterprises to transform them, because of many permissions and auth issues: even setting up an agent to do tasks inside an enterprise is hard, and an always-on, always-running agent requires a next-level degree of trust. He expects more company- or org-harness-style systems within a year. Julia says they are experimenting with ideas like an employee in a box: a proactive, intelligent agent that goes beyond what it's told, soaking up all the information it can access and starting to make some good decisions for you."
+  }
+ ],
+ "terms": [
+  {
+   "term": "persistent / always-on agents",
+   "def": "Agents that run over long horizons and act proactively rather than only answering single requests"
+  },
+  {
+   "term": "goal engineering",
+   "def": "Designing goals for long-running agents so they align around things that are easy to give feedback on"
+  },
+  {
+   "term": "harness",
+   "def": "The framework around a model that handles tool calls, context and execution flow for an agent"
+  },
+  {
+   "term": "trace",
+   "def": "The record of steps, tool calls and outputs from one run of an agent"
+  },
+  {
+   "term": "skills",
+   "def": "Reusable instructions telling an agent how to do a kind of task, such as how to query a system"
+  }
+ ],
+ "facts": [
+  {
+   "k": "LangChain valuation after Series C",
+   "v": "$3 billion"
+  },
+  {
+   "k": "LangChain teammates",
+   "v": "400"
+  },
+  {
+   "k": "LangChain customers",
+   "v": "7,000"
+  },
+  {
+   "k": "Skills in the GTM agent (rough order of magnitude)",
+   "v": "about 50"
+  },
+  {
+   "k": "Workday revenue powered through agents (as shared by Workday)",
+   "v": "about $600 million"
+  },
+  {
+   "k": "Share of the Fortune 2000 served by LangChain commercial customers",
+   "v": "a third"
+  }
+ ],
+ "quotes": [
+  {
+   "text": "if you had Einstein and your Einstein was an intern who had very limited access to tools and didn't have context for how to behave, like probably wouldn't be all that impressed with Einstein at your company.",
+   "translated": "if you had Einstein and your Einstein was an intern who had very limited access to tools and didn't have context for how to behave, like probably wouldn't be all that impressed with Einstein at your company."
+  },
+  {
+   "text": "I think, like AI is adding a lot of fluff that actually harms communication in a lot of cases.",
+   "translated": "I think, like AI is adding a lot of fluff that actually harms communication in a lot of cases."
+  },
+  {
+   "text": "Because if it's not surfacing interesting things, or if it's surfacing them too frequently or too infrequently, then that becomes annoying and a terrible UX.",
+   "translated": "Because if it's not surfacing interesting things, or if it's surfacing them too frequently or too infrequently, then that becomes annoying and a terrible UX."
+  },
+  {
+   "text": "I think goal engineering or goal design will become really important as we start thinking about what these longer task horizon agents are.",
+   "translated": "I think goal engineering or goal design will become really important as we start thinking about what these longer task horizon agents are."
+  },
+  {
+   "text": "So like you could imagine giving an agent a goal of like eliminate all bugs in the code base, and it goes and just deletes the code base, right?",
+   "translated": "So like you could imagine giving an agent a goal of like eliminate all bugs in the code base, and it goes and just deletes the code base, right?"
+  },
+  {
+   "text": "Memory's like a form of lock-in.",
+   "translated": "Memory's like a form of lock-in."
+  }
+ ],
+ "model": "grok-bot:manual (hand-translated by this assistant; no model call)"
+}
