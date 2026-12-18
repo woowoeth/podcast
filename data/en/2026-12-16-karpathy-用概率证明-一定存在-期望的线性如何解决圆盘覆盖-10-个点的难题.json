@@ -1,0 +1,105 @@
+{
+ "slug": "2026-12-16-karpathy-用概率证明-一定存在-期望的线性如何解决圆盘覆盖-10-个点的难题",
+ "of": "karpathy-8e87f1cdaf",
+ "source_lang": "en",
+ "title": "Proving existence with probability: how linearity of expectation settles covering 10 points with disks",
+ "dek": "A 3Blue1Brown puzzle explainer: given any 10 points in the plane, can they always all be covered by disjoint unit disks? The answer is yes. Instead of constructing a placement, the proof slides a hexagonal packing of circles to a random position and finds that the expected number of covered points is 9.07; if some set could never be fully covered, that expectation could not exceed 9, a contradiction.",
+ "why": "A deterministic existence question solved by the probabilistic method: first compute the probability π/√12 ≈ 0.907 that a single point lands inside a circle, use linearity of expectation (which holds even when variables are correlated) to get the expected number of covered points out of 10, then use an expectation above 9 to conclude that some position must cover all 10.",
+ "who": "Readers who enjoy math puzzles and are curious about the probabilistic method and combinatorial arguments.",
+ "skip": "The closing notes on Patreon solutions and the virtual career fair.",
+ "tags": [
+  "Mathematics",
+  "Probabilistic method",
+  "Linearity of expectation",
+  "3Blue1Brown"
+ ],
+ "points": [
+  {
+   "h": "The question: can any 10 points always be covered by disjoint unit disks?",
+   "body": "The video asks: you have 10 points somewhere in the plane and want to cover them all with unit disks of radius 1; the one rule is that the disks must be disjoint and never overlap. Can you always do this, or is it possible to construct some adversarial set of 10 points such that any way of covering them forces some disks to overlap? He notes that 10 sufficiently close points could be covered by one disk, and 10 really far away points by 10 distinct disks. On whether the disks are open or closed, he chooses open, so the boundary is not part of the disk and two tangent disks don't count as overlapping, and says at the end that it doesn't really matter."
+  },
+  {
+   "h": "Trying a hexagonal packing: it seems to work, but is hard to prove",
+   "body": "One strategy is to start with the densest possible packing of circles, arranged in a hexagonal lattice. For a particular position some points might fall into the gaps, but you can try sliding the lattice around to see whether some position gets all the dots inside the circles. He says that playing with random sets of dots, it does seem that wherever the 10 points are, there is always some lattice position that covers them; but such play is only suggestive, and it's hard to prove it is always true, since an adversarial set strategically placed to fall into the gaps is unlikely to turn up through random play. He adds that it's hard to see where you would even start in constructing such a set."
+  },
+  {
+   "h": "A different question: the chance a point lands in a circle under a random shift is π/√12 ≈ 0.907",
+   "body": "He suggests that when stuck, it can help to answer a different question about the same setup. Here: for a particular point in the plane, if you slide the packed circles around at random, what's the probability that the point ends up inside one of the disks? Drawing the hexagonal grid in which each circle is inscribed, that probability is the area of the circle divided by the area of its enclosing hexagon. The hexagon breaks into six equilateral triangles whose height is the radius 1, so each triangle's base is 2/√3 and its area 1/√3; all six give 6/√3 = √12, while the circle's area is π. The ratio is π/√12, approximately 0.907, so an individual point falls in the circles with over a 90% probability."
+  },
+  {
+   "h": "Linearity of expectation: the expected value of a sum is the sum of expected values, even with correlation",
+   "body": "Naively multiplying 0.907 by 10 suggests about 9.07 of the 10 points fall inside the circles on average. One could object that you can't just add probabilities like this, because the points may be correlated: points very close together tend to be covered or uncovered together. He says this is one of those rare times when the naive thought turns out to be true, thanks to linearity of expectations: the expected value of a sum of random variables equals the sum of their expected values, and this remains true even if the variables are correlated. With two dice, the sum has expected value 3.5 + 3.5 = 7 when independent; if the dice are correlated, for instance so the second is more likely high when the first is 6, the expected sum is still 7 as long as each die still shows each value with probability 1/6, even though the distribution of the sum changes, with 2 or 12 becoming notably more likely."
+  },
+  {
+   "h": "Making it rigorous with indicator scores: for any fixed 10 points, the expected number covered is 9.07",
+   "body": "To make this rigorous, assign each point a score of 1 if it sits inside a circle and 0 if outside. For a random lattice position, the expected value of that score is just the probability of falling inside, 0.907. The total number of covered points is the sum of those 10 scores, a sum of 10 random variables, so by linearity its expected value is the sum of the individual ones, 10 × 0.907 = 9.07, even though the points are correlated. He stresses this is not about randomly chosen points: for any fixed choice of 10 points, if you choose a random translation of the lattice, the expected number of points falling inside the circles is 9.07."
+  },
+  {
+   "h": "Back to the deterministic question: an expectation above 9 means some position covers all 10 points",
+   "body": "The puzzle asked a deterministic question: can all arrangements be covered, or is there even one adversarial example? He reconnects the probabilistic result: the expectation is the probability that n points are inside times n, summed over n from 0 to 10. If there were an adversarial choice of 10 points that could never all fit in the circles, the probability that the count is 10 would be 0, and the expectation could not be more than 9; in reality it is 9.07, a contradiction. So no matter the choice of points, however clever the adversary, some lattice position covers them all. On open versus closed disks: if they were closed and not allowed to touch, you only need to space the lattice slightly more; the probability for a given point drops a little and the expectation falls slightly below 9.07, but as long as it remains above 9 the argument still holds."
+  },
+  {
+   "h": "The probabilistic method: it proves existence but doesn't show how to construct it",
+   "body": "He finds the argument extremely clever: a deterministic question made progress by being made probabilistic and asking about an expected value. It lets you conclude that some lattice position has the desired property, but tells you nothing about how to construct it; it is very abstract. He says this tactic is widely used across many corners of math, known broadly as the probabilistic method, and was a favorite of Paul Erdős; it feels like magic the first time, but is worth remembering as a problem-solving tool. The key moral he wants remembered is that distracting yourself by asking a completely different question about the same setup ultimately paid off, a reminder that curiosity for its own sake brings progress as well as joy. He adds that this was one of four puzzles from the year where you could use linearity of expectations, and the other three are not nearly as difficult."
+  }
+ ],
+ "terms": [
+  {
+   "term": "linearity of expectation",
+   "def": "The expected value of a sum of random variables equals the sum of their expected values, even when the variables are correlated"
+  },
+  {
+   "term": "probabilistic method",
+   "def": "A non-constructive way of proving that an object exists using probabilistic arguments, often associated with Erdős"
+  },
+  {
+   "term": "hexagonal lattice",
+   "def": "The arrangement of circles in their densest packing"
+  },
+  {
+   "term": "unit disk",
+   "def": "A disk of radius 1"
+  }
+ ],
+ "facts": [
+  {
+   "k": "Probability a single point lands inside a circle",
+   "v": "π/√12 ≈ 0.907"
+  },
+  {
+   "k": "Expected number of covered points out of 10",
+   "v": "9.07"
+  },
+  {
+   "k": "Threshold in the contradiction argument",
+   "v": "9"
+  },
+  {
+   "k": "Expected sum of two dice",
+   "v": "7"
+  }
+ ],
+ "quotes": [
+  {
+   "text": "While that complaint seems reasonable, this is one of those rare times in math when the naive thought turns out to be true thanks to a magical fact from probability known as the linearity of expectations.",
+   "translated": "While that complaint seems reasonable, this is one of those rare times in math when the naive thought turns out to be true thanks to a magical fact from probability known as the linearity of expectations."
+  },
+  {
+   "text": "What makes this fact surprising is that it remains true even if the variables are correlated.",
+   "translated": "What makes this fact surprising is that it remains true even if the variables are correlated."
+  },
+  {
+   "text": "Here we have a deterministic question, and yet somehow we made progress by making it probabilistic and asking about a certain expected value.",
+   "translated": "Here we have a deterministic question, and yet somehow we made progress by making it probabilistic and asking about a certain expected value."
+  },
+  {
+   "text": "Interestingly, it let us conclude that some choice of lattice position is going to give us the property we want, but it tells us nothing about how to actually construct it.",
+   "translated": "Interestingly, it let us conclude that some choice of lattice position is going to give us the property we want, but it tells us nothing about how to actually construct it."
+  },
+  {
+   "text": "The fact that distracting ourselves by asking a completely different question about the same setup ultimately paid off is a reminder that curiosity for its own sake doesn't just bring us joy when we do math, it actually brings progress as well.",
+   "translated": "The fact that distracting ourselves by asking a completely different question about the same setup ultimately paid off is a reminder that curiosity for its own sake doesn't just bring us joy when we do math, it actually brings progress as well."
+  }
+ ],
+ "model": "grok-bot:manual (hand-translated by this assistant; no model call)"
+}
