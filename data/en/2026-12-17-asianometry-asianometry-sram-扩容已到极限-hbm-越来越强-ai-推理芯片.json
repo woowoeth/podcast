@@ -1,0 +1,151 @@
+{
+ "slug": "2026-12-17-asianometry-asianometry-sram-扩容已到极限-hbm-越来越强-ai-推理芯片",
+ "of": "asianometry-ec86012e6c",
+ "source_lang": "en",
+ "title": "Asianometry: SRAM scaling has hit its limit and HBM keeps getting better, leaving a memory gap in the middle for AI inference chips",
+ "dek": "Asianometry uses the story of hard drive capacity exploding in the early 2000s while access speeds failed to keep up to show how imbalances between storage tiers give rise to new middle layers. Today HBM capacity and bandwidth keep improving while on-chip SRAM density barely grows, so many inference chips are built as \"mostly SRAM\" but are limited in capacity and must shard models across many chips. The author expects the gap to persist and reviews possible fillers such as advanced packaging and gain cells.",
+ "why": "The Asianometry video \"The Missing Piece Between SRAM and HBM\", moving from the imbalance between hard drives and DRAM and the arrival of flash SSDs as an intermediate cache, to the gap between HBM and SRAM, changes in on-chip memory across five TPU generations, the capacity and sharding problems of SRAM accelerators such as Groq, Cerebras and Trainium, and candidate solutions including advanced packaging, stacking and gain cells.",
+ "points": [
+  {
+   "h": "Hard drive capacity soared over a decade, but mechanical access speeds barely improved, and random access per byte fell",
+   "body": "The narrator starts with a story from the early 2000s. In 1997 IBM commercialized the GMR spin-valve read head, which uses the giant magnetoresistance effect, producing a big step up in hard drive capacity; areal density doubled each year between 1998 and 2002 and still grew 30-40% a year between 2003 and 2009. In 1995 an enterprise HDD had maybe nine gigabytes; ten years later in 2005 it had 150 gigabytes, and a top-line consumer drive 500 gigabytes. The problem was that capacity grew far faster than access speed: HDD capacity surged 10-50 times between 1995 and 2005, but rotation speeds only doubled, reducing random IOPS per stored byte by 10 times."
+  },
+  {
+   "h": "Jim Gray: we can store more than we can access; the ratio of hard drive to RAM rose from about 30:1 to 100:1",
+   "body": "The narrator quotes Jim Gray in 2003: \"We have an embarrassment of riches in that we're able to store more than we can access,\" with capacities doubling each year while access times improved at 10 percent per year. One remedy is lots of faster RAM as a cache, since DRAM responds in nanoseconds and HDDs in milliseconds. But HDD capacities also far outran DRAM: in 1992 the median PC had a storage-to-RAM ratio of about 30:1, 120 megabytes of storage to 4 megabytes of RAM; by 1999 it had soared to 100:1, 13 gigabytes of HDD to 128 megabytes of RAM. Crucial data still fell back onto the HDD, and anything that touched the HDD got slow."
+  },
+  {
+   "h": "Flash SSDs filled the gap between DRAM and hard drives, a precedent for imbalance between tiers creating new opportunities",
+   "body": "The narrator says the options were adding more expensive DRAM, storing \"cooler\" files that need fewer random accesses, or finding something faster that slots between DRAM and the HDD. Around the mid-2000s, flash solid state drives became cheap enough to serve as a cache between the HDD and DRAM, with the right read/write speeds and cost per gigabyte for that position. By 2008 system vendors like Sun were regularly including SSDs; one 2009 test found random access read and write latency across 500 gigabytes improving by 40 times. The moral, he says, is to look for imbalances between memory hierarchy tiers, which produce bottlenecks, performance dips and opportunities for something new."
+  },
+  {
+   "h": "HBM emerged because GPUs needed massive bandwidth, but its capacity-to-bandwidth ratio has been steadily declining",
+   "body": "The narrator says people use HBM for its capacity and bandwidth. It was originally developed because AMD needed a new main memory product with massive bandwidth, as large, massively parallel GPUs had to be fed with data that existing system DRAM could not supply. An HBM4 stack stores about 36 gigabytes and has bandwidth currently rated at something like 2-3 terabytes per second. He notes that the ratio of HBM storage capacity to bandwidth has been steadily declining, and HBM4 didn't improve capacity over HBM3e, perhaps because stacks are getting too high or vendors are making room for HBF."
+  },
+  {
+   "h": "SRAM is fast and power-efficient but not dense: TSMC's A14 SRAM density is still about a tenth of DRAM's",
+   "body": "The narrator says SRAM is awesome, but it is also dead. SRAM is embedded on-chip memory whose building block is a six-transistor bitcell using a bistable latch; sitting next to the logic, it can offer 5, 30, even 100+ terabytes per second, versus 2-3 for HBM4; it uses less power and can be made in a CMOS process alongside logic. The problem is that SRAM is not dense and has long been at its scaling limit. TSMC's N2 SRAM, even with a gate-all-around transistor, improves density only 10%, with a bitcell of about 0.021 square micrometers; the next-generation A14 shrinks to 0.017 square micrometers, about 47 megabits per square millimeter, a 24% boost. But DRAM on the 1B node, which ramped in 2022, has 430-450 megabits per square millimeter, some ten times higher. He says the A14 move is basically one-time, and Moore's Law for SRAM is dead as a doornail."
+  },
+  {
+   "h": "TPU evolution: V4 added an intermediate SRAM cache, the next generation removed it, and the 2026 inference chip TPU 8i tripled on-chip SRAM",
+   "body": "The narrator uses five TPU generations to illustrate balancing HBM and SRAM. The 2017 TPU had 16 gibibytes of HBM and a 32 mebibyte SRAM scratchpad, with HBM bandwidth of about 700 gigabytes per second. The 2020 TPU V4 added 128 mebibytes of SRAM as an intermediate cache called Common Memory (CMEM), 160 in total with other SRAM, with 2 terabytes per second read and 1 terabyte per second write; it boosted application performance and was perceived to cost less than doubling HBM bandwidth. But nearly a third of the big V4 die is taken up by CMEM. Google apparently decided this intermediate hierarchy did not work: the next TPU eliminated CMEM and reduced total on-chip SRAM to 128 mebibytes, staying there for a few years while performance came from improved HBM. In 2026 the dedicated inference chip TPU 8i broke the pattern, tripling on-chip SRAM to store the model's KV cache. Designer Norman Jouppi said in an interview that the chip is \"mostly SRAM\"."
+  },
+  {
+   "h": "The essence of the gap: the right balance of SRAM to HBM is needed, but HBM is too good and SRAM doesn't scale, so many inference chips are mostly SRAM",
+   "body": "The narrator says this is the SRAM-HBM gap in a nutshell: the right balance of SRAM to DRAM/HBM is needed, but HBM's bandwidth and capacity have gotten too good, and since SRAM does not scale, everyone starts designing specialized inference chips that are mostly SRAM. He notes inference is splitting into two phases: prefill is compute-constrained and best run by a GPU, while decode is constrained by memory bandwidth; HBM is fast but SRAM is faster."
+  },
+  {
+   "h": "Groq, Cerebras and Trainium3SR bet on SRAM, but capacity is small, so models must be sharded across many chips",
+   "body": "The narrator lists examples: Groq, \"acquired\" by Nvidia for about $20 billion, has LPUs that are roughly 40-50% SRAM; Amazon recently announced Trainium3SR, a decode-dedicated accelerator that sounds similar to the Groq LPU; Cerebras, now a publicly traded $30 billion company, maximizes SRAM by using the whole wafer. The problem is small capacity: the Nvidia Groq 3 LPX has 500 megabytes of storage, and the Cerebras chip covering an entire wafer has only 44 gigabytes of total SRAM. Model weights therefore have to be sharded across many chips: at Hot Chips 2024 Cerebras talked about using 4 wafer-scale chips to store Llama 3.1-70B, about 140 gigabytes; the Nvidia Groq 3 system has 256 mostly-SRAM LPU chips for about 128 gigabytes of SRAM. A side effect of sharding is not fully utilizing all available bandwidth."
+  },
+  {
+   "h": "Models and KV caches keep growing, and SRAM accelerators seem to be fighting a losing battle",
+   "body": "The narrator says today's leading-edge open source models are already touching 2 terabytes, and KV caches get very big, especially with long-running agentic jobs. D-Matrix founder Sid Sheth recalled that their first product was an SRAM accelerator, but they soon recognized it didn't scale: \"You can't out-game model growth just by packing more memory into one chip. Everyone needs external memory eventually.\" The narrator thinks that if an option existed with more capacity than SRAM plus more bandwidth than DRAM/HBM, the metaphorical flash SSD, people would take it."
+  },
+  {
+   "h": "Candidates: advanced packaging stacking DRAM, stackable gain cells, and stranger routes like ferroelectric or photonic memory",
+   "body": "The narrator says several companies, D-Matrix included, have gone to advanced packaging, fusing DRAM or something like it on top of SRAM chips. But packaging has limits: SRAM can be stacked on SRAM, but more stacks mean more distance, and soon one might as well go to HBM with greater cheap capacity; stacking DRAM on top brings thermal problems, since DRAM's refresh rate goes up and bandwidth down when hot, while SRAM weathers heat far better. Another option with potential is gain cells, 1T DRAMs with no dedicated capacitor storage node. In October 2026, Georgia Tech professors Suman Datta and Shimeng Yu emerged from stealth with a startup called Nagare Labs working on stackable gain cell memory aimed at exactly the niche between SRAM and HBM. He doubts silicon gain cells work commercially, so it would need a new material, and new materials tend to mean inefficient supply chains. There are also ferroelectric or photonic SRAMs and compute-in-memory SRAMs, which he says he doesn't know what to make of yet."
+  },
+  {
+   "h": "The author's view: the gap will persist and shape the thinking of system architects and model makers until something emerges",
+   "body": "His best, measured take is that the SRAM-HBM gap will persist, bleeding into the minds of system architects and model makers and becoming incorporated into the designs of everything they make. That continues until something emerges, and if or when it finally does, that guy is going to make a lot of money."
+  }
+ ],
+ "quotes": [
+  {
+   "text": "We have an embarrassment of riches in that we're able to store more than we can access.",
+   "translated": "We have an embarrassment of riches in that we're able to store more than we can access."
+  },
+  {
+   "text": "you have all this innovation. Above it at Tier 0, we got just SRAM. And therein lies the issue. SRAM is awesome, but it is also dead.",
+   "translated": "you have all this innovation. Above it at Tier 0, we got just SRAM. And therein lies the issue. SRAM is awesome, but it is also dead."
+  },
+  {
+   "text": "Moore's Law for SRAM is dead as a doornail.",
+   "translated": "Moore's Law for SRAM is dead as a doornail."
+  },
+  {
+   "text": "My main point here is that companies today value SRAM’s performance so much that they are willing to fab these chips that are nearly half SRAM.",
+   "translated": "My main point here is that companies today value SRAM’s performance so much that they are willing to fab these chips that are nearly half SRAM."
+  },
+  {
+   "text": "You can’t out-game model growth just by packing more memory into one chip. Everyone needs external memory eventually.",
+   "translated": "You can’t out-game model growth just by packing more memory into one chip. Everyone needs external memory eventually."
+  }
+ ],
+ "facts": [
+  {
+   "k": "Enterprise HDD capacity in 1995",
+   "v": "about nine gigabytes"
+  },
+  {
+   "k": "Enterprise HDD capacity in 2005",
+   "v": "150 gigabytes"
+  },
+  {
+   "k": "Median PC storage-to-RAM ratio in 1992",
+   "v": "about 30:1"
+  },
+  {
+   "k": "Median PC storage-to-RAM ratio in 1999",
+   "v": "100:1"
+  },
+  {
+   "k": "Capacity of one HBM4 stack",
+   "v": "about 36 gigabytes"
+  },
+  {
+   "k": "TSMC A14 SRAM density",
+   "v": "about 47 megabits per square millimeter"
+  },
+  {
+   "k": "1B-node DRAM density",
+   "v": "430-450 megabits per square millimeter"
+  },
+  {
+   "k": "Increase in on-chip SRAM in TPU 8i",
+   "v": "three times"
+  },
+  {
+   "k": "Amount of Nvidia's Groq acquisition",
+   "v": "about $20 billion"
+  },
+  {
+   "k": "Total SRAM on the Cerebras wafer-scale chip",
+   "v": "44 gigabytes"
+  },
+  {
+   "k": "Storage on the Nvidia Groq 3 LPX",
+   "v": "500 megabytes"
+  }
+ ],
+ "terms": [
+  {
+   "term": "SRAM",
+   "def": "Static random-access memory embedded on chip; fast and low-power but low-density and hard to keep shrinking"
+  },
+  {
+   "term": "HBM",
+   "def": "High-bandwidth memory: stacked DRAM that gives GPUs and other parallel chips large capacity and high bandwidth"
+  },
+  {
+   "term": "KV Cache",
+   "def": "Intermediate state stored during model inference, like the model's short-term memory and scratchpad"
+  },
+  {
+   "term": "Decode",
+   "def": "The inference phase that generates tokens one by one, constrained by memory bandwidth"
+  },
+  {
+   "term": "Gain Cell",
+   "def": "A memory cell without a dedicated capacitor storage node, using a transistor gate as the node"
+  },
+  {
+   "term": "sharding",
+   "def": "Splitting model weights across multiple chips"
+  }
+ ],
+ "who": "Readers following AI chips, memory hierarchies, inference hardware and the semiconductor industry.",
+ "skip": "The opening recap of the previous HBF video; the joke about gain cells.",
+ "model": "grok-bot:manual (hand-translated by this assistant; no model call)"
+}

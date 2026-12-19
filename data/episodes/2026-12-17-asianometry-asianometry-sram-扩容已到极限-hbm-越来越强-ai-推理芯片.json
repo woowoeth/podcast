@@ -1,0 +1,259 @@
+{
+ "id": "asianometry-ec86012e6c",
+ "slug": "2026-12-17-asianometry-asianometry-sram-扩容已到极限-hbm-越来越强-ai-推理芯片",
+ "fingerprint": "ffe535c17689db86",
+ "source_id": "asianometry",
+ "source": "Asianometry",
+ "source_zh": "Asianometry",
+ "cat": "ai",
+ "cat_by": "episode",
+ "cat_why": "讲 AI 芯片中 SRAM 与 HBM 之间的存储层级缺口（本助手人工判定，未经 triage.classify 模型）",
+ "tier": 1,
+ "lang": "en",
+ "title_original": "The Missing Piece Between SRAM and HBM",
+ "published": "2026-12-17T23:00:21Z",
+ "duration": 1123,
+ "audio": "",
+ "link": "https://www.youtube.com/watch?v=pxkCeRGgvqM",
+ "image": "https://i1.ytimg.com/vi/pxkCeRGgvqM/hqdefault.jpg",
+ "youtube_id": "pxkCeRGgvqM",
+ "video_len": 0,
+ "transcript_url": "https://www.youtube.com/watch?v=pxkCeRGgvqM",
+ "digest": {
+  "title": "Asianometry：SRAM 扩容已到极限，HBM 越来越强，AI 推理芯片夹在中间的内存缺口",
+  "dek": "Asianometry 借用 2000 年代初硬盘容量暴涨、访问速度跟不上的故事，说明存储层级之间失衡会催生新的中间层。如今 HBM 的容量和带宽持续提升，而片上 SRAM 密度几乎不再增长，许多推理芯片因此做成「大半是 SRAM」，却受限于容量、只能把模型切分到大量芯片上。作者认为这个缺口会持续存在，并梳理了先进封装、Gain Cell 等可能的填补方向。",
+  "why": "Asianometry 视频《The Missing Piece Between SRAM and HBM》，从硬盘与 DRAM 比例失衡讲到闪存 SSD 作为中间缓存的出现，再分析 HBM 与 SRAM 的差距、TPU 五代的片上内存变化、Groq、Cerebras、Trainium 等 SRAM 加速器的容量与切分问题，以及先进封装、堆叠和 Gain Cell 等候选方案。",
+  "points": [
+   {
+    "t": 64,
+    "h": "硬盘容量十年暴涨，但机械访问速度只提升了一点，随机访问能力反而下降",
+    "body": "作者从 2000 年代初的故事讲起。1997 年 IBM 将利用巨磁阻效应的 GMR 自旋阀读头商业化，硬盘容量大幅跃升；1998 到 2002 年面密度每年翻倍，2003 到 2009 年仍保持每年 30% 到 40%。1995 年企业级硬盘约 9 GB，十年后的 2005 年达到 150 GB，顶级消费级硬盘达到 500 GB。问题在于容量增长远快于访问速度：1995 到 2005 年硬盘容量增长 10 到 50 倍，转速只提高到原来的两倍，使每存储字节对应的随机 IOPS 降到原来的十分之一。",
+    "spk": "Asianometry 旁白"
+   },
+   {
+    "t": 185,
+    "h": "Jim Gray：我们能存下的比能访问的更多；硬盘与内存的比例从约 30:1 升到 100:1",
+    "body": "作者引用 Jim Gray 2003 年的说法：我们面临「富足的尴尬」，能存储的比能访问的更多，容量每年翻倍，而访问时间每年只改善 10%。缓解办法之一是用更多 DRAM 做缓存，因为 DRAM 以纳秒响应，硬盘以毫秒响应。但硬盘容量也远远超过了 DRAM：1992 年中位 PC 的存储与内存比约 30:1，即 120 MB 存储配 4 MB 内存；到 1999 年升到 100:1，即 13 GB 硬盘配 128 MB 内存。结果关键数据仍要回到硬盘，凡是碰到硬盘的操作都变慢。",
+    "spk": "Asianometry 旁白"
+   },
+   {
+    "t": 273,
+    "h": "闪存 SSD 填上了 DRAM 与硬盘之间的空档，这是层级失衡带来新机会的先例",
+    "body": "作者说，当时的选择包括加更多昂贵的 DRAM、存放访问较少的「冷」文件，或者找到一种介于 DRAM 和硬盘之间的更快介质。2000 年代中期，闪存固态硬盘便宜到可以作为硬盘与 DRAM 之间的缓存，其读写速度和每 GB 成本正好适合这个位置。到 2008 年，Sun 等系统厂商已经常在产品中加入 SSD；一项 2009 年测试发现，跨 500 GB 的随机访问读写延迟改善了 40 倍。作者总结的教训是：要寻找存储层级之间的失衡，失衡会出现瓶颈、性能下降，也带来新东西的机会。",
+    "spk": "Asianometry 旁白"
+   },
+   {
+    "t": 362,
+    "h": "HBM 因 GPU 需要巨大带宽而出现，但容量相对带宽的比例在持续下降",
+    "body": "作者说，人们使用 HBM 是因为它的容量和带宽。HBM 最初是因为 AMD 需要一种带宽巨大的新主存而开发的，原因是 GPU 这类大规模并行芯片需要大量数据供给，现有系统 DRAM 做不到。一个 HBM4 堆栈约存 36 GB，带宽目前约每秒 2 到 3 TB。他指出，HBM 容量与带宽之比一直在下降，HBM4 相比 HBM3e 没有提升容量，可能是堆栈已经太高，或者厂商在为 HBF 腾位置。",
+    "spk": "Asianometry 旁白"
+   },
+   {
+    "t": 406,
+    "h": "SRAM 又快又省电，但密度极低：TSMC A14 的 SRAM 密度仍只有 DRAM 的约十分之一",
+    "body": "作者说 SRAM 很棒，但也「已经死了」。SRAM 是片上嵌入式存储，基本单元是用双稳态锁存器保持电荷的六晶体管位单元，紧挨逻辑电路，带宽可达每秒 5、30 甚至 100 TB 以上，而 HBM4 是 2 到 3 TB；它功耗更低，并且可以用 CMOS 工艺与逻辑一起制造。问题是 SRAM 不密集，早已达到扩容极限。TSMC N2 的 SRAM 即使采用全环绕栅极晶体管，密度也只提升 10%，位单元约 0.021 平方微米；下一代 A14 缩小到 0.017 平方微米，约每平方毫米 47 Mb，提升 24%。但 2022 年量产的 1B 节点 DRAM 每平方毫米有 430 到 450 Mb，约为其十倍。他认为 A14 基本是一次性的改进，SRAM 的摩尔定律已经彻底失效。",
+    "spk": "Asianometry 旁白"
+   },
+   {
+    "t": 580,
+    "h": "TPU 的演变：V4 加入中间 SRAM 缓存，下一代又取消，2026 年推理芯片 TPU 8i 把片上 SRAM 扩大三倍",
+    "body": "作者用五代 TPU 说明 HBM 与 SRAM 之间的平衡难题。2017 年的 TPU 有 16 GiB HBM 和 32 MiB SRAM 暂存，HBM 带宽约每秒 700 GB。2020 年的 TPU V4 加入 128 MiB SRAM 作为中间缓存，称为 Common Memory（CMEM），加上其他 SRAM 共 160 MiB，读取每秒 2 TB、写入每秒 1 TB，提升了应用性能，而且被认为比把 HBM 带宽翻倍更便宜。但在 V4 的版图上，这颗大芯片近三分之一被 CMEM 占据。Google 后来似乎认为这种中间层级不管用，下一代取消了 CMEM，把片上 SRAM 总量降到 128 MiB，此后几年靠改进 HBM 提升性能。2026 年的专用推理芯片 TPU 8i 打破了这一模式，把片上 SRAM 扩大三倍，用于存放模型的 KV Cache。设计者 Norman Jouppi 在采访中说这颗芯片「大部分是 SRAM」。",
+    "spk": "Asianometry 旁白"
+   },
+   {
+    "t": 711,
+    "h": "缺口的本质：需要 SRAM 与 HBM 的合适比例，但 HBM 太强、SRAM 不扩容，于是出现大量以 SRAM 为主的推理芯片",
+    "body": "作者认为这就是 SRAM 与 HBM 缺口的缩影：需要 SRAM 与 DRAM/HBM 之间的合适平衡，但 HBM 的带宽和容量已经变得太好，而 SRAM 不扩容，于是大家开始设计以 SRAM 为主的专用推理芯片。他指出推理计算正在分成两个阶段：Prefill 受算力限制，最适合 GPU；Decode 受内存带宽限制，HBM 快，但 SRAM 更快。",
+    "spk": "Asianometry 旁白"
+   },
+   {
+    "t": 755,
+    "h": "Groq、Cerebras、Trainium3SR 都押注 SRAM，但容量有限，只能把模型切分到大量芯片上",
+    "body": "作者列举：Groq 被 NVIDIA 以约 200 亿美元「收购」，其 LPU 大约 40% 到 50% 是 SRAM；Amazon 最近发布的 Trainium3SR 是专用于 Decode 的加速器，听起来与 Groq LPU 类似；Cerebras 已上市，市值 300 亿美元，用整片晶圆最大化 SRAM。问题在于容量小：NVIDIA Groq 3 LPX 有 500 MB 存储，覆盖整片晶圆的 Cerebras 芯片总共只有 44 GB SRAM。因此模型权重必须切分到许多芯片上：Cerebras 在 Hot Chips 2024 上谈到用 4 片晶圆级芯片存放约 140 GB 的 Llama 3.1-70B；NVIDIA Groq 3 系统有 256 颗以 SRAM 为主的 LPU，共约 128 GB SRAM。切分的副作用是无法充分利用可用带宽。",
+    "spk": "Asianometry 旁白"
+   },
+   {
+    "t": 906,
+    "h": "模型和 KV Cache 越来越大，SRAM 加速器像是在打一场注定失败的仗",
+    "body": "作者说，如今领先的开源模型已经接近 2 TB，KV Cache 在长时间运行的 agent 任务中也会变得非常大。D-Matrix 创始人 Sid Sheth 回忆，他们的第一款产品是 SRAM 加速器，但很快意识到那无法扩展：「你不能只靠往一颗芯片里塞更多内存来跑赢模型增长，所有人最终都需要外部存储。」作者认为，如果存在一种容量大于 SRAM、带宽又高于 DRAM/HBM 的选择，也就是类似当年闪存 SSD 的中间层，大家会采用它。",
+    "spk": "Asianometry 旁白"
+   },
+   {
+    "t": 973,
+    "h": "候选方案：先进封装堆叠 DRAM、可堆叠的 Gain Cell，以及铁电、光子等更奇特的路线",
+    "body": "作者说，包括 D-Matrix 在内的一些公司转向先进封装，把 DRAM 或类似存储叠在 SRAM 芯片上。但封装的改进有限：可以把 SRAM 叠在 SRAM 上，但层数越多距离越长，很快还不如直接用容量更大、更便宜的 HBM；如果在上面叠 DRAM，又会遇到散热问题，因为 DRAM 受热后刷新频率上升、带宽下降，而 SRAM 耐热得多。另一类有潜力的是 Gain Cell，即 1T 类 DRAM，没有专门的电容存储节点。2026 年 10 月，佐治亚理工的两位教授 Suman Datta 和 Shimeng Yu 带着初创公司 Nagare Labs 走出隐匿状态，研发可堆叠的 Gain Cell 存储，瞄准的正是 SRAM 与 HBM 之间的位置。作者认为硅基 Gain Cell 难以商业化，需要新材料，而新材料往往意味着低效的供应链。此外还有铁电或光子 SRAM、存内计算 SRAM 等，他表示目前还不知道如何评价。",
+    "spk": "Asianometry 旁白"
+   },
+   {
+    "t": 1082,
+    "h": "作者的判断：这个缺口会持续存在，并影响系统架构师和模型设计者，直到有方案出现",
+    "body": "作者给出的谨慎判断是，SRAM 与 HBM 之间的缺口会持续存在，渗入系统架构师和模型设计者的思路，并体现在他们设计的一切之中。这种情况会一直持续到出现某种解决方案，而一旦真的出现，做出它的人会赚很多钱。",
+    "spk": "Asianometry 旁白"
+   }
+  ],
+  "quotes": [
+   {
+    "t": 161,
+    "spk": "Jim Gray（引述）",
+    "raw": "We have an embarrassment of riches in that we're able to store more than we can access.",
+    "zh": "我们面临富足的尴尬：能存储的比能访问的更多。"
+   },
+   {
+    "t": 406,
+    "spk": "Asianometry 旁白",
+    "raw": "you have all this innovation. Above it at Tier 0, we got just SRAM. And therein lies the issue. SRAM is awesome, but it is also dead.",
+    "zh": "这里有这么多创新。而在它之上的第 0 层，只有 SRAM。问题就在这里。SRAM 很棒，但也已经死了。"
+   },
+   {
+    "t": 580,
+    "spk": "Asianometry 旁白",
+    "raw": "Moore's Law for SRAM is dead as a doornail.",
+    "zh": "SRAM 的摩尔定律已经彻底失效。"
+   },
+   {
+    "t": 820,
+    "spk": "Asianometry 旁白",
+    "raw": "My main point here is that companies today value SRAM’s performance so much that they are willing to fab these chips that are nearly half SRAM.",
+    "zh": "我在这里的主要观点是，如今的公司如此看重 SRAM 的性能，以至于愿意制造几乎一半是 SRAM 的芯片。"
+   },
+   {
+    "t": 929,
+    "spk": "Sid Sheth（引述）",
+    "raw": "You can’t out-game model growth just by packing more memory into one chip. Everyone needs external memory eventually.",
+    "zh": "你不能只靠往一颗芯片里塞更多内存来跑赢模型增长。所有人最终都需要外部存储。"
+   }
+  ],
+  "facts": [
+   {
+    "k": "1995 年企业级硬盘容量",
+    "v": "约 9 gigabytes",
+    "t": 88
+   },
+   {
+    "k": "2005 年企业级硬盘容量",
+    "v": "150 gigabytes",
+    "t": 111
+   },
+   {
+    "k": "1992 年中位 PC 存储与内存比",
+    "v": "约 30:1",
+    "t": 208
+   },
+   {
+    "k": "1999 年中位 PC 存储与内存比",
+    "v": "100:1",
+    "t": 230
+   },
+   {
+    "k": "HBM4 单个堆栈容量",
+    "v": "约 36 gigabytes",
+    "t": 362
+   },
+   {
+    "k": "TSMC A14 SRAM 密度",
+    "v": "约每平方毫米 47 megabits",
+    "t": 535
+   },
+   {
+    "k": "1B 节点 DRAM 密度",
+    "v": "每平方毫米 430–450 megabits",
+    "t": 556
+   },
+   {
+    "k": "TPU 8i 片上 SRAM 扩大倍数",
+    "v": "三倍",
+    "t": 691
+   },
+   {
+    "k": "NVIDIA 收购 Groq 的金额",
+    "v": "约 200 亿美元",
+    "t": 755
+   },
+   {
+    "k": "Cerebras 晶圆级芯片的 SRAM 总容量",
+    "v": "44 gigabytes",
+    "t": 841
+   },
+   {
+    "k": "NVIDIA Groq 3 LPX 存储容量",
+    "v": "500 megabytes",
+    "t": 841
+   }
+  ],
+  "terms": [
+   {
+    "term": "SRAM",
+    "zh": "静态随机存取存储器（SRAM）",
+    "def": "片上嵌入式存储，速度快、功耗低，但密度低、难以继续缩小"
+   },
+   {
+    "term": "HBM",
+    "zh": "高带宽存储器（HBM）",
+    "def": "堆叠式 DRAM，为 GPU 等并行芯片提供大容量和高带宽"
+   },
+   {
+    "term": "KV Cache",
+    "zh": "KV 缓存",
+    "def": "模型推理时保存的中间状态，可视为模型的短期记忆和暂存"
+   },
+   {
+    "term": "Decode",
+    "zh": "解码阶段（Decode）",
+    "def": "推理中逐个生成 token 的阶段，受内存带宽限制"
+   },
+   {
+    "term": "Gain Cell",
+    "zh": "Gain Cell",
+    "def": "没有专门电容存储节点、以晶体管栅极作为存储节点的存储单元"
+   },
+   {
+    "term": "sharding",
+    "zh": "切分（sharding）",
+    "def": "把模型权重拆分存放到多颗芯片上"
+   }
+  ],
+  "who": "关注 AI 芯片、存储层级、推理硬件和半导体产业的读者。",
+  "skip": "开头对上期 HBF 视频的回顾；Gain Cell 的玩笑说明。",
+  "tags": [
+   "SRAM",
+   "HBM",
+   "AI 芯片",
+   "存储层级",
+   "Asianometry",
+   "TPU"
+  ],
+  "quality": {
+   "transcript_source": "youtube",
+   "transcript_detail": "manual en subtitles (yt-dlp)",
+   "words": 2758,
+   "wpm": 148.9,
+   "timed": true,
+   "verified_quotes": 5,
+   "grounded_facts": 11,
+   "points": 11,
+   "pruned": 0,
+   "approx_timestamps": false
+  }
+ },
+ "generated": "2026-12-19T02:43:33Z",
+ "triage": null,
+ "review": {
+  "score": 8,
+  "dims": {
+   "density": 9,
+   "faithful": 8,
+   "selection": 8,
+   "concrete": 9,
+   "chinese": 8
+  },
+  "why": "从硬盘容量与访问速度失衡、DRAM 与硬盘比例 30:1 到 100:1、SSD 填补中间层，讲到 HBM4 约 36 GB、TSMC A14 SRAM 约每平方毫米 47 Mb 对比 DRAM 430–450 Mb、TPU 各代 SRAM 变化、Groq/Cerebras 的容量与切分、Gain Cell 与 Nagare Labs，数字与判断均与字幕一致。",
+  "worst": "忠实度：「NVIDIA 以约 200 亿美元收购 Groq」原文带引号写作 \"acquired\"，稿中沿用引号；facts 中存储单位按字幕写作 gigabytes/megabytes/megabits。",
+  "verdict": "上站",
+  "reviewer": "Grok Bot（播客助手）按 review.py 原标准（五项维度、及格线 7）人工对照逐字稿复核；不是 Claude 评审，也不是 review.py 的模型输出",
+  "model": "grok-bot（人工按原标准复核，未调用模型）",
+  "evidence": "full（逐条对照各时间戳附近原文，并通读全篇逐字稿）",
+  "rubric": "review.py SYSTEM 五项维度，及格线 7",
+  "reviewed_at": "2026-12-19T02:43:33Z"
+ },
+ "model": "grok-bot:manual（本助手人工撰写，未经 Claude 或其他模型生成）"
+}
