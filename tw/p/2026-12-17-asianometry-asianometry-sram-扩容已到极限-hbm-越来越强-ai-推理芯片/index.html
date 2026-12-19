@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asianometry：SRAM 擴容已到極限，HBM 越來越強，AI 推理芯片夾在中間的內存缺口 — Asianometry · 原聲</title>
+<meta name="description" content="Asianometry 借用 2000 年代初硬盤容量暴漲、訪問速度跟不上的故事，說明存儲層級之間失衡會催生新的中間層。如今 HBM 的容量和帶寬持續提升，而片上 SRAM 密度幾乎不再增長，許多推理芯片因此做成「大半是 SRAM」，卻受限於容量、只能把模型切分到大量芯片上。作者認為這個缺口會持續存在，並梳理了先進封裝、Gain Cell 等可能的填補方向。">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<link rel="canonical" href="https://ourword.ai/podcast/tw/p/2026-12-17-asianometry-asianometry-sram-扩容已到极限-hbm-越来越强-ai-推理芯片/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="原聲">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Asianometry：SRAM 擴容已到極限，HBM 越來越強，AI 推理芯片夾在中間的內存缺口 — Asianometry · 原聲">
+<meta property="og:description" content="Asianometry 借用 2000 年代初硬盤容量暴漲、訪問速度跟不上的故事，說明存儲層級之間失衡會催生新的中間層。如今 HBM 的容量和帶寬持續提升，而片上 SRAM 密度幾乎不再增長，許多推理芯片因此做成「大半是 SRAM」，卻受限於容量、只能把模型切分到大量芯片上。作者認為這個缺口會持續存在，並梳理了先進封裝、Gain Cell 等可能的填補方向。">
+<meta property="og:url" content="https://ourword.ai/podcast/tw/p/2026-12-17-asianometry-asianometry-sram-扩容已到极限-hbm-越来越强-ai-推理芯片/">
+<meta property="og:image" content="https://i1.ytimg.com/vi/pxkCeRGgvqM/hqdefault.jpg"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600">
+<meta property="article:published_time" content="2026-12-17T23:00:21Z">
+<meta property="article:modified_time" content="2026-12-19T02:43:33Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Asianometry：SRAM 擴容已到極限，HBM 越來越強，AI 推理芯片夾在中間的內存缺口 — Asianometry · 原聲">
+<meta name="twitter:description" content="Asianometry 借用 2000 年代初硬盤容量暴漲、訪問速度跟不上的故事，說明存儲層級之間失衡會催生新的中間層。如今 HBM 的容量和帶寬持續提升，而片上 SRAM 密度幾乎不再增長，許多推理芯片因此做成「大半是 SRAM」，卻受限於容量、只能把模型切分到大量芯片上。作者認為這個缺口會持續存在，並梳理了先進封裝、Gain Cell 等可能的填補方向。">
+<meta name="twitter:image" content="https://i1.ytimg.com/vi/pxkCeRGgvqM/hqdefault.jpg">
+<link rel="icon" type="image/svg+xml" href="/podcast/tw/icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/podcast/tw/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="原聲" href="/podcast/tw/feed.xml">
+<link rel="alternate" hreflang="zh-Hans" href="https://ourword.ai/podcast/p/2026-12-17-asianometry-asianometry-sram-扩容已到极限-hbm-越来越强-ai-推理芯片/">
+<link rel="alternate" hreflang="zh-Hant" href="https://ourword.ai/podcast/tw/p/2026-12-17-asianometry-asianometry-sram-扩容已到极限-hbm-越来越强-ai-推理芯片/">
+<link rel="alternate" hreflang="en" href="https://ourword.ai/podcast/en/p/2026-12-17-asianometry-asianometry-sram-扩容已到极限-hbm-越来越强-ai-推理芯片/">
+<link rel="alternate" hreflang="x-default" href="https://ourword.ai/podcast/p/2026-12-17-asianometry-asianometry-sram-扩容已到极限-hbm-越来越强-ai-推理芯片/">
+<script>(function(){try{var K='hwx_lang',p=location.pathname;var tw=/^\/podcast\/tw(\/|$)/.test(p),en=/^\/podcast\/en(\/|$)/.test(p);var cur=en?'en':(tw?'tw':'sc');var bare=p.replace(/^\/podcast\/(tw|en)/,'/podcast')||'/podcast/';var to={sc:bare,tw:bare.replace(/^\/podcast/,'/podcast/tw'),en:bare.replace(/^\/podcast/,'/podcast/en')};var saved=null;try{saved=localStorage.getItem(K)}catch(e){}if(cur!=='sc'){if(!saved){try{localStorage.setItem(K,cur)}catch(e){}}}else{var L=(navigator.languages||[navigator.language||'']).join(',');var want=saved||(/zh-(hant|tw|hk|mo)/i.test(L)?'tw':'sc');if(want==='en'){var g=document.getElementById('lang-toggle');if(!(g&&g.getAttribute('data-en')))want='sc'}if(want!=='sc'){location.replace(to[want]);return}}document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('lang-toggle');if(!b)return;var hasEn=!!b.getAttribute('data-en');var sel=document.createElement('select');sel.id='lang-toggle';sel.className=b.className;var _en=document.documentElement.lang.slice(0,2)==='en';sel.setAttribute('aria-label',_en?'Language':'\u8bed\u8a00 Language');var opts=[['sc','\u7b80','zh-Hans'],['tw','\u7e41','zh-Hant']];if(hasEn)opts.push(['en','EN','en']);opts.forEach(function(kv){var o=document.createElement('option');o.value=kv[0];o.textContent=kv[1];if(kv[2])o.lang=kv[2];if(kv[0]===cur)o.selected=true;sel.appendChild(o)});sel.onchange=function(){if(sel.value===cur)return;try{localStorage.setItem(K,sel.value)}catch(e){};location.href=to[sel.value]};b.parentNode.replaceChild(sel,b)})}catch(e){}})();</script>
+<link rel="stylesheet" href="/podcast/assets/site.css?v=ab07a9ac9b">
+<script>try{var t=localStorage.getItem('podcast-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/podcast/*"},{"not":{"href_matches":"/podcast/*.xml"}},{"not":{"href_matches":"/podcast/*.json"}},{"not":{"href_matches":"/podcast/*.txt"}},{"not":{"href_matches":"/podcast/assets/*"}}]},"eagerness":"moderate"}]}</script>
+<script>window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());gtag('config','G-DHD3WEXQ8T');
+(function(){function go(){var s=document.createElement('script');s.async=1;
+s.src='https://www.googletagmanager.com/gtag/js?id=G-DHD3WEXQ8T';
+document.head.appendChild(s)}
+if(window.requestIdleCallback){addEventListener('load',function(){
+requestIdleCallback(go,{timeout:3000})})}
+else{addEventListener('load',function(){setTimeout(go,1200)})}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "PodcastEpisode", "@id": "https://ourword.ai/podcast/tw/p/2026-12-17-asianometry-asianometry-sram-扩容已到极限-hbm-越来越强-ai-推理芯片/#episode", "name": "Asianometry：SRAM 擴容已到極限，HBM 越來越強，AI 推理芯片夾在中間的內存缺口", "headline": "Asianometry：SRAM 擴容已到極限，HBM 越來越強，AI 推理芯片夾在中間的內存缺口", "description": "Asianometry 借用 2000 年代初硬盤容量暴漲、訪問速度跟不上的故事，說明存儲層級之間失衡會催生新的中間層。如今 HBM 的容量和帶寬持續提升，而片上 SRAM 密度幾乎不再增長，許多推理芯片因此做成「大半是 SRAM」，卻受限於容量、只能把模型切分到大量芯片上。作者認為這個缺口會持續存在，並梳理了先進封裝、Gain Cell 等可能的填補方向。", "abstract": "Asianometry 借用 2000 年代初硬盤容量暴漲、訪問速度跟不上的故事，說明存儲層級之間失衡會催生新的中間層。如今 HBM 的容量和帶寬持續提升，而片上 SRAM 密度幾乎不再增長，許多推理芯片因此做成「大半是 SRAM」，卻受限於容量、只能把模型切分到大量芯片上。作者認為這個缺口會持續存在，並梳理了先進封裝、Gain Cell 等可能的填補方向。", "datePublished": "2026-12-17T23:00:21Z", "dateModified": "2026-12-19T02:43:33Z", "url": "https://ourword.ai/podcast/tw/p/2026-12-17-asianometry-asianometry-sram-扩容已到极限-hbm-越来越强-ai-推理芯片/", "timeRequired": "PT18M", "partOfSeries": {"@type": "PodcastSeries", "name": "Asianometry", "url": "https://ourword.ai/podcast/tw/s/asianometry/"}, "inLanguage": "zh-TW", "isBasedOn": "https://www.youtube.com/watch?v=pxkCeRGgvqM", "publisher": {"@type": "Organization", "name": "OurWord.ai", "url": "https://ourword.ai/"}, "keywords": "SRAM, HBM, AI 芯片, 存儲層級, Asianometry, TPU, SRAM, HBM, KV Cache, Decode, Gain Cell, sharding, 1995 年企業級硬盤容量, 2005 年企業級硬盤容量, 1992 年中位 PC 存儲與內存比, 1999 年中位 PC 存儲與內存比, HBM4 單個堆棧容量, TSMC A14 SRAM 密度", "isAccessibleForFree": true, "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".dek-lead", ".point .body"]}}, {"@type": "Article", "@id": "https://ourword.ai/podcast/tw/p/2026-12-17-asianometry-asianometry-sram-扩容已到极限-hbm-越来越强-ai-推理芯片/#deepread", "headline": "Asianometry：SRAM 擴容已到極限，HBM 越來越強，AI 推理芯片夾在中間的內存缺口", "description": "Asianometry 借用 2000 年代初硬盤容量暴漲、訪問速度跟不上的故事，說明存儲層級之間失衡會催生新的中間層。如今 HBM 的容量和帶寬持續提升，而片上 SRAM 密度幾乎不再增長，許多推理芯片因此做成「大半是 SRAM」，卻受限於容量、只能把模型切分到大量芯片上。作者認為這個缺口會持續存在，並梳理了先進封裝、Gain Cell 等可能的填補方向。", "articleBody": "Asianometry 借用 2000 年代初硬盤容量暴漲、訪問速度跟不上的故事，說明存儲層級之間失衡會催生新的中間層。如今 HBM 的容量和帶寬持續提升，而片上 SRAM 密度幾乎不再增長，許多推理芯片因此做成「大半是 SRAM」，卻受限於容量、只能把模型切分到大量芯片上。作者認為這個缺口會持續存在，並梳理了先進封裝、Gain Cell 等可能的填補方向。\n[1:04] 硬盤容量十年暴漲，但機械訪問速度只提升了一點，隨機訪問能力反而下降。作者從 2000 年代初的故事講起。1997 年 IBM 將利用巨磁阻效應的 GMR 自旋閥讀頭商業化，硬盤容量大幅躍升；1998 到 2002 年面密度每年翻倍，2003 到 2009 年仍保持每年 30% 到 40%。1995 年企業級硬盤約 9 GB，十年後的 2005 年達到 150 GB，頂級消費級硬盤達到 500 GB。問題在於容量增長遠快於訪問速度：1995 到 2005 年硬盤容量增長 10 到 50 倍，轉速只提高到原來的兩倍，使每存儲字節對應的隨機 IOPS 降到原來的十分之一。\n[3:05] Jim Gray：我們能存下的比能訪問的更多；硬盤與內存的比例從約 30:1 升到 100:1。作者引用 Jim Gray 2003 年的說法：我們面臨「富足的尷尬」，能存儲的比能訪問的更多，容量每年翻倍，而訪問時間每年只改善 10%。緩解辦法之一是用更多 DRAM 做緩存，因為 DRAM 以納秒響應，硬盤以毫秒響應。但硬盤容量也遠遠超過了 DRAM：1992 年中位 PC 的存儲與內存比約 30:1，即 120 MB 存儲配 4 MB 內存；到 1999 年升到 100:1，即 13 GB 硬盤配 128 MB 內存。結果關鍵數據仍要回到硬盤，凡是碰到硬盤的操作都變慢。\n[4:33] 閃存 SSD 填上了 DRAM 與硬盤之間的空檔，這是層級失衡帶來新機會的先例。作者說，當時的選擇包括加更多昂貴的 DRAM、存放訪問較少的「冷」文件，或者找到一種介於 DRAM 和硬盤之間的更快介質。2000 年代中期，閃存固態硬盤便宜到可以作為硬盤與 DRAM 之間的緩存，其讀寫速度和每 GB 成本正好適合這個位置。到 2008 年，Sun 等系統廠商已經常在產品中加入 SSD；一項 2009 年測試發現，跨 500 GB 的隨機訪問讀寫延遲改善了 40 倍。作者總結的教訓是：要尋找存儲層級之間的失衡，失衡會出現瓶頸、性能下降，也帶來新東西的機會。\n[6:02] HBM 因 GPU 需要巨大帶寬而出現，但容量相對帶寬的比例在持續下降。作者說，人們使用 HBM 是因為它的容量和帶寬。HBM 最初是因為 AMD 需要一種帶寬巨大的新主存而開發的，原因是 GPU 這類大規模並行芯片需要大量數據供給，現有系統 DRAM 做不到。一個 HBM4 堆棧約存 36 GB，帶寬目前約每秒 2 到 3 TB。他指出，HBM 容量與帶寬之比一直在下降，HBM4 相比 HBM3e 沒有提升容量，可能是堆棧已經太高，或者廠商在為 HBF 騰位置。\n[6:46] SRAM 又快又省電，但密度極低：TSMC A14 的 SRAM 密度仍只有 DRAM 的約十分之一。作者說 SRAM 很棒，但也「已經死了」。SRAM 是片上嵌入式存儲，基本單元是用雙穩態鎖存器保持電荷的六晶體管位單元，緊挨邏輯電路，帶寬可達每秒 5、30 甚至 100 TB 以上，而 HBM4 是 2 到 3 TB；它功耗更低，並且可以用 CMOS 工藝與邏輯一起製造。問題是 SRAM 不密集，早已達到擴容極限。TSMC N2 的 SRAM 即使採用全環繞柵極晶體管，密度也只提升 10%，位單元約 0.021 平方微米；下一代 A14 縮小到 0.017 平方微米，約每平方毫米 47 Mb，提升 24%。但 2022 年量產的 1B 節點 DRAM 每平方毫米有 430 到 450 Mb，約為其十倍。他認為 A14 基本是一次性的改進，SRAM 的摩爾定律已經徹底失效。\n[9:40] TPU 的演變：V4 加入中間 SRAM 緩存，下一代又取消，2026 年推理芯片 TPU 8i 把片上 SRAM 擴大三倍。作者用五代 TPU 說明 HBM 與 SRAM 之間的平衡難題。2017 年的 TPU 有 16 GiB HBM 和 32 MiB SRAM 暫存，HBM 帶寬約每秒 700 GB。2020 年的 TPU V4 加入 128 MiB SRAM 作為中間緩存，稱為 Common Memory（CMEM），加上其他 SRAM 共 160 MiB，讀取每秒 2 TB、寫入每秒 1 TB，提升了應用性能，而且被認為比把 HBM 帶寬翻倍更便宜。但在 V4 的版圖上，這顆大芯片近三分之一被 CMEM 佔據。Google 後來似乎認為這種中間層級不管用，下一代取消了 CMEM，把片上 SRAM 總量降到 128 MiB，此後幾年靠改進 HBM 提升性能。2026 年的專用推理芯片 TPU 8i 打破了這一模式，把片上 SRAM 擴大三倍，用於存放模型的 KV Cache。設計者 Norman Jouppi 在採訪中說這顆芯片「大部分是 SRAM」。\n[11:51] 缺口的本質：需要 SRAM 與 HBM 的合適比例，但 HBM 太強、SRAM 不擴容，於是出現大量以 SRAM 為主的推理芯片。作者認為這就是 SRAM 與 HBM 缺口的縮影：需要 SRAM 與 DRAM/HBM 之間的合適平衡，但 HBM 的帶寬和容量已經變得太好，而 SRAM 不擴容，於是大家開始設計以 SRAM 為主的專用推理芯片。他指出推理計算正在分成兩個階段：Prefill 受算力限制，最適合 GPU；Decode 受內存帶寬限制，HBM 快，但 SRAM 更快。\n[12:35] Groq、Cerebras、Trainium3SR 都押注 SRAM，但容量有限，只能把模型切分到大量芯片上。作者列舉：Groq 被 NVIDIA 以約 200 億美元「收購」，其 LPU 大約 40% 到 50% 是 SRAM；Amazon 最近發布的 Trainium3SR 是專用於 Decode 的加速器，聽起來與 Groq LPU 類似；Cerebras 已上市，市值 300 億美元，用整片晶圓最大化 SRAM。問題在於容量小：NVIDIA Groq 3 LPX 有 500 MB 存儲，覆蓋整片晶圓的 Cerebras 芯片總共只有 44 GB SRAM。因此模型權重必須切分到許多芯片上：Cerebras 在 Hot Chips 2024 上談到用 4 片晶圓級芯片存放約 140 GB 的 Llama 3.1-70B；NVIDIA Groq 3 系統有 256 顆以 SRAM 為主的 LPU，共約 128 GB SRAM。切分的副作用是無法充分利用可用帶寬。\n[15:06] 模型和 KV Cache 越來越大，SRAM 加速器像是在打一場註定失敗的仗。作者說，如今領先的開源模型已經接近 2 TB，KV Cache 在長時間運行的 agent 任務中也會變得非常大。D-Matrix 創始人 Sid Sheth 回憶，他們的第一款產品是 SRAM 加速器，但很快意識到那無法擴展：「你不能只靠往一顆芯片裡塞更多內存來跑贏模型增長，所有人最終都需要外部存儲。」作者認為，如果存在一種容量大於 SRAM、帶寬又高於 DRAM/HBM 的選擇，也就是類似當年閃存 SSD 的中間層，大家會採用它。\n[16:13] 候選方案：先進封裝堆疊 DRAM、可堆疊的 Gain Cell，以及鐵電、光子等更奇特的路線。作者說，包括 D-Matrix 在內的一些公司轉向先進封裝，把 DRAM 或類似存儲疊在 SRAM 芯片上。但封裝的改進有限：可以把 SRAM 疊在 SRAM 上，但層數越多距離越長，很快還不如直接用容量更大、更便宜的 HBM；如果在上面疊 DRAM，又會遇到散熱問題，因為 DRAM 受熱後刷新頻率上升、帶寬下降，而 SRAM 耐熱得多。另一類有潛力的是 Gain Cell，即 1T 類 DRAM，沒有專門的電容存儲節點。2026 年 10 月，佐治亞理工的兩位教授 Suman Datta 和 Shimeng Yu 帶著初創公司 Nagare Labs 走出隱匿狀態，研發可堆疊的 Gain Cell 存儲，瞄準的正是 SRAM 與 HBM 之間的位置。作者認為硅基 Gain Cell 難以商業化，需要新材料，而新材料往往意味著低效的供應鏈。此外還有鐵電或光子 SRAM、存內計算 SRAM 等，他表示目前還不知道如何評價。\n[18:02] 作者的判斷：這個缺口會持續存在，並影響系統架構師和模型設計者，直到有方案出現。作者給出的謹慎判斷是，SRAM 與 HBM 之間的缺口會持續存在，滲入系統架構師和模型設計者的思路，並體現在他們設計的一切之中。這種情況會一直持續到出現某種解決方案，而一旦真的出現，做出它的人會賺很多錢。\n[2:41] Jim Gray（引述）：「我們面臨富足的尷尬：能存儲的比能訪問的更多。」\n[6:46] Asianometry 旁白：「這裡有這麼多創新。而在它之上的第 0 層，只有 SRAM。問題就在這裡。SRAM 很棒，但也已經死了。」\n[9:40] Asianometry 旁白：「SRAM 的摩爾定律已經徹底失效。」\n[13:40] Asianometry 旁白：「我在這裡的主要觀點是，如今的公司如此看重 SRAM 的性能，以至於願意製造幾乎一半是 SRAM 的芯片。」\n[15:29] Sid Sheth（引述）：「你不能只靠往一顆芯片裡塞更多內存來跑贏模型增長。所有人最終都需要外部存儲。」\n[1:28] 1995 年企業級硬盤容量：約 9 gigabytes\n[1:51] 2005 年企業級硬盤容量：150 gigabytes\n[3:28] 1992 年中位 PC 存儲與內存比：約 30:1\n[3:50] 1999 年中位 PC 存儲與內存比：100:1\n[6:02] HBM4 單個堆棧容量：約 36 gigabytes\n[8:55] TSMC A14 SRAM 密度：約每平方毫米 47 megabits\n[9:16] 1B 節點 DRAM 密度：每平方毫米 430–450 megabits\n[11:31] TPU 8i 片上 SRAM 擴大倍數：三倍\n[12:35] NVIDIA 收購 Groq 的金額：約 200 億美元\n[14:01] Cerebras 晶圓級芯片的 SRAM 總容量：44 gigabytes\n[14:01] NVIDIA Groq 3 LPX 存儲容量：500 megabytes", "wordCount": 2482, "inLanguage": "zh-TW", "datePublished": "2026-12-17T23:00:21Z", "dateModified": "2026-12-19T02:43:33Z", "url": "https://ourword.ai/podcast/tw/p/2026-12-17-asianometry-asianometry-sram-扩容已到极限-hbm-越来越强-ai-推理芯片/", "about": {"@id": "https://ourword.ai/podcast/tw/p/2026-12-17-asianometry-asianometry-sram-扩容已到极限-hbm-越来越强-ai-推理芯片/#episode"}, "isBasedOn": "https://www.youtube.com/watch?v=pxkCeRGgvqM", "publisher": {"@type": "Organization", "name": "OurWord.ai", "url": "https://ourword.ai/"}, "isAccessibleForFree": true}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://ourword.ai/podcast/tw/"}, {"@type": "ListItem", "position": 2, "name": "Asianometry", "item": "https://ourword.ai/podcast/tw/s/asianometry/"}, {"@type": "ListItem", "position": 3, "name": "Asianometry：SRAM 擴容已到極限，HBM 越來越強，AI 推理芯片夾在中間的內存缺口"}]}]}</script>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+<div class="mast-top">
+<a class="brand" href="/podcast/tw/"><span class="wordmark">原聲<span class="dot">.</span></span></a>
+<div class="mast-side">
+
+<button class="pill ghost" id="lang-toggle" type="button" data-en="1" data-sc="繁體" data-tw="簡體"></button>
+<button class="icon-btn" data-theme-toggle aria-label="切換深淺色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M18.4 5.6l-1.1 1.1M6.7 17.3l-1.1 1.1"/><circle cx="12" cy="12" r="4"/></svg></button>
+</div></div>
+<p class="slogan">世界太吵，來原聲聽播客</p>
+</div></header>
+<main class="wrap ep">
+<nav class="crumb"><a href="/podcast/tw/">首頁</a><span class="sep">/</span>
+<a href="/podcast/tw/c/ai/">AI / 技術</a><span class="sep">/</span><a href="/podcast/tw/s/asianometry/">Asianometry</a>
+<span class="sep">/</span><span>2026-12-17</span></nav>
+
+<div class="ep-grid">
+<article>
+<div class="ep-head">
+<div class="kicker" data-cat="ai"><span class="src">Asianometry</span>
+<time class="date" datetime="2026-12-17T23:00:21Z">2026-12-17</time>
+<button class="share-btn" type="button" data-share data-share-title="Asianometry：SRAM 擴容已到極限，HBM 越來越強，AI 推理芯片夾在中間的內存缺口" data-share-url="https://ourword.ai/podcast/tw/e/asianometry-ec86012e6c/" data-share-text="Asianometry：SRAM 擴容已到極限，HBM 越來越強，AI 推理芯片夾在中間的內存缺口&#10;Asianometry · 18 分鐘 · 原聲深讀&#10;&#10;Asianometry 借用 2000 年代初硬盤容量暴漲、訪問速度跟不上的故事，說明存儲層級之間失衡會催生新的中間層。如今 HBM 的容量和帶寬持續提升，而片上 SRAM 密度幾乎不再增長，許多推理芯片因此做成「大半是 SRAM」，卻受…&#10;&#10;https://ourword.ai/podcast/tw/e/asianometry-ec86012e6c/" aria-label="複製分享文本"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M12 3 8.5 6.5M12 3l3.5 3.5"/><path d="M5 12v7.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V12"/></svg><span>分享</span></button></div>
+<h1>Asianometry：SRAM 擴容已到極限，HBM 越來越強，AI 推理芯片夾在中間的內存缺口</h1>
+<p class="dek-lead">Asianometry 借用 2000 年代初硬盤容量暴漲、訪問速度跟不上的故事，說明存儲層級之間失衡會催生新的中間層。如今 HBM 的容量和帶寬持續提升，而片上 SRAM 密度幾乎不再增長，許多推理芯片因此做成「大半是 SRAM」，卻受限於容量、只能把模型切分到大量芯片上。作者認為這個缺口會持續存在，並梳理了先進封裝、Gain Cell 等可能的填補方向。</p>
+<div class="ep-meta"><span class="tag">SRAM</span><span class="tag">HBM</span><span class="tag">AI 芯片</span><span class="tag">存儲層級</span><span class="tag">Asianometry</span><span class="tag">TPU</span></div>
+</div>
+<div class="player" data-player-box>
+  <button class="video-facade" data-yt="pxkCeRGgvqM" type="button"
+          aria-label="播放原節目視頻">
+    <span class="frame">
+      <img src="https://i.ytimg.com/vi/pxkCeRGgvqM/hq720.jpg" alt="" loading="lazy" width="1280"
+           onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/pxkCeRGgvqM/hqdefault.jpg'"
+           onload="if(this.naturalWidth&lt;200){this.onload=null;this.src='https://i.ytimg.com/vi/pxkCeRGgvqM/hqdefault.jpg'}">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 44 44" width="44" height="44" focusable="false"><circle cx="22" cy="22" r="21" fill="rgba(18,16,13,.55)" stroke="rgba(255,255,255,.92)" stroke-width="1.5"/><path d="M17 14.5 32 22 17 29.5Z" fill="#fff"/></svg></span>
+    </span>
+  </button>
+</div>
+
+<section class="section"><div class="why">Asianometry 視頻《The Missing Piece Between SRAM and HBM》，從硬盤與 DRAM 比例失衡講到閃存 SSD 作為中間緩存的出現，再分析 HBM 與 SRAM 的差距、TPU 五代的片上內存變化、Groq、Cerebras、Trainium 等 SRAM 加速器的容量與切分問題，以及先進封裝、堆疊和 Gain Cell 等候選方案。</div></section>
+
+<section class="section"><h2>核心論點 · 點時間戳可跳到原聲</h2><div class="point" id="p0"><a class="ts" data-t="64" href="https://www.youtube.com/watch?v=pxkCeRGgvqM&amp;t=64s" target="_blank" rel="noopener">1:04</a><div><h4>硬盤容量十年暴漲，但機械訪問速度只提升了一點，隨機訪問能力反而下降</h4>
+<p class="body">作者從 2000 年代初的故事講起。1997 年 IBM 將利用巨磁阻效應的 GMR 自旋閥讀頭商業化，硬盤容量大幅躍升；1998 到 2002 年面密度每年翻倍，2003 到 2009 年仍保持每年 30% 到 40%。1995 年企業級硬盤約 9 GB，十年後的 2005 年達到 150 GB，頂級消費級硬盤達到 500 GB。問題在於容量增長遠快於訪問速度：1995 到 2005 年硬盤容量增長 10 到 50 倍，轉速只提高到原來的兩倍，使每存儲字節對應的隨機 IOPS 降到原來的十分之一。</p>
+<span class="spk">— Asianometry 旁白</span></div></div>
+<div class="point" id="p1"><a class="ts" data-t="185" href="https://www.youtube.com/watch?v=pxkCeRGgvqM&amp;t=185s" target="_blank" rel="noopener">3:05</a><div><h4>Jim Gray：我們能存下的比能訪問的更多；硬盤與內存的比例從約 30:1 升到 100:1</h4>
+<p class="body">作者引用 Jim Gray 2003 年的說法：我們面臨「富足的尷尬」，能存儲的比能訪問的更多，容量每年翻倍，而訪問時間每年只改善 10%。緩解辦法之一是用更多 DRAM 做緩存，因為 DRAM 以納秒響應，硬盤以毫秒響應。但硬盤容量也遠遠超過了 DRAM：1992 年中位 PC 的存儲與內存比約 30:1，即 120 MB 存儲配 4 MB 內存；到 1999 年升到 100:1，即 13 GB 硬盤配 128 MB 內存。結果關鍵數據仍要回到硬盤，凡是碰到硬盤的操作都變慢。</p>
+<span class="spk">— Asianometry 旁白</span></div></div>
+<div class="point" id="p2"><a class="ts" data-t="273" href="https://www.youtube.com/watch?v=pxkCeRGgvqM&amp;t=273s" target="_blank" rel="noopener">4:33</a><div><h4>閃存 SSD 填上了 DRAM 與硬盤之間的空檔，這是層級失衡帶來新機會的先例</h4>
+<p class="body">作者說，當時的選擇包括加更多昂貴的 DRAM、存放訪問較少的「冷」文件，或者找到一種介於 DRAM 和硬盤之間的更快介質。2000 年代中期，閃存固態硬盤便宜到可以作為硬盤與 DRAM 之間的緩存，其讀寫速度和每 GB 成本正好適合這個位置。到 2008 年，Sun 等系統廠商已經常在產品中加入 SSD；一項 2009 年測試發現，跨 500 GB 的隨機訪問讀寫延遲改善了 40 倍。作者總結的教訓是：要尋找存儲層級之間的失衡，失衡會出現瓶頸、性能下降，也帶來新東西的機會。</p>
+<span class="spk">— Asianometry 旁白</span></div></div>
+<div class="point" id="p3"><a class="ts" data-t="362" href="https://www.youtube.com/watch?v=pxkCeRGgvqM&amp;t=362s" target="_blank" rel="noopener">6:02</a><div><h4>HBM 因 GPU 需要巨大帶寬而出現，但容量相對帶寬的比例在持續下降</h4>
+<p class="body">作者說，人們使用 HBM 是因為它的容量和帶寬。HBM 最初是因為 AMD 需要一種帶寬巨大的新主存而開發的，原因是 GPU 這類大規模並行芯片需要大量數據供給，現有系統 DRAM 做不到。一個 HBM4 堆棧約存 36 GB，帶寬目前約每秒 2 到 3 TB。他指出，HBM 容量與帶寬之比一直在下降，HBM4 相比 HBM3e 沒有提升容量，可能是堆棧已經太高，或者廠商在為 HBF 騰位置。</p>
+<span class="spk">— Asianometry 旁白</span></div></div>
+<div class="point" id="p4"><a class="ts" data-t="406" href="https://www.youtube.com/watch?v=pxkCeRGgvqM&amp;t=406s" target="_blank" rel="noopener">6:46</a><div><h4>SRAM 又快又省電，但密度極低：TSMC A14 的 SRAM 密度仍只有 DRAM 的約十分之一</h4>
+<p class="body">作者說 SRAM 很棒，但也「已經死了」。SRAM 是片上嵌入式存儲，基本單元是用雙穩態鎖存器保持電荷的六晶體管位單元，緊挨邏輯電路，帶寬可達每秒 5、30 甚至 100 TB 以上，而 HBM4 是 2 到 3 TB；它功耗更低，並且可以用 CMOS 工藝與邏輯一起製造。問題是 SRAM 不密集，早已達到擴容極限。TSMC N2 的 SRAM 即使採用全環繞柵極晶體管，密度也只提升 10%，位單元約 0.021 平方微米；下一代 A14 縮小到 0.017 平方微米，約每平方毫米 47 Mb，提升 24%。但 2022 年量產的 1B 節點 DRAM 每平方毫米有 430 到 450 Mb，約為其十倍。他認為 A14 基本是一次性的改進，SRAM 的摩爾定律已經徹底失效。</p>
+<span class="spk">— Asianometry 旁白</span></div></div>
+<div class="point" id="p5"><a class="ts" data-t="580" href="https://www.youtube.com/watch?v=pxkCeRGgvqM&amp;t=580s" target="_blank" rel="noopener">9:40</a><div><h4>TPU 的演變：V4 加入中間 SRAM 緩存，下一代又取消，2026 年推理芯片 TPU 8i 把片上 SRAM 擴大三倍</h4>
+<p class="body">作者用五代 TPU 說明 HBM 與 SRAM 之間的平衡難題。2017 年的 TPU 有 16 GiB HBM 和 32 MiB SRAM 暫存，HBM 帶寬約每秒 700 GB。2020 年的 TPU V4 加入 128 MiB SRAM 作為中間緩存，稱為 Common Memory（CMEM），加上其他 SRAM 共 160 MiB，讀取每秒 2 TB、寫入每秒 1 TB，提升了應用性能，而且被認為比把 HBM 帶寬翻倍更便宜。但在 V4 的版圖上，這顆大芯片近三分之一被 CMEM 佔據。Google 後來似乎認為這種中間層級不管用，下一代取消了 CMEM，把片上 SRAM 總量降到 128 MiB，此後幾年靠改進 HBM 提升性能。2026 年的專用推理芯片 TPU 8i 打破了這一模式，把片上 SRAM 擴大三倍，用於存放模型的 KV Cache。設計者 Norman Jouppi 在採訪中說這顆芯片「大部分是 SRAM」。</p>
+<span class="spk">— Asianometry 旁白</span></div></div>
+<div class="point" id="p6"><a class="ts" data-t="711" href="https://www.youtube.com/watch?v=pxkCeRGgvqM&amp;t=711s" target="_blank" rel="noopener">11:51</a><div><h4>缺口的本質：需要 SRAM 與 HBM 的合適比例，但 HBM 太強、SRAM 不擴容，於是出現大量以 SRAM 為主的推理芯片</h4>
+<p class="body">作者認為這就是 SRAM 與 HBM 缺口的縮影：需要 SRAM 與 DRAM/HBM 之間的合適平衡，但 HBM 的帶寬和容量已經變得太好，而 SRAM 不擴容，於是大家開始設計以 SRAM 為主的專用推理芯片。他指出推理計算正在分成兩個階段：Prefill 受算力限制，最適合 GPU；Decode 受內存帶寬限制，HBM 快，但 SRAM 更快。</p>
+<span class="spk">— Asianometry 旁白</span></div></div>
+<div class="point" id="p7"><a class="ts" data-t="755" href="https://www.youtube.com/watch?v=pxkCeRGgvqM&amp;t=755s" target="_blank" rel="noopener">12:35</a><div><h4>Groq、Cerebras、Trainium3SR 都押注 SRAM，但容量有限，只能把模型切分到大量芯片上</h4>
+<p class="body">作者列舉：Groq 被 NVIDIA 以約 200 億美元「收購」，其 LPU 大約 40% 到 50% 是 SRAM；Amazon 最近發布的 Trainium3SR 是專用於 Decode 的加速器，聽起來與 Groq LPU 類似；Cerebras 已上市，市值 300 億美元，用整片晶圓最大化 SRAM。問題在於容量小：NVIDIA Groq 3 LPX 有 500 MB 存儲，覆蓋整片晶圓的 Cerebras 芯片總共只有 44 GB SRAM。因此模型權重必須切分到許多芯片上：Cerebras 在 Hot Chips 2024 上談到用 4 片晶圓級芯片存放約 140 GB 的 Llama 3.1-70B；NVIDIA Groq 3 系統有 256 顆以 SRAM 為主的 LPU，共約 128 GB SRAM。切分的副作用是無法充分利用可用帶寬。</p>
+<span class="spk">— Asianometry 旁白</span></div></div>
+<div class="point" id="p8"><a class="ts" data-t="906" href="https://www.youtube.com/watch?v=pxkCeRGgvqM&amp;t=906s" target="_blank" rel="noopener">15:06</a><div><h4>模型和 KV Cache 越來越大，SRAM 加速器像是在打一場註定失敗的仗</h4>
+<p class="body">作者說，如今領先的開源模型已經接近 2 TB，KV Cache 在長時間運行的 agent 任務中也會變得非常大。D-Matrix 創始人 Sid Sheth 回憶，他們的第一款產品是 SRAM 加速器，但很快意識到那無法擴展：「你不能只靠往一顆芯片裡塞更多內存來跑贏模型增長，所有人最終都需要外部存儲。」作者認為，如果存在一種容量大於 SRAM、帶寬又高於 DRAM/HBM 的選擇，也就是類似當年閃存 SSD 的中間層，大家會採用它。</p>
+<span class="spk">— Asianometry 旁白</span></div></div>
+<div class="point" id="p9"><a class="ts" data-t="973" href="https://www.youtube.com/watch?v=pxkCeRGgvqM&amp;t=973s" target="_blank" rel="noopener">16:13</a><div><h4>候選方案：先進封裝堆疊 DRAM、可堆疊的 Gain Cell，以及鐵電、光子等更奇特的路線</h4>
+<p class="body">作者說，包括 D-Matrix 在內的一些公司轉向先進封裝，把 DRAM 或類似存儲疊在 SRAM 芯片上。但封裝的改進有限：可以把 SRAM 疊在 SRAM 上，但層數越多距離越長，很快還不如直接用容量更大、更便宜的 HBM；如果在上面疊 DRAM，又會遇到散熱問題，因為 DRAM 受熱後刷新頻率上升、帶寬下降，而 SRAM 耐熱得多。另一類有潛力的是 Gain Cell，即 1T 類 DRAM，沒有專門的電容存儲節點。2026 年 10 月，佐治亞理工的兩位教授 Suman Datta 和 Shimeng Yu 帶著初創公司 Nagare Labs 走出隱匿狀態，研發可堆疊的 Gain Cell 存儲，瞄準的正是 SRAM 與 HBM 之間的位置。作者認為硅基 Gain Cell 難以商業化，需要新材料，而新材料往往意味著低效的供應鏈。此外還有鐵電或光子 SRAM、存內計算 SRAM 等，他表示目前還不知道如何評價。</p>
+<span class="spk">— Asianometry 旁白</span></div></div>
+<div class="point" id="p10"><a class="ts" data-t="1082" href="https://www.youtube.com/watch?v=pxkCeRGgvqM&amp;t=1082s" target="_blank" rel="noopener">18:02</a><div><h4>作者的判斷：這個缺口會持續存在，並影響系統架構師和模型設計者，直到有方案出現</h4>
+<p class="body">作者給出的謹慎判斷是，SRAM 與 HBM 之間的缺口會持續存在，滲入系統架構師和模型設計者的思路，並體現在他們設計的一切之中。這種情況會一直持續到出現某種解決方案，而一旦真的出現，做出它的人會賺很多錢。</p>
+<span class="spk">— Asianometry 旁白</span></div></div></section>
+<section class="section"><h2>原話 · 已逐字校驗</h2><blockquote class="quote"><p class="raw">We have an embarrassment of riches in that we&#x27;re able to store more than we can access.</p>
+<p class="zh">我們面臨富足的尷尬：能存儲的比能訪問的更多。</p>
+<div class="attrib"><b>Jim Gray（引述）</b><a class="ts" data-t="161" href="https://www.youtube.com/watch?v=pxkCeRGgvqM&amp;t=161s" target="_blank" rel="noopener">2:41</a></div>
+</blockquote>
+<blockquote class="quote"><p class="raw">you have all this innovation. Above it at Tier 0, we got just SRAM. And therein lies the issue. SRAM is awesome, but it is also dead.</p>
+<p class="zh">這裡有這麼多創新。而在它之上的第 0 層，只有 SRAM。問題就在這裡。SRAM 很棒，但也已經死了。</p>
+<div class="attrib"><b>Asianometry 旁白</b><a class="ts" data-t="406" href="https://www.youtube.com/watch?v=pxkCeRGgvqM&amp;t=406s" target="_blank" rel="noopener">6:46</a></div>
+</blockquote>
+<blockquote class="quote"><p class="raw">Moore&#x27;s Law for SRAM is dead as a doornail.</p>
+<p class="zh">SRAM 的摩爾定律已經徹底失效。</p>
+<div class="attrib"><b>Asianometry 旁白</b><a class="ts" data-t="580" href="https://www.youtube.com/watch?v=pxkCeRGgvqM&amp;t=580s" target="_blank" rel="noopener">9:40</a></div>
+</blockquote>
+<blockquote class="quote"><p class="raw">My main point here is that companies today value SRAM’s performance so much that they are willing to fab these chips that are nearly half SRAM.</p>
+<p class="zh">我在這裡的主要觀點是，如今的公司如此看重 SRAM 的性能，以至於願意製造幾乎一半是 SRAM 的芯片。</p>
+<div class="attrib"><b>Asianometry 旁白</b><a class="ts" data-t="820" href="https://www.youtube.com/watch?v=pxkCeRGgvqM&amp;t=820s" target="_blank" rel="noopener">13:40</a></div>
+</blockquote>
+<blockquote class="quote"><p class="raw">You can’t out-game model growth just by packing more memory into one chip. Everyone needs external memory eventually.</p>
+<p class="zh">你不能只靠往一顆芯片裡塞更多內存來跑贏模型增長。所有人最終都需要外部存儲。</p>
+<div class="attrib"><b>Sid Sheth（引述）</b><a class="ts" data-t="929" href="https://www.youtube.com/watch?v=pxkCeRGgvqM&amp;t=929s" target="_blank" rel="noopener">15:29</a></div>
+</blockquote></section>
+<section class="section"><h2>數字與實體</h2><table class="facts"><tr><td class="k">1995 年企業級硬盤容量</td><td class="v">約 9 gigabytes</td><td class="t"><a class="ts" data-t="88" href="https://www.youtube.com/watch?v=pxkCeRGgvqM&amp;t=88s" target="_blank" rel="noopener">1:28</a></td></tr>
+<tr><td class="k">2005 年企業級硬盤容量</td><td class="v">150 gigabytes</td><td class="t"><a class="ts" data-t="111" href="https://www.youtube.com/watch?v=pxkCeRGgvqM&amp;t=111s" target="_blank" rel="noopener">1:51</a></td></tr>
+<tr><td class="k">1992 年中位 PC 存儲與內存比</td><td class="v">約 30:1</td><td class="t"><a class="ts" data-t="208" href="https://www.youtube.com/watch?v=pxkCeRGgvqM&amp;t=208s" target="_blank" rel="noopener">3:28</a></td></tr>
+<tr><td class="k">1999 年中位 PC 存儲與內存比</td><td class="v">100:1</td><td class="t"><a class="ts" data-t="230" href="https://www.youtube.com/watch?v=pxkCeRGgvqM&amp;t=230s" target="_blank" rel="noopener">3:50</a></td></tr>
+<tr><td class="k">HBM4 單個堆棧容量</td><td class="v">約 36 gigabytes</td><td class="t"><a class="ts" data-t="362" href="https://www.youtube.com/watch?v=pxkCeRGgvqM&amp;t=362s" target="_blank" rel="noopener">6:02</a></td></tr>
+<tr><td class="k">TSMC A14 SRAM 密度</td><td class="v">約每平方毫米 47 megabits</td><td class="t"><a class="ts" data-t="535" href="https://www.youtube.com/watch?v=pxkCeRGgvqM&amp;t=535s" target="_blank" rel="noopener">8:55</a></td></tr>
+<tr><td class="k">1B 節點 DRAM 密度</td><td class="v">每平方毫米 430–450 megabits</td><td class="t"><a class="ts" data-t="556" href="https://www.youtube.com/watch?v=pxkCeRGgvqM&amp;t=556s" target="_blank" rel="noopener">9:16</a></td></tr>
+<tr><td class="k">TPU 8i 片上 SRAM 擴大倍數</td><td class="v">三倍</td><td class="t"><a class="ts" data-t="691" href="https://www.youtube.com/watch?v=pxkCeRGgvqM&amp;t=691s" target="_blank" rel="noopener">11:31</a></td></tr>
+<tr><td class="k">NVIDIA 收購 Groq 的金額</td><td class="v">約 200 億美元</td><td class="t"><a class="ts" data-t="755" href="https://www.youtube.com/watch?v=pxkCeRGgvqM&amp;t=755s" target="_blank" rel="noopener">12:35</a></td></tr>
+<tr><td class="k">Cerebras 晶圓級芯片的 SRAM 總容量</td><td class="v">44 gigabytes</td><td class="t"><a class="ts" data-t="841" href="https://www.youtube.com/watch?v=pxkCeRGgvqM&amp;t=841s" target="_blank" rel="noopener">14:01</a></td></tr>
+<tr><td class="k">NVIDIA Groq 3 LPX 存儲容量</td><td class="v">500 megabytes</td><td class="t"><a class="ts" data-t="841" href="https://www.youtube.com/watch?v=pxkCeRGgvqM&amp;t=841s" target="_blank" rel="noopener">14:01</a></td></tr></table></section>
+<section class="section"><h2>術語</h2><dl class="terms"><div><dt>SRAM<span>靜態隨機存取存儲器（SRAM）</span></dt><dd>片上嵌入式存儲，速度快、功耗低，但密度低、難以繼續縮小</dd></div>
+<div><dt>HBM<span>高帶寬存儲器（HBM）</span></dt><dd>堆疊式 DRAM，為 GPU 等並行芯片提供大容量和高帶寬</dd></div>
+<div><dt>KV Cache<span>KV 緩存</span></dt><dd>模型推理時保存的中間狀態，可視為模型的短期記憶和暫存</dd></div>
+<div><dt>Decode<span>解碼階段（Decode）</span></dt><dd>推理中逐個生成 token 的階段，受內存帶寬限制</dd></div>
+<div><dt>Gain Cell<span>Gain Cell</span></dt><dd>沒有專門電容存儲節點、以晶體管柵極作為存儲節點的存儲單元</dd></div>
+<div><dt>sharding<span>切分（sharding）</span></dt><dd>把模型權重拆分存放到多顆芯片上</dd></div></dl></section>
+<section class="section"><h2>收聽指南</h2>
+<div class="panel guide">
+<div><span class="k">誰該聽</span><p>關注 AI 芯片、存儲層級、推理硬件和半導體產業的讀者。</p></div>
+<div><span class="k">可跳過</span><p>開頭對上期 HBF 視頻的回顧；Gain Cell 的玩笑說明。</p></div>
+</div></section>
+<section class="related"><h2 class="sec-title">順著這個話題</h2><ul class="rel-list"><li><a href="/podcast/tw/p/2026-12-01-latentspace-gemini-4评分标准要宽到能失败-又不能全失败/"><span class="rel-t">Gemini 4評分標準要寬到能失敗，又不能全失敗</span><span class="rel-s">Latent Space</span></a></li><li><a href="/podcast/tw/p/2026-09-24-asianometry-hbm-堆得越高越慢-闪存堆叠要来抢它的位置/"><span class="rel-t">HBM 堆得越高越慢，閃存堆疊要來搶它的位置</span><span class="rel-s">Asianometry</span></a></li><li><a href="/podcast/tw/p/2026-08-13-asianometry-sk-hynix-靠-hbm-翻身-客户战略赢过周期/"><span class="rel-t">SK hynix 翻身靠的不是 HBM 技術，而是客戶關係</span><span class="rel-s">Asianometry</span></a></li><li><a href="/podcast/tw/p/2026-09-16-sv101-推理芯片绕过cuda是必然-但sram的窗口未必一直开着/"><span class="rel-t">推理芯片繞過CUDA是必然，但SRAM的窗口未必一直開著</span><span class="rel-s">硅谷101</span></a></li><li><a href="/podcast/tw/p/2026-08-19-techtechpotato-推理速度才是新护城河-cerebras-机架化再提速/"><span class="rel-t">Cerebras 單芯片 4400 tok/s：推理速度才是護城河</span><span class="rel-s">TechTechPotato</span></a></li></ul></section>
+<nav class="prevnext"><a href="/podcast/tw/p/2026-12-18-oddlots-高盛-2027-展望-ai-资本开支红利退坡-盈利增速放缓但不转负-护城河转向/"><span class="lbl">← 更新</span><strong>高盛 2027 展望：AI 資本開支紅利退坡，盈利增速放緩但不轉負，護城河轉向「物理資產」</strong></a><a class="r" href="/podcast/tw/p/2026-12-17-eightythousand-ai-公司说自己在放慢-谁来核实-vcad-提议用芯片审计代替口头承诺/"><span class="lbl">更早 →</span><strong>AI 公司說自己在放慢，誰來核實？VCAD 提議用芯片審計代替口頭承諾</strong></a></nav>
+</article>
+
+<aside class="aside">
+<div class="panel"><h4>原節目</h4>
+<div class="row"><span>節目</span><span>Asianometry</span></div>
+<div class="row"><span>原標題</span><span>The Missing Piece Between SRAM and HBM</span></div>
+<div class="row"><span>發布</span><span>2026-12-17</span></div>
+<div class="row"><span>時長</span><span>18:43</span></div>
+<a class="row" href="https://www.youtube.com/watch?v=pxkCeRGgvqM" target="_blank" rel="noopener"><span>原頁面</span><span>打開 ↗</span></a>
+
+</div>
+
+<div class="panel"><h4>本篇結構</h4><nav class="toc"><a href="#p0"><span class="t">1:04</span><span>硬盤容量十年暴漲，但機械訪問速度只提升了一點，隨機訪問能力反而下降</span></a>
+<a href="#p1"><span class="t">3:05</span><span>Jim Gray：我們能存下的比能訪問的更多；硬盤與內存的比例從約 30:1 升到 100:1</span></a>
+<a href="#p2"><span class="t">4:33</span><span>閃存 SSD 填上了 DRAM 與硬盤之間的空檔，這是層級失衡帶來新機會的先例</span></a>
+<a href="#p3"><span class="t">6:02</span><span>HBM 因 GPU 需要巨大帶寬而出現，但容量相對帶寬的比例在持續下降</span></a>
+<a href="#p4"><span class="t">6:46</span><span>SRAM 又快又省電，但密度極低：TSMC A14 的 SRAM 密度仍只有 DRAM 的約十分之一</span></a>
+<a href="#p5"><span class="t">9:40</span><span>TPU 的演變：V4 加入中間 SRAM 緩存，下一代又取消，2026 年推理芯片 TPU 8i 把片上 SRAM 擴大三倍</span></a>
+<a href="#p6"><span class="t">11:51</span><span>缺口的本質：需要 SRAM 與 HBM 的合適比例，但 HBM 太強、SRAM 不擴容，於是出現大量以 SRAM 為主的推理芯片</span></a>
+<a href="#p7"><span class="t">12:35</span><span>Groq、Cerebras、Trainium3SR 都押注 SRAM，但容量有限，只能把模型切分到大量芯片上</span></a>
+<a href="#p8"><span class="t">15:06</span><span>模型和 KV Cache 越來越大，SRAM 加速器像是在打一場註定失敗的仗</span></a>
+<a href="#p9"><span class="t">16:13</span><span>候選方案：先進封裝堆疊 DRAM、可堆疊的 Gain Cell，以及鐵電、光子等更奇特的路線</span></a>
+<a href="#p10"><span class="t">18:02</span><span>作者的判斷：這個缺口會持續存在，並影響系統架構師和模型設計者，直到有方案出現</span></a></nav></div>
+
+<div class="panel"><h4>這篇是怎麼來的</h4>
+<div class="row"><span>成稿評分</span><span>8 / 10</span></div>
+<div class="row"><span>文稿來源</span><span>YouTube 字幕</span></div>
+<div class="row"><span>文稿字數</span><span>2758</span></div>
+<div class="row"><span>語速核驗</span><span>148.9 wpm</span></div>
+<div class="row"><span>逐字校驗金句</span><span>5 條</span></div>
+<div class="row"><span>回溯校驗數字</span><span>11 條</span></div>
+
+<p class="note">金句在逐字稿裡逐字比對過，數字回原文核對過；對不上的當場刪掉，不上站。
+成稿另經一道獨立評審（信息密度／忠實度／選擇力／具體性／中文），低於 7 分不展示。
+</p>
+</div>
+</aside>
+</div></main>
+<footer class="foot"><div class="wrap"><div class="foot-in">
+<div>原聲 · <a href="https://ourword.ai">OurWord.ai</a>的播客線。內容為原播客的中文深讀，
+版權歸各節目所有；每篇都附原節目鏈接，請去支持原作者。</div>
+<div class="family" style="margin:0 0 14px;font-size:13px;opacity:.72"><a href="/tw/" lang="zh">人類世界生存法則</a> · <a href="/podcast/tw/">原聲</a></div>
+<div class="links"><a href="/podcast/tw/">首頁</a><a href="/podcast/tw/zt/founders/">專題</a><a href="/podcast/tw/sources/">信源</a>
+<a href="/podcast/tw/log/">更新日誌</a><a href="/podcast/tw/feed.xml">RSS</a>
+<a href="/podcast/tw/llms.txt">llms.txt</a>
+<a href="https://github.com/woowoeth/podcast">源碼</a></div>
+</div></div></footer>
+<script src="/podcast/assets/site.js?v=df5bd5cd56" defer></script>
+</body></html>
