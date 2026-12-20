@@ -1,0 +1,244 @@
+{
+ "slug": "2026-12-09-pragmatic-jake-cooper-railway-自建裸金属-是为了掌控自己的可靠性",
+ "of": "pragmatic-6e2b341496",
+ "source_lang": "en",
+ "title": "Jake Cooper: Railway built its own bare metal to control its own reliability",
+ "dek": "Railway founder and CEO Jake Cooper says on The Pragmatic Engineer that the move from big cloud providers to its own bare metal was driven by getting no information during upstream cloud outages and being unable to answer to customers. He says the napkin math then showed servers paying back in about two and a half months; hardware is now more expensive and payback is closer to eight months, but bare metal gross margins are about 60%. He also discusses the CPU shortage, AI-native usage rising from less than 5% at the start of the year to 70%, and a recent security incident targeting AI keys.",
+ "why": "Gergely Orosz talks with Railway founder and CEO Jake Cooper about Railway's scale, its origins, the orchestrator and live migration, the CPU compute shortage and AI's second-order effects, AI-native usage growth and the open support forum, why and how Railway moved to its own bare metal, unstaffed data centers, how the team works and its AI budget, the six-week onboarding, a security incident targeting AI keys, and the skills engineers should build.",
+ "who": "Readers interested in cloud infrastructure, bare metal and cloud costs, small engineering teams, AI coding and infrastructure security.",
+ "skip": "Opening and mid-roll sponsor ads (TurboPuffer, Antithesis, Linear); some details of Uber's internal culture; the brief closing remarks about team spirit.",
+ "tags": [
+  "Jake Cooper",
+  "Railway",
+  "The Pragmatic Engineer",
+  "bare metal",
+  "cloud infrastructure",
+  "AI coding",
+  "security incident"
+ ],
+ "points": [
+  {
+   "h": "Scale: about 5 million users, about 250 million deploys a month, about eight data centers worldwide, and its own edge network",
+   "body": "Cooper says Railway has about 5 million users and about 20 million services, does about 250 million deploys a month and about 350 billion requests a month on its edge network, and manages more than a trillion logs for users; average QPS is about 500k or higher. Its own edge locations routinely soak DDoS traffic of about 30 million requests per second without engineers stepping in. The company has about eight data centers in places such as the US West, US East (Ashburn), Amsterdam and Singapore."
+  },
+  {
+   "h": "Origins: after volunteering for layoffs at Uber Jump, he wrote a small tool to provision Postgres so he would not have to open the AWS console again",
+   "body": "Cooper worked on the backend of Uber's Jump bikes and scooters and used Cadence, which later became Temporal. When Jump was scaled down, he offered to put his own name on the list of people to be let go. He then took his severance to work on projects and, unwilling to keep opening the AWS dashboard, built a small tool that provisioned Postgres through a REST API, later adding Redis and MySQL. After friends started using it, he posted on what was then Twitter asking who he should talk to; he wanted a job. VC Twitter treated it as a fundraising signal, and he ended up with no job offers but with people willing to write angel checks, so he kept building."
+  },
+  {
+   "h": "The original aim was removing friction from creating software: a target of under five seconds to provision a database, and keeping development, staging and production in sync",
+   "body": "Cooper says Railway has always wanted to reduce and remove friction from creating software. The original idea was to make it easy for developers to spin up infrastructure, as a platform as a service. He set a target of under five seconds for provisioning, otherwise users are still waiting. He also mentions a less discussed aspect: development, staging and production are often out of sync, and Railway wanted users to work with one production slice that the platform keeps in sync."
+  },
+  {
+   "h": "The stack started mostly as TypeScript and Go; he says he would start with Rust today and may remove Go entirely next year",
+   "body": "Cooper says the starting stack is about 50% the same today, mostly TypeScript and Go, because Go had very good cloud-native client libraries. He thinks AI changed this: Rust is very good when you do not have to write it or wrestle with the borrow checker, and compile-time checks give agents feedback. Asked whether he would start with Rust today, he says he would just start with Rust, and he suspects that next year they may remove Go entirely from the stack."
+  },
+  {
+   "h": "The orchestrator places and re-places workloads; the new version no longer uses Temporal but its own state machine, and is moving toward real-time scheduling",
+   "body": "The orchestrator decides which bare-metal server a workload goes on, satisfying resource needs and constraints such as GDPR; Cooper calls it one enormous optimization problem. If an app becomes unresponsive or a server dies, it moves the workload. They first used Temporal to model something like a solid distributed lock, so a database would not end up with multiple copies and split brain. The new orchestrator no longer uses Temporal; it is its own state machine, sharded and running in multiple regions, and moving toward being more like a real-time operating system."
+  },
+  {
+   "h": "Dynamic orchestration can move workloads without disruption and pack machines more tightly",
+   "body": "Cooper says most cloud providers allocate fixed vCPUs and RAM, and changing that means redeploying. Railway wanted dynamic orchestration: predict how a workload will grow and, when it is about to outgrow its machine, use live migration to move network, compute and storage together, rather than breaking connections or dropping memory. He says this is a better experience for users and allows tighter packing."
+  },
+  {
+   "h": "The first users were people on Discord hosting hobby projects; clouds and databases earn trust through reliability, and a new cloud has to keep proving itself",
+   "body": "Cooper says the initial customers were random people on Discord who wanted to host hobby projects. He says that for things like clouds or databases, people want something they can trust, so Railway has to keep earning that right through reliability. He also notes that building a new cloud from scratch is hard, especially in the AI era when compute is hard to get; besides Azure, Railway runs on basically every major cloud provider, and also on its own metal."
+  },
+  {
+   "h": "CPU shortage: quarterly compute orders usually come back filled only 20% to 30%; Railway buys only CPUs and storage, not GPUs",
+   "body": "Cooper describes Railway's quarterly compute ordering cycle: the COO places the order, it comes back 20% to 30% filled, and Cooper asks whether they can buy more. He says Railway does not deal in inference compute or GPUs, only CPUs, storage and flash. He thinks shortages show up first in inference, then compute and flash, and later possibly bandwidth, so the company maintains many peering relationships worldwide to manage transit."
+  },
+  {
+   "h": "Second-order effects of AI: inference produces code, and code has to run somewhere; if inference becomes 200 times more efficient, there is not enough CPU compute on the planet",
+   "body": "Cooper sums up Railway's pitch as: inference makes tokens, tokens make code, and code has to be hosted somewhere. He says people have internalized AI's first-order effect, the need for lots of inference capacity, but not the second-order effect: once a huge amount of inference is online and becomes efficient, for example 200 times more efficient, there is not enough CPU compute on the planet. He gives an example: running 10 agents in parallel, each with a production environment of about 4 GB of RAM, quickly maxes out a MacBook, so you need an almost infinite layer of compute."
+  },
+  {
+   "h": "This year's growth comes from AI: at the start of the year probably less than 5% of users used Railway in an AI-native way such as through MCP; now it is 70%",
+   "body": "Asked about the growth curve, Cooper says the growth this year is indeed AI, largely AI-native compute. He says at the start of the year probably less than 5% of users were what they call AI native, such as through MCP, and now it is 70%, more than a 10x increase. Most users operate Railway directly through tools like Claude or Cursor, perhaps using the observability dashboard, and the company is building easy ways to query things."
+  },
+  {
+   "h": "Being recommended by AI tools was deliberate: build word of mouth and keep the support forum fully open, accumulating hundreds of thousands of documents that models retrieve",
+   "body": "The host asks why Railway often comes up when agents are asked where to host something. Cooper says it was conscious: first make a good product with a solid K-factor, then create lots of content. The support forum is entirely open, more like Stack Overflow than Intercom, and holds hundreds of thousands of documents; when models and agents search, they pick this up, and because many questions involve Postgres, Railway ends up close to Postgres in the corpus. They also write content based on the prompts people use when looking for places to deploy."
+  },
+  {
+   "h": "Transparency: every incident is disclosed publicly, and they never want users to feel gaslit; this was also one reason for the original move to bare metal",
+   "body": "Cooper says Railway always tries to be transparent and calls every incident, because one of the most frustrating infrastructure experiences is suspecting something is broken while the provider denies it, and the status page updates hours later. The host recalls Google Cloud outages a few years ago with no status update, which affected Railway. Cooper says that is ultimately what originally prompted them to move to metal: they needed control of their own destiny and could not just tell customers they thought there was an issue."
+  },
+  {
+   "h": "When he proposed bare metal, the board thought it sounded crazy; the napkin math then showed payback in about two and a half months, versus the conventional four years, and now it is closer to eight months",
+   "body": "Cooper says roughly every two years he brings the board an idea that sounds crazy, and building their own metal was one. He proposed a proof of concept with about $50,000 in a rack to show the unit economics. He says cloud providers have solid margins on compute like EC2 and really great margins on things like EBS and networking. The napkin math then was payback in about two and a half months, while the conventional accounting amortization is about four years. Hardware has since become significantly more expensive, so payback is now closer to eight months, still quite good, and machines can run four, five or even six years, later moving to batch jobs."
+  },
+  {
+   "h": "Bare metal gross margins are about 60%; interconnects link to cloud providers' networks and lower latency",
+   "body": "Cooper says that on metal they have about 60% gross margins. The company runs interconnects to the meet-me room in data centers to connect to its VPCs on Google Cloud and AWS, with significantly lower latency; these links may be 100 gig or 400 gig. He says they built tooling that virtualizes a whole data center: it can pull bills of materials from suppliers to estimate a new build, for example $18 million, then generate orders and cabling matrices, which ship to wherever power is available."
+  },
+  {
+   "h": "No staff stationed in any region: racks are designed for dual or even triple redundancy, failures automatically open tickets, and spares are kept on site",
+   "body": "Cooper says Railway has no people in any of the regions. Designing the racks themselves allows dual or even triple redundancy, such as two power supplies, two network cards and RAID arrays. He recalls the engineer who built the servers telling him to pull any cable out of the wall of a machine running customer workloads, with no disruption. People nearby can fly in within a couple of hours, cages use short-term biometric access, and spares for everything are on site; when a cable, drive or power supply fails, monitoring automatically opens a ticket and loops in whoever needs to replace it. He says heavy automation is the only way to run the company with the 40 to 50 people they have now."
+  },
+  {
+   "h": "After leaving Google Cloud they rented machines back because of fast growth: they now spend about $2 million a month on Google Cloud, and revenue is past $100 million",
+   "body": "The host mentions a tweet from a bit more than a year ago about moving off Google Cloud. Cooper says spending then was millions of dollars per month. The company has grown massively this year, is now past $100 million in revenue, and spends probably about $2 million a month on Google Cloud. He says they ceremonially turned off the machines, and within about six weeks needed them back because they were growing too fast and were compute constrained; Google said the quote was still good."
+  },
+  {
+   "h": "Second-generation hardware moved from Intel to AMD; one lesson learned the hard way is to stay about one generation behind so kernel and driver bugs get fixed",
+   "body": "Cooper says the first-generation hardware had a bunch of Intel CPUs, and the second generation moved to AMD; otherwise they mostly specced the machines differently. The host mentions that he learned the hard way that it is worth staying a generation behind; Cooper agrees that you probably want to be about one generation behind so others fix kernel bugs or drivers first. Generation 2.1 will put more storage on device, moving from storage clusters toward peer-to-peer distributed storage, and generation 3 may do hyperconverged storage and possibly GPUs."
+  },
+  {
+   "h": "The team is 48 people now; he thinks three things models do not do well are taste, structure and agency, and if the code base is not solid, the agent produces garbage",
+   "body": "Cooper says the team is 48 right now and is hiring. He thinks the three things models don't do well, which people should aspire to do well, are taste, structure and agency. If the code base is solid, it keeps the agent from producing garbage; if it is not solid, the agent will produce garbage, so a lot of time must go into solid structures to move quickly. He says software development is dead and can be compressed into a skill file, so it is no longer differentiated work, while software engineering is the art of trade-offs, and engineering a code base for agentic speed is engineering."
+  },
+  {
+   "h": "The team uses its own cloud agent product; sandboxes are now all at the VM level, and its own Rust file system was written by agents with formal validation",
+   "body": "Cooper says the team uses its own cloud agents product, running on the sandboxes they have in production. They have technically had sandboxes since about 2021 because the platform runs code, and they are now all at the virtual machine level. The company also built its own file system, which packs blocks and versions them, written in Rust; the current version was written purely with agents and formal validation. It writes directly to NVMe, then to peers, whose acknowledgements give write quorum, and then ETLs to network attached storage."
+  },
+  {
+   "h": "A small team does a lot because people are obsessed with their domains, automation is relentless, and they keep saying no to other directions",
+   "body": "The host asks how 48 people do so much: building a cloud, their own file system, the orchestrator and bare metal. Cooper says first everyone really likes their domain; some are obsessed with the file system, others with orchestration, the runtime or customers. Second is an almost merciless focus on automation, constantly asking whether something is the highest-leverage thing. He says they don't do inference for now because being competitive there would take a lot, they are staying in the application business, and they consistently say no."
+  },
+  {
+   "h": "Work rhythm: not a 996 company; he once said people should almost never work weekends, and now thinks that holds for individual contributors while leaders work a bit more",
+   "body": "Cooper says they are not a 996 company. He typically works from the starting gun on Monday until about 11 on Friday night, then religiously takes 36 hours off, maybe 48, and starts working again on Sunday evening. The host quotes his take from a year ago: you should almost never work on weekends, and if you are, you didn't go hard enough during the week or you suck at planning. Cooper says he oscillated and moved back to an intermediate take: it is true for an IC at a company like Railway, a leader works about 5.25 days, and a founder has to earn their keep. He strongly disagrees with 996, which he thinks is a good way to build a less differentiated product, and the company treats people like adults."
+  },
+  {
+   "h": "AI spend: probably about $5 million a year on Anthropic, with no caps; he expects models are somewhat subsidized now and will get more expensive",
+   "body": "Cooper says they spend probably about $5 million a year on Anthropic and he doesn't know the other ones. He asks why you would rob people of the tools they need to do their best work, and says people should have unlimited AI budgets. A new hire said he spent about $4,500 that month on AI, and Cooper asked whether he had a question, implying the person was cranking. He compares his management approach to looking at results: if it looks good he won't introspect, but if someone spent $50,000 a month he might ask what they did."
+  },
+  {
+   "h": "He says it took until 2024 before AI gave him roughly one-to-one input and output, and his 2025 view is that writing code by hand means you are doing it wrong",
+   "body": "Cooper says around the winter break of 2024 he felt he could probably get one-to-one energy input versus output from AI, and through that year it went from putting in a dollar and getting a dollar, to a dollar fifty, to 20 bucks. He says in 2025 he came back saying that if you are writing code by hand, you are doing it wrong; you need to read and validate code, but if there are patterns to repeat, don't do it by hand, and learn to steer the machine."
+  },
+  {
+   "h": "Onboarding lasts about six weeks: five clear tasks in the first two weeks, two problems with multiple solutions in weeks three and four, then new hires judge what the company needs",
+   "body": "Cooper says the company wants new hires to become autonomous quickly, making their own decisions and prioritizing their own work. In the first two weeks they get five straightforward tasks that are easy to tell are complete; in weeks three and four, two problems with multiple solutions, written up with pros and cons; and around weeks six to eight they are asked what they think the company needs. On the first day, based on background, three possible areas are suggested; one person said on day one they wanted to own the edge network, and the onboarding plan was rebuilt for them. He says the old 'welcome to Railway, grab a shovel' approach did not ladder people toward the really hard problems. The company is fully remote."
+  },
+  {
+   "h": "Security incident: the first sign was elevated latency on an internal service; attackers targeted AI keys, which he believes was for distillation attacks against model providers",
+   "body": "The host says not all details can be discussed until the investigation is complete. Cooper says they run real-time continuous scanning, and the first thing they saw was elevated latency on an internal service; then they saw agents moving very quickly, since such open-source models can be hosted at about 1,500 tokens per second on platforms like Fireworks. He says the targets are AI keys, such as Anthropic and OpenAI keys, to do what he calls distillation attacks. He suggests these keys have history, so freshly bought keys would not serve the same purpose; data is sent to what he calls transfer stations and passed on."
+  },
+  {
+   "h": "Defensive advice: lots of monitoring, keep internal services off the internet, continuously scan the code base with models, and make fast, broad security disclosures",
+   "body": "Cooper says you need tons of monitoring, and should pull every service off the internet, with no way in such as SSH. He says they, like the thing Dax mentioned, consistently run frontier models, and in some cases even obliterated models, against their code base. He thinks you also need a very solid security posture and alerting, and a very fast security response and communications policy. He says some try to notify only affected users, which is reasonable, but when attacks move so quickly you need to move toward broad-stroke security disclosure, which is the responsible thing."
+  },
+  {
+   "h": "Locking deployments during the incident drew criticism: he explains that huge numbers of users arrived to roll keys, and access was restored for enterprise, then pro, then hobby users",
+   "body": "The host mentions criticism at the time: Railway told users to rotate keys while also locking down deployment, so users either rolled keys and took applications offline immediately or waited to deploy. Cooper says they got enterprise customers up reasonably, then pro users, and hobby users took a bit longer. They made a broad-stroke security disclosure, and then an inordinate number of people showed up to roll keys, so it took time to get the compute needed. In the interim they advised users to take applications offline and roll keys, because the risk was not only to users but also to attackers obtaining model capabilities."
+  },
+  {
+   "h": "He thinks security will be more expensive and more important: logs show about 40 services hit in about 10 seconds, too fast to be human",
+   "body": "Cooper says security will be both more expensive and more important; if you are not consistently scanning your code base and the stream of CVEs and remediating quickly, you won't earn the trust and right to serve users. He says logs show attackers hitting about 40 services across about 10 seconds, which is not humanly possible, and the actor must be sophisticated enough to look for vulnerabilities in open-source software they use."
+  },
+  {
+   "h": "The engineer's role: design used to look 18 months ahead, one to two orders of magnitude; now it is six to nine months at best, and the burden of excellence goes up",
+   "body": "Cooper says engineering used to design for about an 18-month period, one to two orders of magnitude, and now he would argue it is six to nine months at best, while still one to four orders of magnitude, so the burden of excellence goes up. At the same time you can let go of what used to be software development and have agents write almost an infinite number of tests. He says there used to be a 10x engineer and now there is a 10,000x engineer who can steer models and run many agents in parallel, and founders must build the environment for those people."
+  },
+  {
+   "h": "Advice for engineers: keep pre-AI engineering skills, write crisp documents and make trade-offs; for younger people, burn tokens and read Clean Code",
+   "body": "Cooper says he expects engineers to gather the skill set of pre-AI engineers, such as writing crisp documents and making trade-offs. Code is free but code is a liability that must be maintained, so the key is what problems you solve, how, and whether you create more problems than you solve. For younger people starting their careers, he says the industry is not dead, far from dead; the team has a 19-year-old who is very good at steering agents. His short advice is to burn tokens, read Clean Code, and read Designing Data-Intensive Applications. The book he recommends is Getting to Yes, on negotiation."
+  }
+ ],
+ "terms": [
+  {
+   "term": "bare metal",
+   "def": "Physical servers you rent or own directly rather than cloud providers' virtual machines; Railway designs its own racks and hosts them in data centers"
+  },
+  {
+   "term": "orchestrator",
+   "def": "The system that decides which server a workload runs on and re-places it when it fails or grows"
+  },
+  {
+   "term": "payback period",
+   "def": "The time for savings to recover the cost of a server"
+  },
+  {
+   "term": "distillation attack",
+   "def": "An attack that makes large numbers of model calls to train on or probe a model's capabilities; Cooper believes this is why attackers stole AI keys"
+  },
+  {
+   "term": "AI native",
+   "def": "Cooper's term for using the platform directly through tools like Claude or Cursor, for example via MCP"
+  }
+ ],
+ "facts": [
+  {
+   "k": "Railway users (per Cooper, approximate)",
+   "v": "about 5 million"
+  },
+  {
+   "k": "Deploys per month (approximate)",
+   "v": "about 250 million"
+  },
+  {
+   "k": "Data centers worldwide (approximate)",
+   "v": "about 8"
+  },
+  {
+   "k": "Share of quarterly compute orders actually filled",
+   "v": "20% to 30%"
+  },
+  {
+   "k": "Share of users using Railway in an AI-native way: start of year / now",
+   "v": "less than 5% / 70%"
+  },
+  {
+   "k": "Napkin-math payback period when moving to bare metal",
+   "v": "about two and a half months"
+  },
+  {
+   "k": "Current payback period (per Cooper)",
+   "v": "closer to eight months"
+  },
+  {
+   "k": "Bare metal gross margin",
+   "v": "about 60%"
+  },
+  {
+   "k": "Current monthly spend on Google Cloud (approximate)",
+   "v": "about $2 million"
+  },
+  {
+   "k": "Railway revenue",
+   "v": "past $100 million"
+  },
+  {
+   "k": "Team size",
+   "v": "48"
+  },
+  {
+   "k": "Annual spend on Anthropic (approximate)",
+   "v": "about $5 million"
+  }
+ ],
+ "quotes": [
+  {
+   "text": "Inference makes tokens, tokens makes code, code has to be hosted somewhere, right?",
+   "translated": "Inference makes tokens, tokens makes code, code has to be hosted somewhere, right?"
+  },
+  {
+   "text": "We needed to have control of our own destiny",
+   "translated": "We needed to have control of our own destiny"
+  },
+  {
+   "text": "I think now the payback period is closer to eight or something, but it's still quite good, right?",
+   "translated": "I think now the payback period is closer to eight or something, but it's still quite good, right?"
+  },
+  {
+   "text": "It's like taste, structure, and agency.",
+   "translated": "It's like taste, structure, and agency."
+  },
+  {
+   "text": "If your code base is not solid, the agent will produce garbage, right?",
+   "translated": "If your code base is not solid, the agent will produce garbage, right?"
+  },
+  {
+   "text": "if you are writing code by hand, you are screwing this up, right?",
+   "translated": "if you are writing code by hand, you are screwing this up, right?"
+  },
+  {
+   "text": "I think it'll be it'll be both more expensive and more important.",
+   "translated": "I think it'll be it'll be both more expensive and more important."
+  }
+ ],
+ "model": "grok-bot:manual (hand-translated by this assistant; no model call)"
+}
