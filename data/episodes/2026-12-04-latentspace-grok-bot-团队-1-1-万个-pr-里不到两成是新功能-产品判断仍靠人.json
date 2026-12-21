@@ -1,0 +1,202 @@
+{
+ "id": "latentspace-0a665dbbd7",
+ "slug": "2026-12-04-latentspace-grok-bot-团队-1-1-万个-pr-里不到两成是新功能-产品判断仍靠人",
+ "fingerprint": "b6124f0dd14a3d79",
+ "source_id": "latentspace",
+ "source": "Latent Space",
+ "source_zh": "Latent Space",
+ "cat": "ai",
+ "cat_by": "episode",
+ "cat_why": "讲 Grok Bot 团队谈 1.1 万个 PR 的构成、意图瓶颈、skills 上限与内部 dogfooding（本助手人工判定，未经 triage.classify 模型）",
+ "tier": 1,
+ "lang": "en",
+ "title_original": "Deep Dive on Grok Bot 1.0 — Lauren Tan & Matt Palmer, SpaceXSI",
+ "published": "2026-12-04T04:16:07Z",
+ "duration": 3760,
+ "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a23f3d-c179-7886-a294-334b61bfce00/01a23f43-3817-70bb-b3fd-bd5fb7d75aeb.mp3",
+ "link": "https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi",
+ "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/55150236-586b-4beb-805b-6294b6b1cde6/grok-bot-1-0-beehiiv-cover.jpg?t=1796358755",
+ "youtube_id": "wyM8cSv85hk",
+ "video_len": 3758,
+ "transcript_url": "https://rss.beehiiv.com/podcasts/transcriptions/01a23f49-35b8-7e4b-966e-e7154afe9eb1.vtt",
+ "digest": {
+  "title": "Grok Bot 团队：1.1 万个 PR 里不到两成是新功能，产品判断仍靠人",
+  "dek": "Latent Space 在 AI Engineer 大会现场对话 Grok Bot 团队的 Lauren Tan 和 Matt Palmer。两人讲了个人 agent 的使用层级、skills 为什么要随模型变强而收缩、多人协作中模型分不清谁在说话，以及内部只发布在团队内部得到验证的功能。Lauren 强调，agent 能大量产出代码，但决定做什么、不做什么的产品判断目前还替代不了。",
+  "why": "一期约一小时的产品深访，嘉宾是自家产品的重度使用者，内容偏功能介绍，但也有关于 skills、harness 和「效率表演」的具体判断。注意：字幕把产品名多次识别为 GroqBot，实际是 Grok Bot。",
+  "points": [
+   {
+    "t": 578,
+    "h": "Matt 把使用个人 agent 分成几级：先连三个工具提问，再把重复工作交给 bot，然后是 bot 团队",
+    "body": "Matt 建议新手先下载 Grok Bot，连接大约三个常用工具，比如 X、Gmail、Notion 或 Slack，然后直接提问。他自己入职时的目标是尽量不给经理 Lee Robinson 发 Slack，而是让接入知识库的 bot 回答本该问同事的问题。第二级是回头看每天的工作，想如果要雇一个人做这件事，能不能雇一个 bot；第三级是多个 bot 分工，比如一个 bot 去 X 上收集反馈，再交给另一个 bot 启动云端 agent。Lauren 说的第四级接近「工厂」：编码 agent 从构思、写代码、部署到监控和修 bug 全程自动完成。",
+    "spk": "Matt Palmer、Lauren Tan"
+   },
+   {
+    "t": 941,
+    "h": "上月 11,000 个 PR 中不到 20% 用于新功能，其余用于打磨、修 bug 和性能",
+    "body": "Lauren 在演讲中说团队上个月合并了 11,000 个 PR，但这不意味着有 11,000 个新功能：可能只有不到 20% 的 PR 用于新功能，其余用于打磨、修 bug、让应用更可靠、更快。她认为团队的品味和判断并没有因此消失。后面她又补充，团队经常在撤掉功能，这回到了要有真正的产品愿景这一点，而她认为目前 agent 还替代不了产品愿景。",
+    "spk": "Lauren Tan"
+   },
+   {
+    "t": 1059,
+    "h": "Lauren：模型默认就能写出好代码，瓶颈变成 agent 是否理解了你的意图",
+    "body": "Lauren 最喜欢的一个 skill 叫 In Your Own Words，只有一句话，让 agent 用自己的话复述用户的要求，用来确认它理解对了。她认为 agent 已经很能干，瓶颈变成了意图：agent 是否真的理解你说的话、是否在做对的事。Matt 补充，要让 agent 做好动画，最好知道「缓动曲线」这类术语，而这些术语往往是在和 agent 沟通的过程中学会的。",
+    "spk": "Lauren Tan、Matt Palmer"
+   },
+   {
+    "t": 1364,
+    "h": "skills 数量有上限：名称和描述占用上下文，一个 skill 会影响另一个",
+    "body": "Matt 说，skills 的名称和描述会进入上下文，skill 太多会分摊上下文，描述甚至可能被截断；一个 skill 的存在还会影响另一个 skill。他认为大约 100 个 skill 是绝对上限。Lauren 说 pstack 的 skills 都带有 disable model invocation 字段，大多数 harness 会遵守，不把描述自动注入默认上下文，改成用户主动调用时才加载。她还预计随着模型变强，pstack 会逐渐只剩原则类 skill，甚至可能被删掉。",
+    "spk": "Matt Palmer、Lauren Tan"
+   },
+   {
+    "t": 1995,
+    "h": "多人协作里模型分不清谁在说话，也读不懂社交暗示，这部分暂时要靠 harness",
+    "body": "Lauren 说模型目前不太理解身份，在多人场景里容易搞不清是谁在说话，也不太能捕捉社交暗示，比如聊天里有产品负责人时应该更多听取他的意见。她认为 harness 现在还在一定程度上托着模型，也许半年到一年后会继续缩小，但也可能出现权重里尚未包含的新体验，仍需要定制 harness。她还提到自己的 bot 会和同事 Ian 的 bot 对话，一起解决问题并带回一个 PR，但协作效果一般，离真正的同事还有距离。",
+    "spk": "Lauren Tan"
+   },
+   {
+    "t": 2944,
+    "h": "内部做法：新功能先放在 feature flag 后面让同事试用，内部没有得到认可就不发布",
+    "body": "谈到团队内部分歧时，Lauren 说团队大量使用 feature flags：她常常不告诉任何人先做一个东西放在 flag 后面，再请同事试用并给出喜欢或讨厌的反馈。她说这是内部 dogfooding 文化的一部分，团队不会发布没有在内部得到产品市场匹配的功能。她还说团队早期一直在争论该做定制界面还是更依赖 agent，至今应用里的界面功能数量和发布时相比差别不大。",
+    "spk": "Lauren Tan"
+   },
+   {
+    "t": 3355,
+    "h": "Lauren 把只搭系统不交付的做法称为「效率表演」：目标是交付却一直在配置工具，就是浪费 token",
+    "body": "主持人问什么迹象说明有人走得太远，并举例有人一周花了千亿 token 却说不出交付了什么。Lauren 同意，说人们会陷入她所说的效率表演，比如花时间搭一个很酷的工厂式流程，却要追问 token 到底去了哪里。她的判断标准是：如果目标是交付某个东西，却没有交付，而是把时间花在配置工具上，那就是对 token 这种钱的糟糕使用。她也承认自己在这些工具上浪费过时间和金钱，但认为如果从中学到东西并改变做法，就算是学习。",
+    "spk": "Lauren Tan"
+   }
+  ],
+  "quotes": [
+   {
+    "t": 941,
+    "spk": "Lauren Tan",
+    "raw": "In fact, only maybe, like, less than 20% of those PRs go to new features.",
+    "zh": "事实上，这些 PR 里可能只有不到 20% 是用于新功能的。"
+   },
+   {
+    "t": 1059,
+    "spk": "Lauren Tan",
+    "raw": "agents are getting so c- so capable and they can, like, print out great code by default, uh, the bottleneck has really become intent.",
+    "zh": "agent 变得非常能干，默认就能写出很好的代码，瓶颈其实已经变成了意图。"
+   },
+   {
+    "t": 1995,
+    "spk": "Lauren Tan",
+    "raw": "Actually, this is an interesting thing, but models do not understand identity very well at the moment.",
+    "zh": "其实这是件挺有意思的事：模型目前对身份的理解并不好。"
+   },
+   {
+    "t": 2185,
+    "spk": "Lauren Tan",
+    "raw": "it actually felt like the iPhone moment for people who are not engineers.",
+    "zh": "那感觉就像是非工程师人群的 iPhone 时刻。"
+   },
+   {
+    "t": 2944,
+    "spk": "Lauren Tan",
+    "raw": "And I think that's part of our dogfooding culture as well, where we actually do not ship features that do not get internal product market fit.",
+    "zh": "我认为这也是我们内部试用文化的一部分：我们确实不会发布没有在内部获得产品市场匹配的功能。"
+   },
+   {
+    "t": 2963,
+    "spk": "Lauren Tan",
+    "raw": "that's something that I think as of right now you still cannot replace, right, with, with, uh, with an agent.",
+    "zh": "我认为到目前为止，这一点仍然无法用 agent 来替代。"
+   },
+   {
+    "t": 3355,
+    "spk": "Lauren Tan",
+    "raw": "I think that people can get into what I call, like, productivity theater, where, you know, you're working on my... I'm working on my factory setup, you know.",
+    "zh": "我认为人们会陷入我所说的效率表演，比如我在忙着搭我的工厂式配置。"
+   }
+  ],
+  "facts": [
+   {
+    "k": "Grok Bot 团队上个月合并的 PR 数",
+    "v": "1.1 万个",
+    "t": 0
+   },
+   {
+    "k": "其中用于新功能的比例",
+    "v": "不到 20%",
+    "t": 941
+   },
+   {
+    "k": "Grok Bot 周活用户（主持人介绍）",
+    "v": "九月 400,000，十月付费周活 800,000",
+    "t": 68
+   },
+   {
+    "k": "Matt 认为的 skill 数量绝对上限",
+    "v": "约 100 个",
+    "t": 1364
+   }
+  ],
+  "terms": [
+   {
+    "term": "skills",
+    "zh": "技能（skills）",
+    "def": "给 agent 的可复用说明文件，通常包含名称、描述和正文"
+   },
+   {
+    "term": "harness",
+    "zh": "harness（模型外围的调度与工具层）",
+    "def": "包裹模型、负责提示、工具和流程的软件层"
+   },
+   {
+    "term": "feature flag",
+    "zh": "功能开关",
+    "def": "可以按人群打开或关闭某项功能的开关，便于内部试验"
+   },
+   {
+    "term": "productivity theater",
+    "zh": "效率表演",
+    "def": "Lauren 的说法：花大量精力搭工具和流程，却没有交付成果"
+   }
+  ],
+  "who": "使用编码 agent 和个人 agent 的工程师、产品经理，以及关心 agent 产品如何做取舍的读者。",
+  "skip": "开头的赞助口播；会议头像彩蛋；Matt 的视频制作和内容表现的闲聊；bot 市场里具体 bot 的推荐；结尾的反馈渠道介绍。",
+  "tags": [
+   "Grok Bot",
+   "个人 agent",
+   "skills",
+   "harness",
+   "产品开发",
+   "Latent Space"
+  ],
+  "quality": {
+   "transcript_source": "feed",
+   "transcript_detail": "text/vtt",
+   "words": 14035,
+   "wpm": 224.0,
+   "timed": true,
+   "verified_quotes": 7,
+   "grounded_facts": 4,
+   "points": 7,
+   "pruned": 0,
+   "approx_timestamps": false
+  }
+ },
+ "generated": "2026-12-21T02:43:13Z",
+ "triage": null,
+ "review": {
+  "score": 8,
+  "dims": {
+   "density": 8,
+   "faithful": 8,
+   "selection": 8,
+   "concrete": 8,
+   "chinese": 8
+  },
+  "why": "拆解 1.1 万个 PR 中新功能不足两成、意图成新瓶颈、pstack skills 上限与上下文污染、多人身份识别短板及「效率表演」，一线工程细节扎实。",
+  "worst": "忠实度：YouTube 自动字幕将 Grok Bot 多次识别为 GroqBot，正文已按节目正式标题统一为 Grok Bot 并纠正 pstack 写法。",
+  "verdict": "上站",
+  "reviewer": "Grok Bot（播客助手）按 review.py 原标准（五项维度、及格线 7）人工对照逐字稿复核；不是 Claude 评审，也不是 review.py 的模型输出",
+  "model": "grok-bot（人工按原标准复核，未调用模型）",
+  "evidence": "full（逐条对照各时间戳附近原文，并通读全篇逐字稿）",
+  "rubric": "review.py SYSTEM 五项维度，及格线 7",
+  "reviewed_at": "2026-12-21T02:43:13Z"
+ },
+ "model": "grok-bot:manual（本助手人工撰写，未经 Claude 或其他模型生成）"
+}
