@@ -1,0 +1,87 @@
+{
+ "slug": "2026-12-15-darknetdiaries-连夜给-2000-台设备装完-edr-管理员查出入侵源头竟是自己",
+ "of": "darknetdiaries-0de2f44787",
+ "source_lang": "en",
+ "title": "After Deploying EDR to 2,000 Systems Overnight, a Sysadmin Discovers He Was the Breach",
+ "dek": "In a film-noir holiday special of Darknet Diaries, sysadmin Emi recounts a real pre-Christmas breach: the CSO withholds all intrusion details while ordering IT to deploy endpoint detection across 2,000 devices that night to keep cyber insurance valid. After cracking a broken rollout, Emi uses the new EDR console to hunt the intruder—and finds his own domain account and plaintext password script.",
+ "why": "A tight, real-world incident-response story that exposes three classic enterprise security failures at once: executives withholding threat intelligence from operators, insurance-driven panic deployments, and a veteran's rushed plaintext credential left behind.",
+ "who": "Sysadmins, enterprise IT and SOC/blue-team engineers, and readers interested in security governance and cyber insurance.",
+ "skip": "Holiday cocoa framing, noir atmospheric monologues, pizza ordering and family phone calls, and closing credits.",
+ "tags": [
+  "Darknet Diaries",
+  "Cybersecurity",
+  "EDR",
+  "Incident Response",
+  "Sysadmin",
+  "Cyber Insurance"
+ ],
+ "points": [
+  {
+   "h": "A pre-holiday breach and an insurance ultimatum: deploy EDR to 2,000 systems tonight, no details given",
+   "body": "On the Friday evening before a two-week Christmas break, a remote CSO calls an emergency meeting to announce a network intrusion supposedly mitigated by a third party, yet refuses to name the affected hosts or entry vector. The real urgency is cyber insurance: coverage will lapse without endpoint detection everywhere, so IT is ordered to deploy EDR across all 2,000 devices before leaving."
+  },
+  {
+   "h": "Breaking a 2,000-device rollout bottleneck: certificates must install before the license server talks",
+   "body": "Splitting production servers, labs, and laptops, the team tries pushing the vendor's heavy package—full of binaries, kernel extensions, network filters, and certificates—through MDM. Initial delivery fails completely, and a locally captured repackage hits licensing errors until a teammate spots the order-of-operations bug: certificates must be installed first so the license server can communicate, turning the rollout into a working two-step package."
+  },
+  {
+   "h": "The CSO's brush-off email drops one suspicious clue: 'Don't store passwords in plain text'",
+   "body": "Once the rollout stabilizes and he sends his team home, Emi emails the CSO politely asking for intrusion details so ops can learn from the incident. The CSO replies almost immediately that there is nothing further to report beyond standard hygiene—least privilege, password practices, and a glaring final line: 'Don't store passwords in plain text.'"
+  },
+  {
+   "h": "Using the newly deployed EDR to catch the intruder live—on his own hardened server",
+   "body": "After checking VLAN quarantines and grepping Active Directory via LDAP turns up nothing recent, Emi logs into the new EDR admin console and sees malicious scripts and commands actively being blocked in real time—the intruder is still inside. Sorting by earliest host activity reveals patient zero is his own prized, carefully hardened server, and the active attacker is logged in under his own domain username."
+  },
+  {
+   "h": "Root cause: a rushed post-install script with his plaintext password, readable from the internet",
+   "body": "Strict about phishing and password reuse, Emi SSHes into patient zero, verifies the malicious history, and greps the filesystem for fragments of his password. It hits a post-install script he wrote weeks earlier during a hurried deployment—embedding his domain password in plain text and forgetting to clean up a file that was publicly readable from the internet. Once the progress bar finishes, he shuts down the server and walks out unsure of his fate."
+  }
+ ],
+ "terms": [
+  {
+   "term": "endpoint detection (EDR)",
+   "def": "Security agents installed on endpoints and servers to monitor processes, files, and traffic and block malicious activity"
+  },
+  {
+   "term": "MDM (Mobile Device Management)",
+   "def": "Centralized enterprise tooling used to remotely configure devices, push software packages, and enforce security policies"
+  },
+  {
+   "term": "least privilege",
+   "def": "Security principle granting each account only the minimum system access required for its role"
+  }
+ ],
+ "facts": [
+  {
+   "k": "Total systems requiring overnight endpoint detection deployment",
+   "v": "2,000 systems"
+  },
+  {
+   "k": "Length of the company-wide holiday break starting the next day",
+   "v": "2 weeks"
+  },
+  {
+   "k": "Share of the sysadmin's regular job spent helping users navigate annoying password policies",
+   "v": "50%"
+  }
+ ],
+ "quotes": [
+  {
+   "text": "He goes on about how our cyber insurance won't cover us if we don't have proper endpoint detection deployed.",
+   "translated": "He goes on about how our cyber insurance won't cover us if we don't have proper endpoint detection deployed."
+  },
+  {
+   "text": "Not providing threat intelligence to the sysadmins is not how I would approach it if I was CSO.",
+   "translated": "Not providing threat intelligence to the sysadmins is not how I would approach it if I was CSO."
+  },
+  {
+   "text": "They figured out you need to get the certificates installed before anything else. The license server won't communicate without it.",
+   "translated": "They figured out you need to get the certificates installed before anything else. The license server won't communicate without it."
+  },
+  {
+   "text": "What's worse, it’s on a file that’s readable from the internet. Shit. I was the source of this intrusion.",
+   "translated": "What's worse, it’s on a file that’s readable from the internet. Shit. I was the source of this intrusion."
+  }
+ ],
+ "model": "grok-bot:manual (hand-translated by this assistant; no model call)"
+}

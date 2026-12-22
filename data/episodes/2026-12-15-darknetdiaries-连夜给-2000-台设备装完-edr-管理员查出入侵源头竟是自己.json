@@ -1,0 +1,162 @@
+{
+ "id": "darknetdiaries-0de2f44787",
+ "slug": "2026-12-15-darknetdiaries-连夜给-2000-台设备装完-edr-管理员查出入侵源头竟是自己",
+ "fingerprint": "b344686b4fd35638",
+ "source_id": "darknetdiaries",
+ "source": "Darknet Diaries",
+ "source_zh": "Darknet Diaries",
+ "cat": "ai",
+ "cat_by": "episode",
+ "cat_why": "讲一起真实企业网络入侵应急响应：为满足网络保险要求连夜推送 2000 台设备 EDR，并顺藤摸瓜查出入侵源头（本助手人工判定，未经 triage.classify 模型）",
+ "tier": 3,
+ "lang": "en",
+ "title_original": "184: NoirNet 2",
+ "published": "2026-12-15T08:00:00+00:00",
+ "duration": 2101,
+ "audio": "https://www.podtrac.com/pts/redirect.mp3/dovetail.prxu.org/7057/c7eef31c-f204-4e77-9dda-b16e7208f6f5/darknet-diaries-ep184-noirnet-2.mp3",
+ "link": "https://darknetdiaries.com/episode/184",
+ "image": "https://f.prxu.org/7057/c7eef31c-f204-4e77-9dda-b16e7208f6f5/images/debee730-13af-4ef8-a0cd-1fdf4a4f45a8/EP184_NoirNet2_Square.jpg",
+ "youtube_id": null,
+ "video_len": 0,
+ "transcript_url": "https://f.prxu.org/7057/c7eef31c-f204-4e77-9dda-b16e7208f6f5/transcripts/e13f9306-b7f9-4ae4-9d22-cdd0819a58ac/darknet-diaries-ep184-noirnet-2.vtt",
+ "digest": {
+  "title": "连夜给 2000 台设备装完 EDR，管理员查出入侵源头竟是自己",
+  "dek": "Darknet Diaries 圣诞特别集以黑色电影独白还原一起真实应急事件：圣诞长假前夕公司遭入侵，CSO 封锁细节却逼运维当晚给全网 2000 台设备装完端点检测以保住网络保险理赔。系统管理员 Emi 连夜攻克部署故障后，用新装的 EDR 反向溯源，却在攻击者仍在活动的服务器里看到了自己的域账号与明文密码脚本。",
+  "why": "用紧凑的真实排障与溯源过程，把企业安全里最常见的三个失灵点串在了一起：管理层隐瞒威胁情报、保险合规驱动的仓促上线，以及老手图省事留下的明文凭证后患。",
+  "points": [
+   {
+    "t": 336,
+    "h": "假期前夕突发入侵，CSO 拒透细节却以“保住网络保险”逼运维通宵上线 EDR",
+    "body": "圣诞两周长假前的周五傍晚，早已回家的 CSO 紧急拉起全员线上会，宣布网络遭入侵并已请外部专家处置，却对入侵路径和受影响主机只字不提。真正紧急的指令源自网络保险条款——若未全网部署端点检测（EDR），保险公司将拒赔，因此运维团队必须在当晚把 EDR 装到全公司 2000 台设备上。",
+    "spk": "Emi"
+   },
+   {
+    "t": 846,
+    "h": "2000 台设备连夜推送卡壳：MDM 报错靠“先装证书再通授权”两步拆解",
+    "body": "团队按生产服务器、实验室与笔记本分工，借助移动设备管理（MDM）和自动化脚本批量推送。新采购的 EDR 依赖极重，涉及内核扩展、网络过滤器和证书链；初次推送在 MDM 端全面失败，改用本地抓取重打包后又撞上授权报错。最终同事排查出顺序依赖——必须先安装证书才能与授权服务器通信，拆成两步重打包才在当晚跑通全网分发。",
+    "spk": "Emi"
+   },
+   {
+    "t": 1345,
+    "h": "CSO 敷衍回信里的反常线索：“不要以明文保存密码”",
+    "body": "部署走上正轨、送走同事后，独自盯进度的 Emi 发邮件向 CSO 请求披露入侵细节以便运维吸取教训。CSO 迅速回信称“无更多可报告”，只罗列最小权限、密码卫生等常规套话，却在最后单列一句“不要以明文保存密码”——这句对专业运维而言过于低级的提醒，立刻引起 Emi 警觉。",
+    "spk": "Emi"
+   },
+   {
+    "t": 1573,
+    "h": "用刚装上的 EDR 反向抓现行：零号病人竟是自己亲手加固的服务器",
+    "body": "在排查 VLAN 隔离记录和 Active Directory/LDAP 权限变更均无收获后，Emi 登进新装的 EDR 管理台，惊讶地发现威胁根本未彻底清除——攻击者此刻仍在内网执行恶意脚本并被 EDR 实时拦截。按主机时间线倒推最早的“零号病人”，弹出的竟是他自己长期维护加固的服务器，而正在执行恶意命令的登录身份正是他本人的域账号。",
+    "spk": "Emi"
+   },
+   {
+    "t": 1842,
+    "h": "真相揭晓：几周前仓促部署留下的明文密码脚本，且可从公网读取",
+    "body": "Emi 平时极度警惕钓鱼邮件、绝不复用密码，通过 SSH 登进服务器核对 history 确认并非误报后，用 grep 全盘检索自己密码片段，立刻命中一个几周前图省事写的 post-install 部署脚本。当时为了赶进度，他把域账号密码以明文写进脚本且事后未清理，更致命的是该文件对公网可读。全网 EDR 推送完成后，他直接关停了这台服务器，带着是否自首的悬念独自离开。",
+    "spk": "Emi"
+   }
+  ],
+  "quotes": [
+   {
+    "t": 419,
+    "spk": "Emi",
+    "raw": "He goes on about how our cyber insurance won't cover us if we don't have proper endpoint detection deployed.",
+    "zh": "他接着说，如果我们没有部署合适的端点检测，我们的网络保险就不会赔付。"
+   },
+   {
+    "t": 820,
+    "spk": "Emi",
+    "raw": "Not providing threat intelligence to the sysadmins is not how I would approach it if I was CSO.",
+    "zh": "如果我是首席安全官，绝不会采取向系统管理员封锁威胁情报的做法。"
+   },
+   {
+    "t": 1178,
+    "spk": "Emi",
+    "raw": "They figured out you need to get the certificates installed before anything else. The license server won't communicate without it.",
+    "zh": "他们查出必须先装好证书，没有证书的话，授权服务器根本无法通信。"
+   },
+   {
+    "t": 1888,
+    "spk": "Emi",
+    "raw": "What's worse, it’s on a file that’s readable from the internet. Shit. I was the source of this intrusion.",
+    "zh": "更糟的是，那个文件还能从公网读取。糟了，我就是这次入侵的源头。"
+   }
+  ],
+  "facts": [
+   {
+    "k": "当晚必须在全网完成端点检测软件部署的设备总数",
+    "v": "2000 台",
+    "t": 846
+   },
+   {
+    "k": "公司原定次日开始的圣诞假期长度",
+    "v": "2 周",
+    "t": 108
+   },
+   {
+    "k": "管理员自称日常工作中用来帮员工处理繁琐密码策略所占比例",
+    "v": "50%",
+    "t": 1056
+   }
+  ],
+  "terms": [
+   {
+    "term": "endpoint detection (EDR)",
+    "zh": "端点检测与响应",
+    "def": "部署在终端与服务器上的安全代理，用于监控进程、文件、网络流量并拦截恶意行为"
+   },
+   {
+    "term": "MDM (Mobile Device Management)",
+    "zh": "移动设备管理",
+    "def": "企业用于远程配置、分发软件包和执行安全策略的集中管理平台"
+   },
+   {
+    "term": "least privilege",
+    "zh": "最小权限原则",
+    "def": "只授予账号完成其职责所需的最低系统访问权限的安全规范"
+   }
+  ],
+  "who": "从事运维、企业 IT、安全响应（SOC/蓝队）及关注安全治理与网络保险合规的读者。",
+  "skip": "开场圣诞热可可氛围铺垫、黑色电影式抒情独白、订披萨与家庭通话细节，以及片尾致谢。",
+  "tags": [
+   "Darknet Diaries",
+   "网络安全",
+   "EDR",
+   "应急响应",
+   "运维安全",
+   "网络保险"
+  ],
+  "quality": {
+   "transcript_source": "feed",
+   "transcript_detail": "text/vtt",
+   "words": 5201,
+   "wpm": 148.5,
+   "timed": true,
+   "verified_quotes": 4,
+   "grounded_facts": 3,
+   "points": 5,
+   "pruned": 0,
+   "approx_timestamps": false
+  }
+ },
+ "generated": "2026-12-21T14:19:17Z",
+ "triage": null,
+ "review": {
+  "score": 8,
+  "dims": {
+   "density": 8,
+   "faithful": 9,
+   "selection": 8,
+   "concrete": 8,
+   "chinese": 8
+  },
+  "why": "完整提炼出保险驱动上线、MDM 证书顺序排障、CSO 隐瞒威胁情报、EDR 实时抓现行与公网可读明文脚本五大关键节点，砍掉全部黑色电影抒情与披萨闲笔，时间线严丝合缝。",
+  "worst": "具体性：因原集采用匿名化黑色电影叙事，未披露具体 EDR 厂商名、企业规模与事后追责结局，技术细节停留在操作层而无具体 CVE 或日志字段。",
+  "verdict": "上站",
+  "reviewer": "Grok Bot（播客助手）按 review.py 原标准（五项维度、及格线 7）人工对照逐字稿复核；不是 Claude 评审，也不是 review.py 的模型输出",
+  "model": "grok-bot（人工按原标准复核，未调用模型）",
+  "evidence": "full（逐条对照各时间戳附近原文，并通读全篇逐字稿）",
+  "rubric": "review.py SYSTEM 五项维度，及格线 7",
+  "reviewed_at": "2026-12-22T02:41:46Z"
+ },
+ "model": "grok-bot:manual（本助手人工撰写，未经 Claude 或其他模型生成）"
+}
