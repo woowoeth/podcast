@@ -1,0 +1,123 @@
+{
+ "slug": "2026-12-20-lex-模型不断吞噬脚手架-工程师为何不再逐行读代码",
+ "of": "lex-2064ef067c",
+ "source_lang": "en",
+ "title": "Models Keep Subsuming Scaffolding: Why Anthropic Engineers Stopped Reading Code Line by Line",
+ "dek": "Boris Cherny (head of Claude Code) and Katelyn Lesse (head of Claude Platform Engineering) break down a year of seismic shifts in agentic programming. Exponential model gains have pushed coding to a prompt abstraction layer 5–10x shorter than source code—letting Anthropic delete huge chunks of system prompts with each release, grow internal code volume ~10x while cutting incidents, and phase out traditional coding interviews.",
+ "why": "Lex Fridman #507 with two core Anthropic engineering leads offers a first-hand account of the shift from hand-coding to orchestrating persistent agents, covering multi-agent trade-offs, the Bitter Lesson in harness design, plain-text memory, and secure-by-default infrastructure.",
+ "who": "Software engineers, AI coding and agent product builders, and engineering leaders.",
+ "skip": "Lex's opening ode to engineers, Yosemite hiking and family form anecdotes, sci-fi banter, and the closing riff on Gutenberg's printing press and rockets around Jupiter.",
+ "tags": [
+  "Anthropic",
+  "Claude Code",
+  "AI Agents",
+  "Software Engineering",
+  "Bitter Lesson",
+  "Multi-Agent"
+ ],
+ "points": [
+  {
+   "h": "Opus 4.5 marked the tipping point out of the IDE, pushing coding to its third abstraction leap",
+   "body": "Boris Cherny notes he was a late adopter even on the Claude Code team—until Opus 4.5 arrived in late 2025, he let Claude write 90% and hand-tuned the last 10% in an IDE. After Opus 4.5, Claude matched his own code, and by roughly February 2026 surpassed it. He frames software history as three leaps: assembly to high-level languages cut program length roughly in half, and high-level source code to agent prompts cuts it another 5 to 10 times."
+  },
+  {
+   "h": "Interaction flipped from humans driving tools to persistent agents pinging humans for decisions",
+   "body": "Boris now does about 90% of his coding in desktop Claude Code Projects—where one Claude fans out work to other Claudes—and 10% by tagging Claude in Slack, shifting his prompts from 'fix this test' to 'keep the codebase healthy forever.' Katelyn Lesse says the biggest shift over the past year is reacting to persistent background agents (often a colleague's Claude) asking for approvals or answers, enabled by auto mode letting the model decide when to run tools versus ask a human."
+  },
+  {
+   "h": "Running parallel terminal sessions accidentally created a TikTok-like attention fragmentation bug",
+   "body": "Boris calls early multi-session terminal usage a product design mistake: as models improved, users launched a second, third, up to a sixth Claude while waiting, only for the first to ping back—trapping engineers in fragmented context switching like scrolling a TikTok feed. Claude Code Projects fixes this by moving one abstraction layer up: scoping a project to an entire app rather than a feature so one Claude coordinates sub-agents and restores deep flow."
+  },
+  {
+   "h": "Multi-agent setups mostly buy latency; real intelligence gains come only from more tokens and separate context windows",
+   "body": "Addressing the misconception that throwing ten agents at any task makes it smarter, Boris explains simple tasks need only one agent, while multi-agent systems mainly cut latency on parallelizable jobs like migrating COBOL to Java. True intelligence gains come from spending more tokens and giving agents isolated context windows so they think independently without contaminating each other. Katelyn adds that broad problems benefit from loading distinct system prompts, skills, and memories into separate context windows before combining them."
+  },
+  {
+   "h": "A Bitter Lesson corollary: every major model upgrade lets the team delete swathes of prompts and scaffolding",
+   "body": "Boris keeps Rich Sutton's 'The Bitter Lesson' framed on the wall and argues that stronger general models subsume not just specialized models but their own surrounding scaffolding. When shipping Opus 5, the team deleted roughly 80% of Claude Code's system prompt, and with Opus 5.5 cut another 20% to 50%. A year ago he used Plan Mode for everything; now he rarely touches it because the model plans natively without extra prompting scaffolding."
+  },
+  {
+   "h": "Boris stopped reading code six months ago; internal code volume is up ~10x while incidents fell, and coding interviews are gone",
+   "body": "Boris says he stopped reading code line by line roughly six months ago; once automated privacy, security, and reliability checks outperform humans, they become the default. Anthropic's internal code volume has jumped roughly 10x since the start of the year while incidents dropped sharply. Katelyn says platform engineers now focus on multi-cloud scale, networking, agent identity standards, and edge cases rather than line-by-line review—and Anthropic has phased out traditional coding interviews in favor of testing how candidates work with Claude to fix or build real systems."
+  },
+  {
+   "h": "Harness design is a two-way tug-of-war, and memory won by staying radically simple with plain-text files",
+   "body": "Boris describes harness evolution as two competing forces: deleting specialized prompts and tools as models improve, while adding primitives that expose new capabilities (like the agent tool for spawning sub-agents, effort and model controls, lifecycle management, and inter-agent messaging). Memory followed the same rule: after struggling to teach the model what generalizes versus one-off edits, the team combined post-training with a minimal mechanism—letting Claude write and search plain-text files rather than over-engineering complex memory systems."
+  },
+  {
+   "h": "Cross-language rewrites now cost nearly zero, and security must shift from patching whack-a-mole to secure-by-default architecture",
+   "body": "Boris recounts having Claude rewrite Claude Code's Rust fuzzy file search (@ autocomplete) into TypeScript to eliminate cross-boundary I/O overhead and profile-optimize it until it ran 80% to 90% faster than Rust—while porting TypeScript or Python to Rust is similarly near zero cost. On security, Katelyn stresses that continuous vulnerability scanning alone is whack-a-mole; teams must redesign frameworks to shrink attack surfaces (such as centralizing database writes) and layer real-time token-stream safety classifiers, sandboxes, offline monitoring, and kill switches."
+  }
+ ],
+ "terms": [
+  {
+   "term": "The Bitter Lesson",
+   "def": "Rich Sutton's principle that general methods leveraging computation ultimately outperform hand-crafted domain heuristics"
+  },
+  {
+   "term": "harness",
+   "def": "The interface, permission system, prompting, and tool orchestration layer wrapped around a foundation model"
+  },
+  {
+   "term": "auto mode",
+   "def": "An execution mode where the model decides whether a tool call is safe to run automatically or requires human approval"
+  },
+  {
+   "term": "context window isolation",
+   "def": "Giving separate agents independent context windows in a multi-agent system so they reason independently with specialized expertise"
+  }
+ ],
+ "facts": [
+  {
+   "k": "Shortening of agent prompts relative to high-level source code",
+   "v": "5 to 10 times shorter"
+  },
+  {
+   "k": "Share of Boris Cherny's coding done in Claude Code Projects vs. Slack tagging",
+   "v": "90% and 10%"
+  },
+  {
+   "k": "Share of Claude Code's system prompt deleted when shipping Opus 5",
+   "v": "about 80%"
+  },
+  {
+   "k": "Additional share of the system prompt deleted when shipping Opus 5.5",
+   "v": "20% to 50%"
+  },
+  {
+   "k": "Growth in Anthropic's internal code volume since the start of the year",
+   "v": "about 10x"
+  },
+  {
+   "k": "Speedup after Claude ported fuzzy file search from Rust to TypeScript and optimized it",
+   "v": "80% to 90% faster"
+  }
+ ],
+ "quotes": [
+  {
+   "text": "And then we made the leap to agents, and a prompt is much, much shorter, five, 10 times shorter.",
+   "translated": "And then we made the leap to agents, and a prompt is much, much shorter, five, 10 times shorter."
+  },
+  {
+   "text": "The biggest problem in our industry is the exponential. Just the model keeps getting smarter and smarter and smarter.",
+   "translated": "The biggest problem in our industry is the exponential. Just the model keeps getting smarter and smarter and smarter."
+  },
+  {
+   "text": "And I think we accidentally designed this product experience where it feels like TikTok or something. Your attention is fragmented.",
+   "translated": "And I think we accidentally designed this product experience where it feels like TikTok or something. Your attention is fragmented."
+  },
+  {
+   "text": "So the more general model continues to get better, it even subsumes the scaffolding around it, not just the more specific models.",
+   "translated": "So the more general model continues to get better, it even subsumes the scaffolding around it, not just the more specific models."
+  },
+  {
+   "text": "I stopped reading the code maybe six months ago. I think most programmers I know don’t really read the code anymore.",
+   "translated": "I stopped reading the code maybe six months ago. I think most programmers I know don’t really read the code anymore."
+  },
+  {
+   "text": "And it’s this general principle we have that we do the simple thing that works. We don’t try to over-engineer, and the model likes simple things.",
+   "translated": "And it’s this general principle we have that we do the simple thing that works. We don’t try to over-engineer, and the model likes simple things."
+  }
+ ],
+ "model": "grok-bot:manual (hand-translated by this assistant; no model call)"
+}
