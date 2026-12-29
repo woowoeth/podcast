@@ -1,0 +1,139 @@
+{
+ "slug": "2026-12-17-unsupervised-芯片可以买到-难的是集群能按时交付",
+ "of": "unsupervised-f3be0e35b9",
+ "source_lang": "en",
+ "title": "Chips can be bought; the hard part is a cluster that arrives on time",
+ "dek": "Movva says the most common problem in the compute market is a promise to have chips up in three months, while more established suppliers typically need about six months. They bake two or three months of delay into clusters they look at, because a delay often leaves only much more expensive emergency compute.",
+ "why": "Tight compute is often described as a shortage of chips. This episode puts the purchasing risk on delivery: quotes, brokers, and verbal promises do not settle it. What has to be checked is whether the racks exist, when they will be up, and what premium a delay forces.",
+ "who": "Readers interested in GPU procurement, neocloud supply, and tradeoffs among inference chips.",
+ "skip": "The middle stretch on European data-center pricing, and later comments on token-router markets.",
+ "tags": [
+  "compute",
+  "GPUs",
+  "delivery risk",
+  "inference chips"
+ ],
+ "points": [
+  {
+   "t": 355,
+   "spk": "Neil Movva",
+   "h": "Until the money is wired, the cluster is not really yours",
+   "body": "Movva says the compute market is a bit like the Wild West, and a shocking amount of it happens in late-night WhatsApp conversations. Deals require meeting the person and building trust directly, because basically nothing is real until about $30 million has been wired. When they are offered a cluster, they assume the hit rate is south of 20%, because other buyers exist and may do more or less diligence. They need to know what they are buying, and cannot tolerate the bills of materials circulating in the space: many people do not know what they are selling, and cannot talk clearly about the CPU, GPU, and storage, especially through brokers."
+  },
+  {
+   "t": 422,
+   "spk": "Neil Movva",
+   "h": "There can be five layers of brokers, so ask a technical question first",
+   "body": "He says these brokers are often enterprising young people who want about a 5% spread, and who know a guy who knows a guy. They have seen up to five layers of brokers in some deals. The way through is to start asking technical questions, such as about InfiniBand; if the person does not know InfiniBand versus Rocky, that is a big problem. They also want photos of the site. He mentions Allison on his team, who flies to the data center. If they claim they have 1,000 chips, he wants to see the boxes and the racks."
+  },
+  {
+   "t": 459,
+   "spk": "Neil Movva",
+   "h": "The common failure is an unrealistic delivery timeline, not missing chips",
+   "body": "Asked how often they encounter a real lemon, Movva says many people promise unrealistic timelines. The most common case is someone saying to wire the money today and have the chips up in three months. He says that is unrealistic, especially for less skilled operators, and that CoreWeave is not promising anything close to that; the lead time is typically about six months. So if such a deal is offered, it looks too good to be true, and probably is. They bake about two or three months of delay into almost all clusters they look at, and says that delivery risk is hard to price right now."
+  },
+  {
+   "t": 491,
+   "spk": "Neil Movva",
+   "h": "After a delay, the remaining option is expensive emergency compute",
+   "body": "Movva says a new company banking its seed check on this much compute is badly stressed if delivery slips by three months. He says this has happened to a few of the larger new labs started in the last two years, with compute delayed by up to six months or a year in some cases. The options are only bad then: once the delay is clear, they have to go to the emergency market. He says one very large seller of emergency compute charges a huge premium, and that seller is SpaceX. The buyer can end up paying two or three times as much per GPU hour as expected, and can shred an entire seed check quickly if stuck with delayed delivery."
+  },
+  {
+   "t": 935,
+   "spk": "Neil Movva",
+   "h": "NVIDIA is willing to leave some compute for long-tail buyers",
+   "body": "Movva says NVIDIA's role explains why supply is not entirely absorbed by the largest buyers. He thinks economies of scale in cloud compute, and power-law returns, would generally favor hyperscalers and their associates, which also have cheaper capital, and that they would take all the supply given the chance. NVIDIA does not want that. It wants a healthy, diverse ecosystem of buyers, and because it plays a five- or ten-year game rather than a one-year game, it has allocated more compute to the long tail. He says the numbers are fuzzy, and maybe only half of the compute goes to the large concentrated players. That is when small neoclouds with about a thousand chips appear, which he calls mom-and-pop neoclouds. For pools of capital that are long AI and long GPUs, he says a thousand-GPU cluster looks like a $75 million or $100 million ticket producing something like a 25% IRR over the next five years."
+  },
+  {
+   "t": 1180,
+   "spk": "Neil Movva",
+   "h": "Cerebras has strong memory bandwidth, but little memory per wafer",
+   "body": "Movva says people are not well informed about what Cerebras is strong at and where it is weak. He says it has the best way to get massive memory bandwidth per token, and is the only way to reach petabytes per second of memory bandwidth, which seems to be the bottleneck in decode. Stopping there, he says, misses the forest for the trees. Models kept getting bigger, and the tradeoff of Cerebras memory is that there is not much of it: about 50 gigabytes per wafer. Fitting a 5 trillion parameter model, even quantized to the limit such as 4 bits, means at least about 50 wafers. Combining many chips is not itself bad, and NVIDIA combines 72 chips in a rack. What makes NVIDIA's system work is a scale-up network: chips can process parts of a token, in the mixture-of-experts layer, and exchange partial results quickly over NVLink. He says Cerebras has struggled with the ratio of on-chip bandwidth to off-chip bandwidth, partly for a geometric reason: the part that can talk to other chips is generally on the perimeter."
+  },
+  {
+   "t": 1969,
+   "spk": "Neil Movva",
+   "h": "An inference chip is judged on three axes, and need not win all three",
+   "body": "Movva says inference is going to be a game about economics, while training is less so. If an inference chip shows up and is good, it is graded on its merits. He thinks NVIDIA will keep critical advantages. He describes a chip on three axes: flops, memory bandwidth, and scale-up networking. It is very hard to build a chip that does all three well, and NVIDIA has done that; it is a balanced chip. Challengers may try to win on all three, but realistically win on one or two. He sees stacked-DRAM approaches as doing something on memory, and Etched as doing something interesting on flops, with strong flops per watt. Scale-up networking is often supplied by a partner, such as Broadcom or Synopsys IP. He says they like chips that are good at one or two of these, and can build a mosaic that covers strengths and weaknesses. He thinks this is especially good for inference, because inference can be disaggregated."
+  },
+  {
+   "t": 3611,
+   "spk": "Neil Movva",
+   "h": "They changed their mind: scale-up networking still matters",
+   "body": "Asked what he changed his mind about in the last three to six months, Movva says the biggest change is the importance of scale-up networking. When they started the company, they thought the world should move entirely to async traffic and serve at very low speeds, in which case scale-up networks would not matter and high bandwidth would not be needed. He says they have relaxed that: there is a range of speeds to cover, and they get some benefit from a bit more scale-up networking than they expected. They still want to move people toward async over time, but need to meet them where they are at first. A customer trying them for the first time needs to be minimally surprised; if the first request takes about 20 minutes, that is not a good feedback loop. Their most sophisticated customers move to async quickly, because they can re-architect workflows to be async first, and had not had the incentive before."
+  }
+ ],
+ "terms": [
+  {
+   "term": "scale-up networking",
+   "zh": "scale-up networking",
+   "def": "The network that lets many chips in one rack or scale-up domain exchange partial results quickly. Movva says this is what lets NVIDIA's system make 72 chips work together."
+  },
+  {
+   "term": "neocloud",
+   "zh": "neocloud",
+   "def": "A cloud provider focused on GPU compute. He calls the very small ones mom-and-pop neoclouds."
+  }
+ ],
+ "facts": [
+  {
+   "k": "Promised time to bring chips up",
+   "v": "Three months; he says this is unrealistic for most less skilled operators",
+   "t": 468
+  },
+  {
+   "k": "Lead time he describes as typical",
+   "v": "About six months",
+   "t": 476
+  },
+  {
+   "k": "Delay they bake in",
+   "v": "About two to three months",
+   "t": 483
+  },
+  {
+   "k": "Emergency compute price",
+   "v": "About two or three times the expected price per GPU hour",
+   "t": 517
+  }
+ ],
+ "quotes": [
+  {
+   "t": 363,
+   "spk": "Neil Movva",
+   "raw": "Because basically nothing is real until you've wired $30 million for it, essentially.",
+   "zh": "Because basically nothing is real until you've wired $30 million for it, essentially."
+  },
+  {
+   "t": 450,
+   "spk": "Neil Movva",
+   "raw": "If they claim they have 1,000 chips, I want to see the boxes. I want to see the racks.",
+   "zh": "If they claim they have 1,000 chips, I want to see the boxes. I want to see the racks."
+  },
+  {
+   "t": 478,
+   "spk": "Neil Movva",
+   "raw": "And so if you're being offered this deal, it's too good to be true.",
+   "zh": "And so if you're being offered this deal, it's too good to be true."
+  },
+  {
+   "t": 935,
+   "spk": "Neil Movva",
+   "raw": "NVIDIA wants a healthy, diverse ecosystem of people who can buy their chips.",
+   "zh": "NVIDIA wants a healthy, diverse ecosystem of people who can buy their chips."
+  },
+  {
+   "t": 1193,
+   "spk": "Neil Movva",
+   "raw": "But if you stop there, you'll miss the forest for the trees.",
+   "zh": "But if you stop there, you'll miss the forest for the trees."
+  },
+  {
+   "t": 3614,
+   "spk": "Neil Movva",
+   "raw": "I would say the biggest thing has been like the importance of scale-up networking.",
+   "zh": "I would say the biggest thing has been like the importance of scale-up networking."
+  }
+ ],
+ "model": "grok-bot:manual (hand-translated by this assistant; no model call)"
+}
