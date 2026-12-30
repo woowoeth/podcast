@@ -1,0 +1,117 @@
+{
+ "slug": "2026-12-29-latentspace-语音智能体需要快速回应-最新的模型未必最好",
+ "of": "latentspace-587efd4224",
+ "source_lang": "en",
+ "title": "Voice agents need to respond quickly, and the newest models are not necessarily best",
+ "dek": "Kwindla Hultman Kramer, co-founder of Daily and head of open source at Deepgram, argues that the most important thing in real-time voice conversations is not to keep users waiting. As a result, many production systems still use older but faster models, or combine several models with different strengths and run slower tasks in the background.",
+ "why": "The episode uses specific latency metrics and development experience to explain why voice agents need different models and system architectures from coding agents.",
+ "who": "Readers who develop voice agents, real-time AI applications or open-source developer tools.",
+ "skip": "The opening introduction and advertisement, and the casual discussion about AI singing.",
+ "tags": [
+  "Voice AI",
+  "Pipecat",
+  "Real-time interaction",
+  "Open source"
+ ],
+ "points": [
+  {
+   "t": 1574,
+   "spk": "Kwindla Hultman Kramer",
+   "h": "Reasoning models improved answers but slowed voice conversations",
+   "body": "Kwindla Hultman Kramer thinks reasoning models have had a negative effect on voice applications. He says GPT-4.1 is still the most widely used model for voice in production because it was the last top model that did not reason. With reasoning turned off, newer models perform only slightly better than GPT-4.1 and are often slower. His team has therefore turned to open-weight models and post-trains Nemotron 3 and Gemma for voice applications in production."
+  },
+  {
+   "t": 1698,
+   "spk": "Kwindla Hultman Kramer",
+   "h": "Today's end-to-end speech models are still hard to use in production",
+   "body": "Ideally, a voice agent would turn a user's speech directly into a spoken answer, but Kwindla Hultman Kramer says very few production voice agents do this today. He believes current speech-to-speech models are worse than systems composed of multiple models in instruction following, tool calling, latency, cost, observability and flexibility. He still expects such models to become an important part of modular systems in the future."
+  },
+  {
+   "t": 1742,
+   "spk": "Kwindla Hultman Kramer",
+   "h": "Public general benchmarks say little about a specific voice application",
+   "body": "Kwindla Hultman Kramer believes it is feasible to test individual components or metrics, but tests of an entire voice system often reveal problems with the simulated environment itself. A full system must also be tested for how it handles interruptions and whether users want to keep talking. His team therefore creates custom benchmarks for specific applications and knows their strengths and weaknesses. He criticizes general public benchmarks while acknowledging that he has published public benchmarks himself."
+  },
+  {
+   "t": 1932,
+   "spk": "Kwindla Hultman Kramer",
+   "h": "A conference assistant requires models to produce answers within 1.5 seconds",
+   "body": "He built an evaluation based on the concierge application for the AI Engineer World's Fair. The voice application needs to sustain 30 or more turns, consult a large knowledge base and call tools accurately. Top models now nearly saturate this evaluation, but their latency still falls short: the 95th-percentile latency, the upper limit covering 95% of requests, must deliver the first answer token within 1,500 milliseconds, and far fewer models meet that requirement."
+  },
+  {
+   "t": 2213,
+   "spk": "Kwindla Hultman Kramer",
+   "h": "Background tasks must not stop an ongoing conversation",
+   "body": "Kwindla Hultman Kramer says the core requirement is to maintain a fast voice loop while other tasks run in parallel without ever blocking it. A system may contain a large reasoning model, legacy enterprise systems and small classification models that check safety rules, and the difficulty is getting them to share the context they need. The community is publicly developing a real-time context standard for this purpose. He says an architecture with one model thinking and another speaking is only one step toward full modularity."
+  },
+  {
+   "t": 2772,
+   "spk": "Kwindla Hultman Kramer",
+   "h": "Voice applications forced developers to learn asynchronous processing earlier",
+   "body": "While attending the launch of Claude Code, Kwindla Hultman Kramer found that the coding tool stopped users from typing while it compacted its context. He says voice agents had already been compacting context asynchronously in the background for a year and a half without interrupting the conversation. He believes the need to respond promptly to users forced voice developers to solve such problems earlier, and that these techniques of keeping the main loop unblocked and sharing context will also be used in other user-facing software."
+  },
+  {
+   "t": 3662,
+   "spk": "Kwindla Hultman Kramer",
+   "h": "Large labs prioritize coding agents, leaving voice problems behind",
+   "body": "A host suggested that large labs do care about voice, given that products such as ChatGPT have voice features. Kwindla Hultman Kramer replied that labs still have to rank their priorities. Voice conversations accumulate more turns than typing and produce messier input, and since GPT-4, models have followed instructions and called tools less reliably as conversations go on. Labs know that the best coding agents give them leverage over everything else, so they invest most heavily there. These models have become much better at managing sub-agents, but they consume many reasoning tokens and are unsuitable for fast voice loops."
+  },
+  {
+   "t": 4044,
+   "spk": "Kwindla Hultman Kramer",
+   "h": "Voice systems need to know what happened beyond the transcribed words",
+   "body": "When an ambulance passes, a user may not hear the agent's answer, and the agent's transcription may also be unreliable. Kwindla Hultman Kramer wants the system to wait until the ambulance has passed and then ask the user to repeat what they said. He also describes a local demo in which memory bandwidth was the bottleneck. The team prioritizes generating the text of the first sentence as quickly as possible and then generates the rest at the slower pace of human speech. Speech generation runs on the CPU, leaving memory bandwidth for the GPU."
+  }
+ ],
+ "terms": [
+  {
+   "term": "Pipecat",
+   "zh": "Pipecat",
+   "def": "An open-source Python framework from Daily for combining voice, video and models into real-time AI applications."
+  },
+  {
+   "term": "speech-to-speech model",
+   "zh": "语音到语音模型",
+   "def": "A model that takes speech as input and directly outputs speech, without fully separating recognition, language processing and speech synthesis."
+  }
+ ],
+ "facts": [
+  {
+   "k": "Required 95th-percentile time to first answer token in the conference concierge evaluation",
+   "v": "1,500 milliseconds",
+   "t": 1932
+  },
+  {
+   "k": "Conversation turns the conference concierge needs to support",
+   "v": "30 or more",
+   "t": 1916
+  }
+ ],
+ "quotes": [
+  {
+   "t": 2213,
+   "spk": "Kwindla Hultman Kramer",
+   "raw": "The core of it is that you never wanna block that voice loop.",
+   "zh": "The core of it is that you never wanna block that voice loop.",
+   "text": "The core of it is that you never wanna block that voice loop.",
+   "translated": false
+  },
+  {
+   "t": 3557,
+   "spk": "Kwindla Hultman Kramer",
+   "raw": "if you're spending all your time training the model, you literally don't have enough hours in the day to use the model",
+   "zh": "if you're spending all your time training the model, you literally don't have enough hours in the day to use the model",
+   "text": "if you're spending all your time training the model, you literally don't have enough hours in the day to use the model",
+   "translated": false
+  },
+  {
+   "t": 3417,
+   "spk": "Kwindla Hultman Kramer",
+   "raw": "if you have to build something for a billion users, you don't have much freedom.",
+   "zh": "if you have to build something for a billion users, you don't have much freedom.",
+   "text": "if you have to build something for a billion users, you don't have much freedom.",
+   "translated": false
+  }
+ ],
+ "model": "grok-bot:manual (hand-translated by this assistant; no model call)"
+}
