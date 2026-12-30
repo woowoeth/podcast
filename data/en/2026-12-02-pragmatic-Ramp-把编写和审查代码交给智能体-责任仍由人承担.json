@@ -1,0 +1,141 @@
+{
+ "slug": "2026-12-02-pragmatic-Ramp-把编写和审查代码交给智能体-责任仍由人承担",
+ "of": "pragmatic-6fff6bbe0b",
+ "source_lang": "en",
+ "title": "Ramp hands writing and reviewing code to agents, but humans remain accountable",
+ "dek": "Ramp CTO Rahul Sengottuvelu and Head of Applied AI Veeral Patel describe the company's in-house coding agent, Inspect: most sessions are triggered automatically, and other agents handle review, approval and post-deployment monitoring. Whoever or whatever writes the code, the engineer who merges the change remains responsible for the result.",
+ "why": "The interview describes Ramp's concrete trade-offs in model upgrades, fine-tuning, cost control and automated review, which engineers can compare with their own teams' practices.",
+ "who": "Readers rolling out coding agents in their teams or responsible for AI infrastructure and costs.",
+ "skip": "The two guests' backgrounds before joining Ramp, and the mid-episode sponsor advertisements.",
+ "tags": [
+  "Ramp",
+  "Coding agents",
+  "AI costs",
+  "Software engineering"
+ ],
+ "points": [
+  {
+   "t": 627,
+   "spk": "对话中（说话人未标注）",
+   "h": "High-volume features handle most requests with cheap methods first",
+   "body": "Ramp uses AI in details such as prefilling forms, ordering dropdown options and cleaning up merchant names, often without users noticing. Merchant-name processing is very high volume, so Ramp built a pipeline that starts with caching and small models, then moves to large models, and finally uses agents to search the web for merchant names and logos. Veeral Patel says Ramp initially used rules and regular expressions to clean up merchant names on card statements and switched to language models when they became available."
+  },
+  {
+   "t": 951,
+   "spk": "对话中（说话人未标注）",
+   "h": "Noncritical features upgrade models even without complete evaluations",
+   "body": "Hundreds of features at Ramp use large language models, and the company cannot build comprehensive evaluations for every one. Critical features have dedicated evaluations; the many other features are often upgraded with incomplete information, because new models have historically almost always been better or have offered the same capability for less, making it wasteful to stay on old models. Model choices are distributed across engineering teams, and every engineer is expected to know how to evaluate models. A method that works for one team reading bills is shared with teams working on reimbursements and invoices."
+  },
+  {
+   "t": 1276,
+   "spk": "对话中（说话人未标注）",
+   "h": "Fine-tuning is reserved for high-volume tasks with stable requirements",
+   "body": "Ramp once ran several fine-tuned models in production and found that rapidly changing features could require retraining every few weeks. Unlike base models, fine-tuned models cannot easily be corrected by changing a prompt to stop a class of errors. Running its own inference also works best with steady load throughout the day, whereas product traffic peaks during the day and drops on weekends. Ramp therefore fine-tunes only for high-volume tasks where it is sure the performance advantage will last, with embedding models among the more successful cases. Idle capacity at night and on weekends is used to delete unused code, analyze errors and speed up slow tests."
+  },
+  {
+   "t": 1480,
+   "spk": "对话中（说话人未标注）",
+   "h": "Model routing began as protection against provider outages",
+   "body": "In the GPT-3 era, Ramp encountered model API outages lasting several hours, so most features now connect to multiple models and can switch when one provider fails. This system, Ramp Router, later also became a way to monitor and control spending. Ramp says using NVIDIA's routing approach to choose between a more efficient model and a more capable one saves about 30% to 40%. The Flex service tier, which does not guarantee time to first token, costs about half as much as the standard tier and performs essentially the same outside peak periods."
+  },
+  {
+   "t": 2394,
+   "spk": "对话中（说话人未标注）",
+   "h": "Cost cutting starts with the few users and features that spend the most",
+   "body": "Ramp tracks percentiles of the cost of individual Inspect sessions, broken down by model, repository and person. However it slices the data, a small number of people or features usually account for the vast majority of spending, so reminding those people to be careful with fast mode, or slightly optimizing the most expensive feature, does more than optimizing dozens of small users. Ramp can already link the cost of a session to a specific pull request, but it acknowledges that it has not fully connected AI spending to business outcomes."
+  },
+  {
+   "t": 2954,
+   "spk": "对话中（说话人未标注）",
+   "h": "Writing and reviewing agents debate changes before submission",
+   "body": "Ramp's review agent, Review Buddy, uses the same infrastructure as Inspect. It reads the code in a fresh session and can also run tests. The agent that wrote the code can either make changes or explain its response to the review comments, and large changes may be debated for several hours. Stamp Buddy then sometimes decides whether the change can go in without human approval; high-risk changes go to a person, and some areas of the codebase prohibit automatic approval entirely. Ramp notes that review depth is a trade-off: testing every pull request to near-absolute certainty could cost tens of thousands of dollars per request."
+  },
+  {
+   "t": 3137,
+   "spk": "Veeral Patel",
+   "h": "Automatic approval does not change who is responsible for merging",
+   "body": "Veeral Patel says that even when Stamp Buddy approves a change, an engineer still clicks merge and therefore remains responsible. Ramp also works to limit the impact of failures, for example by using feature flags to try new features internally before releasing them to about 80,000 customers. Risk assessment and underwriting processes involving banking partners are more sensitive than generating text messages. After deployment, another agent monitors logs, alerts the engineer when something goes wrong and automatically reverts the change. Frontend changes come with before-and-after screenshots or AI-narrated videos."
+  },
+  {
+   "t": 4315,
+   "spk": "Rahul Sengottuvelu",
+   "h": "Hiring values the ability to identify where models are wrong",
+   "body": "Ramp allows interviewees to use ChatGPT and coding tools on problems resembling everyday work, and getting a problem wrong does not necessarily mean a candidate will not receive an offer. Rahul Sengottuvelu says part of an engineer's job is to argue with models and to know enough to push back where it matters. The other guest says this does not mean hiring only experienced people: junior engineers can also spot unreasonable suggestions if they are willing to understand a model's explanation well enough to explain it to someone else. In evaluating engineers, Ramp emphasizes the customer and business impact of changes; lines of code and pull-request counts are only reference signals."
+  }
+ ],
+ "terms": [
+  {
+   "term": "fine-tuning",
+   "zh": "微调",
+   "def": "Further training an existing model on task-specific data to make it better suited to that task."
+  },
+  {
+   "term": "model router",
+   "zh": "模型路由",
+   "def": "A system that sends requests to different models or providers based on availability, cost and task difficulty."
+  },
+  {
+   "term": "feature flag",
+   "zh": "功能开关",
+   "def": "A switch that controls which users can access a feature without releasing new code."
+  }
+ ],
+ "facts": [
+  {
+   "k": "Estimated cost savings from model routing at Ramp",
+   "v": "30–40%",
+   "t": 2116
+  }
+ ],
+ "quotes": [
+  {
+   "t": 4315,
+   "spk": "Rahul Sengottuvelu",
+   "raw": "A lot of it is like trade-off reasoning and we're almost like we're here to argue with the models and it's kind of our job now.",
+   "zh": "A lot of it is like trade-off reasoning and we're almost like we're here to argue with the models and it's kind of our job now.",
+   "text": "A lot of it is like trade-off reasoning and we're almost like we're here to argue with the models and it's kind of our job now.",
+   "translated": false
+  },
+  {
+   "t": 4444,
+   "spk": "对话中（说话人未标注）",
+   "raw": "if you are willing to undergo that pain of just understanding what the model is telling you so that you can explain it to somebody else, That usually lends to some ability to push back on the model",
+   "zh": "if you are willing to undergo that pain of just understanding what the model is telling you so that you can explain it to somebody else, That usually lends to some ability to push back on the model",
+   "text": "if you are willing to undergo that pain of just understanding what the model is telling you so that you can explain it to somebody else, That usually lends to some ability to push back on the model",
+   "translated": false
+  },
+  {
+   "t": 1474,
+   "spk": "对话中（说话人未标注）",
+   "raw": "we learned very early on that we should assume that any of these APIs will go down and we want to reroute consistently.",
+   "zh": "we learned very early on that we should assume that any of these APIs will go down and we want to reroute consistently.",
+   "text": "we learned very early on that we should assume that any of these APIs will go down and we want to reroute consistently.",
+   "translated": false
+  },
+  {
+   "t": 2394,
+   "spk": "对话中（说话人未标注）",
+   "raw": "a small percentage of people or features or models contribute to the vast majority of the spend.",
+   "zh": "a small percentage of people or features or models contribute to the vast majority of the spend.",
+   "text": "a small percentage of people or features or models contribute to the vast majority of the spend.",
+   "translated": false
+  },
+  {
+   "t": 1265,
+   "spk": "对话中（说话人未标注）",
+   "raw": "if you have hundreds of features and you have a lot of fine tunes, it becomes a liability",
+   "zh": "if you have hundreds of features and you have a lot of fine tunes, it becomes a liability",
+   "text": "if you have hundreds of features and you have a lot of fine tunes, it becomes a liability",
+   "translated": false
+  },
+  {
+   "t": 2924,
+   "spk": "对话中（说话人未标注）",
+   "raw": "if we wanted every PR that goes into production to be extremely well tested and like almost certainly absolutely correct, we'd probably spend like tens of thousands of dollars on every single PR in inference.",
+   "zh": "if we wanted every PR that goes into production to be extremely well tested and like almost certainly absolutely correct, we'd probably spend like tens of thousands of dollars on every single PR in inference.",
+   "text": "if we wanted every PR that goes into production to be extremely well tested and like almost certainly absolutely correct, we'd probably spend like tens of thousands of dollars on every single PR in inference.",
+   "translated": false
+  }
+ ],
+ "model": "grok-bot:manual (hand-translated by this assistant; no model call)"
+}

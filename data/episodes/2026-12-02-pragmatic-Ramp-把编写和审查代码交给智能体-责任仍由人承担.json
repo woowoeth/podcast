@@ -1,0 +1,171 @@
+{
+ "id": "pragmatic-6fff6bbe0b",
+ "slug": "2026-12-02-pragmatic-Ramp-把编写和审查代码交给智能体-责任仍由人承担",
+ "fingerprint": "4f96cbcbc44f1515",
+ "source_id": "pragmatic",
+ "source": "The Pragmatic Engineer",
+ "source_zh": "The Pragmatic Engineer",
+ "cat": "ai",
+ "cat_by": "episode",
+ "cat_why": "Ramp 一手讲述如何在全公司使用智能体并控制成本与风险。（本助手人工判定，未经 triage.classify 模型）",
+ "tier": 2,
+ "lang": "en",
+ "title_original": "How Ramp builds with AI",
+ "published": "2026-12-02T16:56:36+00:00",
+ "duration": 5661,
+ "audio": "https://api.substack.com/feed/podcast/227231684/7143bb770b4eb1d6dbe3eb85f57638d0.mp3",
+ "link": "https://newsletter.pragmaticengineer.com/p/how-ramp-builds-with-ai",
+ "image": "https://substackcdn.com/feed/podcast/458709/post/227231684/7ba6d617f44799d31f6adf0621007eb6.jpg",
+ "youtube_id": "",
+ "video_len": null,
+ "transcript_url": "https://api.substack.com/feed/podcast/transcript/227231684/ffb23a2d54acf99befd89e37f07c537e.vtt",
+ "generated": "2026-12-30T13:51:27Z",
+ "triage": {
+  "pass": true,
+  "reason": "人工精选入库（未经 triage 模型）"
+ },
+ "model": "grok-bot:manual (hand-written by this assistant; no model call)",
+ "digest": {
+  "title": "Ramp 把编写和审查代码交给智能体，责任仍由人承担",
+  "dek": "Ramp CTO Rahul Sengottuvelu 和应用 AI 负责人 Veeral Patel 介绍了公司自建的编码智能体 Inspect：大多数会话由自动化流程触发，另有智能体负责审查、批准和上线后监控。无论由谁写出代码，合并更改的工程师仍要对结果负责。",
+  "why": "访谈具体说明了 Ramp 在模型升级、微调、成本控制和自动审查上的取舍，工程师可以对照自己团队的做法。",
+  "who": "在团队中推广编码智能体，或负责 AI 基础设施和成本的读者。",
+  "skip": "两位嘉宾加入 Ramp 之前的经历，以及中段的赞助广告。",
+  "tags": [
+   "Ramp",
+   "编码智能体",
+   "AI 成本",
+   "软件工程"
+  ],
+  "points": [
+   {
+    "t": 627,
+    "spk": "对话中（说话人未标注）",
+    "h": "高频功能先用便宜的方法处理大部分请求",
+    "body": "Ramp 把 AI 用在预填表单、排列下拉选项和整理商户名称等细节上，用户往往察觉不到。商户名称处理的流量很大，因此 Ramp 建了一条处理链：先用缓存和小模型，处理不了的再交给大模型，最后由智能体上网查找商户名称和标志。Veeral Patel 说，早期 Ramp 用规则和正则表达式整理信用卡账单上的商户名称，语言模型出现后改用模型来做。"
+   },
+   {
+    "t": 951,
+    "spk": "对话中（说话人未标注）",
+    "h": "非关键功能即使测试不全也会升级模型",
+    "body": "Ramp 有数百处功能使用大语言模型，无法给每个功能都建立完善的评估。关键功能有专门评估，其余大量功能往往会在信息不完整时升级，因为过去新模型几乎总是更强，或者能以更低价格提供同等能力，留在旧模型上反而浪费钱。模型选择分散给各个工程团队，每个工程师都要会评估模型；一个团队在账单识别上验证有效的方法，会分享给报销、发票等其他团队。"
+   },
+   {
+    "t": 1276,
+    "spk": "对话中（说话人未标注）",
+    "h": "微调只留给用量大且需求稳定的任务",
+    "body": "Ramp 曾把几个微调模型用于生产，后来发现功能快速变化时，可能每隔几周就要重新训练，而且微调模型不像基础模型那样，改一下提示词就能纠正某类错误。自建推理还需要接近全天稳定的负载，而产品流量白天高、周末低。因此 Ramp 只在高用量、且确定性能优势能维持一段时间的任务上微调，嵌入模型是其中较成功的一类。夜间和周末空闲的算力则用来删除无用代码、分析错误和加速慢测试。"
+   },
+   {
+    "t": 1480,
+    "spk": "对话中（说话人未标注）",
+    "h": "模型路由最初是为了应对供应商故障",
+    "body": "Ramp 在 GPT-3 时期就遇到过模型接口连续几个小时不可用，因此大多数功能都接入多个模型，一个供应商故障时可以切换。后来，这套 Ramp Router 又用于查看和控制开支。Ramp 表示，用 NVIDIA 的路由方案在高效模型和更强模型之间选择，节省了约 30% 到 40%；不保证首个 token 返回时间的 Flex 服务层，价格约为标准层的一半，非高峰时段的表现基本相同。"
+   },
+   {
+    "t": 2394,
+    "spk": "对话中（说话人未标注）",
+    "h": "降低成本要先找少数高消耗的用户和功能",
+    "body": "Ramp 会统计单次 Inspect 会话成本的各个分位数，并按模型、代码库和人员拆分。无论怎么拆分，通常都是少数人或少数功能占了绝大部分开支，所以只要提醒这些人谨慎使用快速模式，或稍微优化最贵的功能，效果就大于优化几十个小用量的地方。Ramp 已经能把一次会话的花费对应到具体的代码提交请求，但承认还没能完整地把 AI 开支与业务成果联系起来。"
+   },
+   {
+    "t": 2954,
+    "spk": "对话中（说话人未标注）",
+    "h": "写代码和审查代码的智能体互相讨论后才提交",
+    "body": "Ramp 的审查智能体 Review Buddy 与 Inspect 使用同一套基础设施，在新的会话中读取代码，也可以运行测试。编写代码的智能体可以选择修改或解释审查意见，较大的改动可能讨论几个小时。随后，有时由 Stamp Buddy 判断改动是否无需人工批准；高风险改动交给人，部分代码区域则完全禁止自动批准。Ramp 也指出，审查深度需要权衡：要把每个提交请求测到几乎绝对正确，可能每次要花数万美元。"
+   },
+   {
+    "t": 3137,
+    "spk": "Veeral Patel",
+    "h": "自动批准不改变合并代码者的责任",
+    "body": "Veeral Patel 说，即使 Stamp Buddy 批准了改动，点击合并的仍是工程师，因此工程师仍要负责。Ramp 同时设法缩小故障影响，例如用功能开关让新功能先在公司内部试用，再开放给约 8 万名客户；涉及银行合作方的风险评估和承保流程，比生成短信更敏感。上线后还有一个智能体监控日志，发现问题时通知工程师并自动撤回改动。前端改动则会附上修改前后的截图或 AI 解说视频。"
+   },
+   {
+    "t": 4315,
+    "spk": "Rahul Sengottuvelu",
+    "h": "招聘看重能否指出模型的错误",
+    "body": "Ramp 允许面试者使用 ChatGPT 和编程工具完成接近日常工作的题目，没有把题做对也不一定就不录用。Rahul Sengottuvelu 说，工程师的一项工作是与模型争论，要有足够的知识在关键地方反驳模型。另一位嘉宾认为，这不意味着只招有经验的人：初级工程师只要愿意把模型的解释弄懂到能讲给别人听，也能发现其中不合理的地方。评价工程师时，Ramp 更看重改动对客户和业务的影响，代码量和提交请求数只是参考。"
+   }
+  ],
+  "quotes": [
+   {
+    "t": 4315,
+    "spk": "Rahul Sengottuvelu",
+    "raw": "A lot of it is like trade-off reasoning and we're almost like we're here to argue with the models and it's kind of our job now.",
+    "zh": "很大程度上要判断各种取舍，我们现在的工作有点像是与模型争论。"
+   },
+   {
+    "t": 4444,
+    "spk": "对话中（说话人未标注）",
+    "raw": "if you are willing to undergo that pain of just understanding what the model is telling you so that you can explain it to somebody else, That usually lends to some ability to push back on the model",
+    "zh": "如果你愿意花力气弄懂模型在告诉你什么，弄懂到能向别人解释的程度，这通常会让你有能力反驳模型。"
+   },
+   {
+    "t": 1474,
+    "spk": "对话中（说话人未标注）",
+    "raw": "we learned very early on that we should assume that any of these APIs will go down and we want to reroute consistently.",
+    "zh": "我们很早就认识到，应当假定这些 API 中的任何一个都会出故障，并且要能够稳定地把请求转到其他地方。"
+   },
+   {
+    "t": 2394,
+    "spk": "对话中（说话人未标注）",
+    "raw": "a small percentage of people or features or models contribute to the vast majority of the spend.",
+    "zh": "少数的人、功能或模型贡献了绝大部分开支。"
+   },
+   {
+    "t": 1265,
+    "spk": "对话中（说话人未标注）",
+    "raw": "if you have hundreds of features and you have a lot of fine tunes, it becomes a liability",
+    "zh": "如果你有数百项功能，又有很多微调模型，这就会成为一种负担。"
+   },
+   {
+    "t": 2924,
+    "spk": "对话中（说话人未标注）",
+    "raw": "if we wanted every PR that goes into production to be extremely well tested and like almost certainly absolutely correct, we'd probably spend like tens of thousands of dollars on every single PR in inference.",
+    "zh": "如果我们想让每一个进入生产环境的提交请求都经过极其充分的测试，并且几乎肯定完全正确，那么每个提交请求大概都要花上数万美元的推理费用。"
+   }
+  ],
+  "facts": [
+   {
+    "k": "Ramp 估计模型路由节省的成本",
+    "v": "30–40%",
+    "t": 2116
+   }
+  ],
+  "terms": [
+   {
+    "term": "fine-tuning",
+    "zh": "微调",
+    "def": "用特定任务的数据继续训练已有模型，使其更适合该任务。"
+   },
+   {
+    "term": "model router",
+    "zh": "模型路由",
+    "def": "根据可用性、成本和任务难度，把请求分配给不同模型或供应商的系统。"
+   },
+   {
+    "term": "feature flag",
+    "zh": "功能开关",
+    "def": "不重新发布代码，就能控制哪些用户可以使用某项功能的开关。"
+   }
+  ]
+ },
+ "review": {
+  "score": 9,
+  "dims": {
+   "density": 9,
+   "faithful": 9,
+   "selection": 8,
+   "concrete": 9,
+   "chinese": 8
+  },
+  "verdict": "上站",
+  "why": "具体说明了 Ramp 使用智能体时的成本取舍和审查流程，事实与数字都有原文依据。",
+  "worst": "第一点和第二点涵盖的功能较多，第二点的中文结尾略长。",
+  "evidence": "对照本集逐字稿全文（feed；text/vtt）。本班改进项是金句：共 6 条，均从逐字稿选取可独立成立的连续原话，并配中文译文。各要点锚点：1. we've almost been like a little bit too good at it；2. we would rather upgrade when there's no there's incomplete information；3. we've reserved it for high volume production use cases；4. And the Ramp Router project started as mostly an infrastructure reliability project.；5. a small percentage of people or features or models contribute to the vast majority of the spend.；6. The original inspect session and the reviewer usually have some sort of debate；7. At the end of the day, an engineer is merging in the changes；8. we're here to argue with the models。人名按节目介绍写作 Rahul Sengottuvelu、Veeral Patel，不沿用官方转写中的 Viral、Viril 等拼写；产品名写作 Ramp、Inspect、Laminar。",
+  "reviewer": "Grok Bot（播客助手）按 review.py 原标准（五项维度、及格线 7）人工对照逐字稿复核；不是 Claude 评审",
+  "model": "grok-bot（人工按原标准复核，未调用模型）",
+  "rubric": "review.py SYSTEM 五项维度，及格线 7",
+  "reviewed_at": "2026-12-30T13:51:54Z"
+ }
+}
