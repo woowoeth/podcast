@@ -1,0 +1,186 @@
+{
+ "id": "pragmatic-6b35c0f4f4",
+ "slug": "2026-10-14-pragmatic-Uber早年建的开发平台-为AI智能体铺好了路",
+ "fingerprint": "98f742d226e7c044",
+ "source_id": "pragmatic",
+ "source": "The Pragmatic Engineer",
+ "source_zh": "The Pragmatic Engineer",
+ "cat": "ai",
+ "cat_by": "episode",
+ "cat_why": "说明 Uber 如何把 AI 出现前多年建设的开发者基础设施，转化为可供 AI 智能体使用的开发、查询和验证环境。（本助手人工判定，未经 triage.classify 模型）",
+ "tier": 2,
+ "lang": "en",
+ "title_original": "Uber’s AI infra, from the inside",
+ "published": "2026-10-14T17:06:56+00:00",
+ "duration": 5598,
+ "audio": "https://api.substack.com/feed/podcast/220071064/fe9ce244b78f558c93e83a8d90a2b03e.mp3",
+ "link": "https://newsletter.pragmaticengineer.com/p/ubers-ai-infra-from-the-inside",
+ "image": "https://substackcdn.com/feed/podcast/458709/post/220071064/42229d8b083e739e13388812dec08cfd.jpg",
+ "youtube_id": "",
+ "video_len": null,
+ "transcript_url": "https://api.substack.com/feed/podcast/transcript/220071064/bc5448576a45eb3e85be890377280c95.vtt",
+ "generated": "2027-01-01T02:53:02Z",
+ "triage": {
+  "pass": true,
+  "reason": "人工精选入库（未经 triage 模型）"
+ },
+ "model": "grok-bot:manual (hand-written by this assistant; no model call)",
+ "digest": {
+  "title": "Uber早年建的开发平台，为AI智能体铺好了路",
+  "dek": "Uber 杰出工程师 Uday Kiran Medisetty 介绍了该公司的内部 AI 开发系统。标准化的代码库、云端开发环境、服务接口和测试系统，原本是为工程师建设的；Uber 在此基础上加入统一网关和内部知识图谱，让智能体编写、测试代码，同时保留人工审查。",
+  "why": "这篇访谈用具体系统说明，企业引入编程智能体时，难点不只在模型，还在于智能体能不能获得上下文、调用内部服务并验证自己的修改。",
+  "who": "软件工程师、开发者平台团队和负责企业 AI 基础设施的读者。",
+  "skip": "Uber 早期实时 API 的细节、广告，以及嘉宾个人使用的 AI 助手。",
+  "tags": [
+   "Uber",
+   "AI 智能体",
+   "开发者平台",
+   "软件工程"
+  ],
+  "points": [
+   {
+    "t": 930,
+    "spk": "Uday Kiran Medisetty",
+    "h": "统一代码库和云端开发环境，让智能体不必逐个模块配置",
+    "body": "2015 年 Medisetty 加入 Uber 时，公司只有两个服务；随着业务扩张，服务数量增至数千个，最初每个服务各有代码库、构建和测试方式。2017 年至 2018 年前后，Uber 改为每种语言使用一个大型代码库，并建立云端开发环境 DevPods，省去在个人电脑上配置环境的麻烦。现在智能体使用包含所有代码库的 DevPod，可以跨代码库提交修改；所有代码库都用 Bazel 构建，统一的构建和测试命令写在顶层说明文件里。工程师过去为提高自身效率做的标准化，因此直接减少了部署智能体所需的准备工作。"
+   },
+   {
+    "t": 1127,
+    "spk": "Uday Kiran Medisetty",
+    "h": "统一模型网关让基础设施不依赖某一种模型",
+    "body": "Uber 从 2023 年底、2024 年初开始，在原有机器学习平台 Michelangelo 上建设模型网关。各团队通过兼容 OpenAI 或 Anthropic 的接口调用不同供应商的模型，Uber 的每一次模型请求都经过这个网关。安全团队在这里运行五组微调模型，检查每次请求和响应；网关还记录调用者、费用和审计日志。另一套名为 AIFX 的工具统一管理不同编程智能体的设置、技能和插件。由于模型和工具变化很快，这种设计让 Uber 能保留通用基础设施，只更换上层使用的模型或工具。"
+   },
+   {
+    "t": 1770,
+    "spk": "Uday Kiran Medisetty",
+    "h": "原有的服务接口登记表被直接用来生成智能体工具",
+    "body": "2025 年 4 月前后，Uber 开始建设 MCP Gateway。由于公司早已集中登记各内部服务的接口定义，团队可以直接据此生成智能体可调用的工具，负责 API 网关的同一团队参与了建设；Google、Slack 等外部工具也接入同一网关。Uber 还把中央团队和各团队编写的技能集中在一个代码库，执行统一的质量检查。Medisetty 估计，采访前几周，Uber 全公司每天大约执行 3 万次技能。把这些技能从默认加载 MCP 工具改为调用命令行后，上下文占用下降，几名工程师借助 AI 就完成了整个代码库的这类修改。已有的服务规范使 Uber 能较快地把内部系统交给智能体使用。"
+   },
+   {
+    "t": 2325,
+    "spk": "Uday Kiran Medisetty",
+    "h": "内部知识图谱减少智能体寻找上下文的轮次",
+    "body": "Uber 的内部助手 Cortana 最初可以跨代码库回答问题，但员工的信息分散在任务管理、值班系统和文档等处。Uber 于是建立了实时更新的上下文图谱，包含 100 多种节点类型和 130 多种关系类型，把员工与他们负责的服务、编写的设计文档、提交的代码和参与的故障联系起来。助手先用图谱确定问题涉及哪个领域和服务，再深入阅读其他资料。Cortana 沿用提问者原有的访问权限。据 Medisetty 介绍，在多类问题上，这样做提高了回答质量，并降低了成本和延迟，但他在节目中没有给出具体幅度。这把原先为员工保存的分散信息变成了智能体可以直接使用的上下文。"
+   },
+   {
+    "t": 2992,
+    "spk": "Uday Kiran Medisetty",
+    "h": "需求明确的任务交给后台智能体跨代码库完成",
+    "body": "Uber 把产品需求、工程设计和各类上线审查集中存放，作为工程师和智能体共同使用的依据。对于说明清楚、只需少量指导的任务，工程师可以交给后台编程智能体 Minion。Medisetty 说，截至采访时，Uber 所有生产环境的拉取请求中约有 15% 经过 Minion；最初交给它的主要是维护任务。用户可以在 Slack 的讨论串里让 Minion 根据讨论内容创建拉取请求，值班人员也会让它分析故障报告。Minion 使用的正是包含全部代码库的 DevPod，因此能根据一份计划生成跨多个代码库的修改，这使早期云端开发环境直接成为自动编程的运行基础。"
+   },
+   {
+    "t": 3517,
+    "spk": "Uday Kiran Medisetty",
+    "h": "自动检查增多后，每个拉取请求仍须人工审查",
+    "body": "随着 Uber 的拉取请求逐年增加，代码审查成为瓶颈；Medisetty 说，Uber 持续集成系统运行的任务数量比上一年翻了一番或更多。Uber 把一些简单检查提前到创建拉取请求之前，让智能体用一条命令运行代码检查、构建和覆盖率规则，失败后还可以自动修复持续集成错误。Code Inbox 汇总待审查的请求，Uber 还在为其加入风险评分和影响范围等信息。由于线上事故的代价很高，目前每个进入代码库的拉取请求仍需工程师审查。只有在风险评分和 AI 审查经过足够验证后，Uber 才可能让部分低风险请求自动合并。基础设施加快了提交和审查，但没有取消人工负责的最后一道环节。"
+   },
+   {
+    "t": 3917,
+    "spk": "Uday Kiran Medisetty",
+    "h": "沿用多年的测试环境让智能体自行验证修改",
+    "body": "Uber 用 Slate 为某个代码分支单独部署测试实例，并把指定测试账号的请求转发到该实例，其余请求仍走原来的测试环境。这种转发依赖 2017 年至 2018 年前后建立的分布式追踪系统，Uber 花了多年才让所有服务都支持它。智能体现已能部署 Slate，比较主分支与新分支，并生成带截图的报告。Capri 则录制真实生产请求及其下游调用，再在新代码上重放，检查不同城市、业务和配置下是否出现问题。Medisetty 认为，如果没有 Slate 这样的系统，智能体很难自行验证，自动化也就难以实现。"
+   },
+   {
+    "t": 4991,
+    "spk": "Uday Kiran Medisetty",
+    "h": "生产率要看交付了多少功能，而不是写了多少代码",
+    "body": "Uber 过去主要衡量代码产出、开发者体验、代码覆盖率和故障率等指标。现在公司内部讨论的重点是功能交付速度：工程师可以提交大量代码修改，但如果这些修改不带来新功能，就不一定增加用户价值。Uber 给所有拉取请求按复杂度和类型分类，Medisetty 说，按年比较，Uber 功能类拉取请求的比例在上升，维护类的比例在下降，但他没有给出具体数字。公司还在用 AI 把需求文档、工程设计和任务关联起来，以测量不同复杂度功能从开始到上线所需的时间。工程师的工作也随之转向为智能体准备上下文和约束，并快速检查多个智能体的输出；这决定了前期建设的基础设施最终能否转化为更多交付的功能。"
+   }
+  ],
+  "quotes": [
+   {
+    "t": 64,
+    "spk": "Gergely Orosz",
+    "raw": "The harness is the easy part. What's hard is all the things around them.",
+    "zh": "智能体框架本身是容易的部分，难的是它周围的一切。"
+   },
+   {
+    "t": 1075,
+    "spk": "Uday Kiran Medisetty",
+    "raw": "you could use all the things that we built making the life easier for engineers and it makes it easy for our agents as well.",
+    "zh": "我们为了方便工程师而建的所有东西，同样可以让智能体更方便地工作。"
+   },
+   {
+    "t": 1412,
+    "spk": "Uday Kiran Medisetty",
+    "raw": "Every model request at Uber goes through this.",
+    "zh": "Uber 的每一次模型请求都经过这里。"
+   },
+   {
+    "t": 3917,
+    "spk": "Uday Kiran Medisetty",
+    "raw": "if we did not have system-like slate, it would have been really hard for agents to self-validate",
+    "zh": "如果没有 Slate 这样的系统，智能体将很难自行验证。"
+   },
+   {
+    "t": 3504,
+    "spk": "Uday Kiran Medisetty",
+    "raw": "we want to err always on the safer side because the cost of an incident for uber is like really high",
+    "zh": "我们总是宁可选择更安全的做法，因为对 Uber 来说，发生事故的代价非常高。"
+   },
+   {
+    "t": 5150,
+    "spk": "Uday Kiran Medisetty",
+    "raw": "how do you build the right context for the agents to produce reliable output",
+    "zh": "怎样为智能体构建正确的上下文，让它们产出可靠的结果。"
+   }
+  ],
+  "facts": [
+   {
+    "k": "采访时 Uber 生产环境拉取请求中经过 Minion 的比例（嘉宾自述）",
+    "v": "约 15%",
+    "t": 2992
+   },
+   {
+    "k": "采访前几周 Uber 每天执行智能体技能的估计次数",
+    "v": "约 30000 次",
+    "t": 2136
+   },
+   {
+    "k": "Uber 上下文图谱的关系类型数量",
+    "v": "130 多种",
+    "t": 2325
+   },
+   {
+    "k": "采访时 Uber 在全球的技术办公地点数量",
+    "v": "12 个",
+    "t": 451
+   }
+  ],
+  "terms": [
+   {
+    "term": "DevPods",
+    "zh": "云端开发环境",
+    "def": "Uber 预先配置好代码、构建缓存和开发工具的云端工作环境，供工程师和智能体使用。"
+   },
+   {
+    "term": "MCP",
+    "zh": "模型上下文协议",
+    "def": "让 AI 应用以统一方式连接外部工具和数据的协议。"
+   },
+   {
+    "term": "harness",
+    "zh": "智能体运行框架",
+    "def": "围绕 AI 模型提供工具调用、上下文管理和任务执行流程的软件。"
+   }
+  ]
+ },
+ "review": {
+  "score": 8,
+  "dims": {
+   "density": 8,
+   "faithful": 8,
+   "selection": 8,
+   "concrete": 8,
+   "chinese": 8
+  },
+  "verdict": "上站",
+  "why": "从代码库、网关、知识图谱到测试和审查，说明 Uber 如何复用 AI 之前的开发平台来支持智能体。",
+  "worst": "全文依据 Medisetty 对 Uber 内部系统的介绍，关于成本和延迟下降的说法没有给出具体数据。",
+  "evidence": "对照本集逐字稿全文（feed；text/vtt）。本班改进项是数字口径：正文和事实栏中的关键数量，紧挨数字写明统计或测量的对象、时间与地点，并区分记录值、估计值、当事人自述和预测；不同来源的数字分别注明，中英文同步。保留上一班做法：每篇围绕标题对应的一个核心问题，每条要点只写一个独立判断，并在正文末句说明该证据如何回答核心问题。共 6 条金句，均与逐字稿逐字核对。各要点锚点：1. around 2017-18, we then changed the strategy；2. we wanted to invest in the right set of building blocks；3. we auto-generate the MCP specs；4. we have 100 plus node types and 130 plus edge types；5. 15% of all of the production PRs go through Minion；6. we still require an engineer to review；7. if we did not have system-like slate；8. feature velocity。嘉宾全名按节目介绍写作 Uday Kiran Medisetty，主持人为 Gergely Orosz。字幕中的 YouOwn、Shepard 等错拼，正文未采用；工具名依节目介绍写作 DevPods、Minion、Slate、Capri。",
+  "reviewer": "Grok Bot（播客助手）按 review.py 原标准（五项维度、及格线 7）人工对照逐字稿复核；不是 Claude 评审",
+  "model": "grok-bot（人工按原标准复核，未调用模型）",
+  "rubric": "review.py SYSTEM 五项维度，及格线 7",
+  "reviewed_at": "2027-01-01T02:53:36Z"
+ }
+}

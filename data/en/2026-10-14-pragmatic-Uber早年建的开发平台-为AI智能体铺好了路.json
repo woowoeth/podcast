@@ -1,0 +1,156 @@
+{
+ "slug": "2026-10-14-pragmatic-Uber早年建的开发平台-为AI智能体铺好了路",
+ "of": "pragmatic-6b35c0f4f4",
+ "source_lang": "en",
+ "title": "Uber's earlier developer platforms paved the way for its AI agents",
+ "dek": "Uber Distinguished Engineer Uday Kiran Medisetty explains the company's internal AI development systems. Standardized repositories, cloud development environments, service interfaces and testing systems were originally built for engineers. Uber added unified gateways and an internal knowledge graph so that agents can write and test code, while retaining human review.",
+ "why": "The interview uses specific systems to show that adopting coding agents in a company depends not only on the model, but also on whether agents can get context, call internal services and verify their changes.",
+ "who": "Software engineers, developer platform teams and readers responsible for enterprise AI infrastructure.",
+ "skip": "Details of Uber's early real-time APIs, advertisements, and the guest's personal AI assistants.",
+ "tags": [
+  "Uber",
+  "AI agents",
+  "Developer platforms",
+  "Software engineering"
+ ],
+ "points": [
+  {
+   "t": 930,
+   "spk": "Uday Kiran Medisetty",
+   "h": "Unified repositories and cloud environments spare agents from setting up each module",
+   "body": "When Medisetty joined Uber in 2015, the company had only two services. As the business grew, the number rose to thousands, and initially each service had its own repository and its own build and testing methods. Around 2017 to 2018, Uber moved to one large repository per language and built cloud development environments called DevPods, eliminating the need to configure individual laptops. Agents now use a DevPod containing all repositories and can submit changes across them; every repository builds with Bazel, and the common build and test commands are written in top-level instruction files. Standardization that engineers had carried out to improve their own efficiency thus directly reduced the preparation needed to deploy agents."
+  },
+  {
+   "t": 1127,
+   "spk": "Uday Kiran Medisetty",
+   "h": "A unified model gateway keeps infrastructure independent of any single model",
+   "body": "Starting in late 2023 and early 2024, Uber built a model gateway on top of Michelangelo, its existing machine learning platform. Teams call models from different providers through OpenAI- or Anthropic-compatible interfaces, and every model request at Uber goes through this gateway. The security team runs five sets of fine-tuned models there to check every request and response, and the gateway also records callers, costs and audit logs. Another tool, AIFX, centrally manages settings, skills and plugins for different coding agents. Because models and tools change quickly, this design allows Uber to retain its common infrastructure while changing only the models or tools used on top."
+  },
+  {
+   "t": 1770,
+   "spk": "Uday Kiran Medisetty",
+   "h": "Existing service interface registries were used directly to generate tools for agents",
+   "body": "Around April 2025, Uber began building MCP Gateway. Because the company already kept a central registry of its internal services' interface definitions, the team could generate tools for agents directly from it; the same team responsible for the API gateway helped build it, and external tools such as Google and Slack connect through the same gateway. Uber also put skills written by central teams and individual teams into one repository with common quality checks. Medisetty estimated that, in the weeks before the interview, Uber as a whole ran about 30,000 skill executions per day. Changing these skills from loading MCP tools by default to calling command-line tools reduced context usage, and a couple of engineers completed the change across the repository with the help of AI. Existing service specifications allowed Uber to make its internal systems available to agents relatively quickly."
+  },
+  {
+   "t": 2325,
+   "spk": "Uday Kiran Medisetty",
+   "h": "An internal knowledge graph reduces the turns agents spend finding context",
+   "body": "Uber's internal assistant Cortana could initially answer questions across repositories, but employee information was scattered across task management, on-call systems and documents. Uber therefore built a live context graph with more than 100 types of nodes and more than 130 types of relationships, linking employees to the services they manage, the design documents they wrote, the code they submitted and the incidents they worked on. The assistant first uses the graph to determine which domain and services a question concerns, then reads further material in depth. Cortana carries over the existing access permissions of the person asking. According to Medisetty, this improved answer quality and reduced cost and latency across many categories of questions, although no specific figures were given. It turned scattered information originally stored for employees into context that agents can use directly."
+  },
+  {
+   "t": 2992,
+   "spk": "Uday Kiran Medisetty",
+   "h": "Background agents complete well-specified tasks across repositories",
+   "body": "Uber stores product requirements, engineering designs and various launch reviews in one place, serving as a common reference for engineers and agents. For clearly specified tasks that require little guidance, engineers can hand the work to Minion, a background coding agent. Medisetty said that, at the time of the interview, about 15% of all Uber's production pull requests went through Minion; initially, most tasks given to it were maintenance. Users can ask Minion in a Slack thread to create a pull request from the discussion, and on-call engineers also have it analyze bug reports. Minion uses the DevPod that contains all repositories, so it can generate changes across several repositories from one plan. The earlier cloud development environment thus directly became the runtime for automated coding."
+  },
+  {
+   "t": 3517,
+   "spk": "Uday Kiran Medisetty",
+   "h": "Despite more automated checks, every pull request still requires human review",
+   "body": "As Uber's pull requests increased year over year, code review became a bottleneck; Medisetty said the number of jobs run by Uber's continuous integration system doubled or more compared with the previous year. Uber moved some simple checks to before pull request creation, allowing agents to run linting, builds and coverage rules with one command, and can automatically repair continuous integration failures. Code Inbox gathers pull requests awaiting review, and Uber is adding information such as risk scores and blast radius. Because production incidents are very costly, every pull request that goes into the codebase still requires review by an engineer. Only after risk scoring and AI review have been sufficiently validated might Uber allow some low-risk requests to merge automatically. The infrastructure sped up submission and review without removing the final step for which a person is responsible."
+  },
+  {
+   "t": 3917,
+   "spk": "Uday Kiran Medisetty",
+   "h": "Long-established testing environments allow agents to verify their own changes",
+   "body": "Uber uses Slate to deploy a separate test instance for a code branch and route requests from designated test accounts to that instance, while other requests continue through the existing test environment. This routing depends on a distributed tracing system built around 2017 to 2018, which took Uber years to support across all its services. Agents can now deploy Slate, compare the main branch with a new branch, and generate reports with screenshots. Capri records real production requests and their downstream calls, then replays them on new code to check for problems across cities, businesses and configurations. Medisetty believes that without systems like Slate, agents would find it very hard to verify their own work, making automation difficult."
+  },
+  {
+   "t": 4991,
+   "spk": "Uday Kiran Medisetty",
+   "h": "Productivity should be judged by features delivered, not by how much code was written",
+   "body": "Uber previously measured code output, developer experience, code coverage and incident rates, among other metrics. Internal discussions now focus on the speed of delivering features: engineers can submit many code changes, but if those changes do not produce new features, they do not necessarily add value for users. Uber classifies all pull requests by complexity and type. Medisetty said that, year over year, the share of Uber pull requests for features is rising and the share for maintenance is falling, without giving specific figures. The company is also using AI to link requirements documents, engineering designs and tasks, in order to measure how long features of different complexity take from start to launch. Engineers' work is correspondingly shifting toward preparing context and constraints for agents and quickly checking the output of several agents, which determines whether the infrastructure built earlier ultimately results in more delivered features."
+  }
+ ],
+ "terms": [
+  {
+   "term": "DevPods",
+   "zh": "云端开发环境",
+   "def": "Uber's cloud workspaces, preconfigured with code, build caches and development tools, for use by engineers and agents."
+  },
+  {
+   "term": "MCP",
+   "zh": "模型上下文协议",
+   "def": "A protocol that allows AI applications to connect to external tools and data in a standard way."
+  },
+  {
+   "term": "harness",
+   "zh": "智能体运行框架",
+   "def": "Software around an AI model that provides tool calls, context management and a workflow for carrying out tasks."
+  }
+ ],
+ "facts": [
+  {
+   "k": "Share of Uber production pull requests going through Minion at the time of the interview (guest's account)",
+   "v": "About 15%",
+   "t": 2992
+  },
+  {
+   "k": "Estimated daily agent skill executions at Uber in the weeks before the interview",
+   "v": "About 30,000",
+   "t": 2136
+  },
+  {
+   "k": "Number of relationship types in Uber's context graph",
+   "v": "More than 130",
+   "t": 2325
+  },
+  {
+   "k": "Number of Uber's global tech sites at the time of the interview",
+   "v": "12",
+   "t": 451
+  }
+ ],
+ "quotes": [
+  {
+   "t": 64,
+   "spk": "Gergely Orosz",
+   "raw": "The harness is the easy part. What's hard is all the things around them.",
+   "zh": "The harness is the easy part. What's hard is all the things around them.",
+   "text": "The harness is the easy part. What's hard is all the things around them.",
+   "translated": false
+  },
+  {
+   "t": 1075,
+   "spk": "Uday Kiran Medisetty",
+   "raw": "you could use all the things that we built making the life easier for engineers and it makes it easy for our agents as well.",
+   "zh": "you could use all the things that we built making the life easier for engineers and it makes it easy for our agents as well.",
+   "text": "you could use all the things that we built making the life easier for engineers and it makes it easy for our agents as well.",
+   "translated": false
+  },
+  {
+   "t": 1412,
+   "spk": "Uday Kiran Medisetty",
+   "raw": "Every model request at Uber goes through this.",
+   "zh": "Every model request at Uber goes through this.",
+   "text": "Every model request at Uber goes through this.",
+   "translated": false
+  },
+  {
+   "t": 3917,
+   "spk": "Uday Kiran Medisetty",
+   "raw": "if we did not have system-like slate, it would have been really hard for agents to self-validate",
+   "zh": "if we did not have system-like slate, it would have been really hard for agents to self-validate",
+   "text": "if we did not have system-like slate, it would have been really hard for agents to self-validate",
+   "translated": false
+  },
+  {
+   "t": 3504,
+   "spk": "Uday Kiran Medisetty",
+   "raw": "we want to err always on the safer side because the cost of an incident for uber is like really high",
+   "zh": "we want to err always on the safer side because the cost of an incident for uber is like really high",
+   "text": "we want to err always on the safer side because the cost of an incident for uber is like really high",
+   "translated": false
+  },
+  {
+   "t": 5150,
+   "spk": "Uday Kiran Medisetty",
+   "raw": "how do you build the right context for the agents to produce reliable output",
+   "zh": "how do you build the right context for the agents to produce reliable output",
+   "text": "how do you build the right context for the agents to produce reliable output",
+   "translated": false
+  }
+ ],
+ "model": "grok-bot:manual (hand-translated by this assistant; no model call)"
+}
