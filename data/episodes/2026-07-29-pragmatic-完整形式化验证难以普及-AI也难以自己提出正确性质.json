@@ -1,0 +1,182 @@
+{
+ "id": "pragmatic-809d09c0cb",
+ "slug": "2026-07-29-pragmatic-完整形式化验证难以普及-AI也难以自己提出正确性质",
+ "fingerprint": "92c573e5b36a122c",
+ "source_id": "pragmatic",
+ "source": "The Pragmatic Engineer",
+ "source_zh": "The Pragmatic Engineer",
+ "cat": "ai",
+ "cat_by": "episode",
+ "cat_why": "说明形式化方法如何用规格和证明检查软件，为什么完整验证难以普及，以及 AI 在生成规格时能做什么、不能做什么。（本助手人工判定，未经 triage.classify 模型）",
+ "tier": 2,
+ "lang": "en",
+ "title_original": "Formal methods with Hillel Wayne",
+ "published": "2026-07-29T16:22:31+00:00",
+ "duration": 5022,
+ "audio": "https://api.substack.com/feed/podcast/208490793/f31ef801d61096f61c3c947eedfb56d2.mp3",
+ "link": "https://newsletter.pragmaticengineer.com/p/formal-methods-with-hillel-wayne",
+ "image": "https://substackcdn.com/feed/podcast/458709/post/208490793/2191dbc2c3cc81b858ff74cf8f365f4d.jpg",
+ "youtube_id": "",
+ "video_len": null,
+ "transcript_url": "https://api.substack.com/feed/podcast/transcript/208490793/6fa86723b2f75e946d001273d05f43a7.vtt",
+ "generated": "2027-01-01T13:52:13Z",
+ "triage": {
+  "pass": true,
+  "reason": "人工精选入库（未经 triage 模型）"
+ },
+ "model": "grok-bot:manual (hand-written by this assistant; no model call)",
+ "digest": {
+  "title": "完整形式化验证难以普及，AI也难以自己提出正确性质",
+  "dek": "The Pragmatic Engineer 与形式化方法顾问 Hillel Wayne 讨论，AI 写代码之后，是否需要用数学证明来确认代码正确。Wayne 解释，形式化方法先把程序应当满足的要求写成规格，再证明实现符合规格。真实业务往往牵涉太多细节，完整验证只适合少数关键部分；AI 能帮助修改语法和解释错误，却不擅长自己提出应当验证的性质。",
+  "why": "这期节目把“用数学证明软件正确”拆成写清规格和证明实现两步，并说明 AI 目前更能加快已经会做规格的人，而不是替人决定系统应当满足什么。",
+  "who": "关心软件工程、形式化方法和 AI 编程的读者。",
+  "skip": "Wayne 的求学经历、软件工程与其他工程领域的比较，以及节目后段关于软件行业就业前景的讨论。",
+  "tags": [
+   "Hillel Wayne",
+   "形式化方法",
+   "TLA+",
+   "规格",
+   "AI 编程"
+  ],
+  "points": [
+   {
+    "t": 1099,
+    "spk": "Hillel Wayne",
+    "h": "形式化方法先把隐含的正确性要求写成明确规格",
+    "body": "Wayne 用“返回列表中最大数”的函数说明形式化方法。程序员写测试时，通常凭已有的数学知识判断哪个数更大，这种知识往往不必说出来。他说，形式化方法的第一步，是把这种隐含知识变成明确表述：列表的最大值是列表中的一个元素，并且列表中其他元素都小于它。第二步是判断函数是否满足这个规格。测试只能检查个别输入，类型只能保证输入是列表、输出是单个元素。形式化方法要问的是，能否用数学证明代码对所有可能的输入都符合规格，而不只是对测试过的几个输入成立。写出规格和证明实现符合规格，是两件不同的事。"
+   },
+   {
+    "t": 1359,
+    "spk": "Hillel Wayne",
+    "h": "真实问题牵涉的细节太多，完整写出规格往往不实用",
+    "body": "主持人问，既然形式化方法可以证明所有情况，为什么不用于所有软件。Wayne 把例子从找列表最大值换成找目录中行数最多的文件。这时必须决定：行是按 ASCII 还是按 UTF 换行计算，没有读取权限的文件是忽略还是报错，快捷方式、目录和二进制文件如何处理。他说，一旦进入多数有意思的业务问题，需要纳入的上下文太多，连写出函数应当做什么都会变得非常困难。一个在 99% 的情况下正确的命令式程序，几乎在所有实际场合都够用；如果要求 100% 正确，就必须弄清文件系统等全部细节。他认为，对 99% 的人来说，这样做并不实际，写十个测试往往已经能覆盖大部分需要。完整形式化验证难以普及，首先是因为把真实世界完整写进规格的成本太高。"
+   },
+   {
+    "t": 1426,
+    "spk": "Hillel Wayne",
+    "h": "完整验证主要用于少数关键核心，而不是所有高风险系统",
+    "body": "Wayne 把工业中的形式化方法分成几类。人们常说核电站和 NASA 需要这种程度的验证，但他根据自己的第一手经验说，核电站并不关心这类方法，充分测试对它们已经足够。第二类是程序中需要特别验证的小核心，其余部分仍可用非正式方法，例如数据库的一小部分或密码学基本组件。他提到 Firefox 的 HTTPS 协议栈可能属于 Project Everest 的验证范围，但表示自己可能记错了细节。他还说，操作系统内核的一部分适合这种验证；seL4 是一个很小的微内核，已在 Isabelle 语言中得到端到端验证，主要用于汽车和军事应用。他补充，所谓完全验证是指实现符合规格：系统仍可能做错事，但规格要求它做对的那些事，会在规定条件下做对。完整证明因此有明确适用范围，并不能直接覆盖整个真实系统。"
+   },
+   {
+    "t": 1504,
+    "spk": "Hillel Wayne",
+    "h": "更常用的做法是验证系统的简化模型，而不是验证整个真实系统",
+    "body": "Wayne 说，他主要从事第三类工作：不验证整个真实系统，而是建立一个简化版本并验证它。真实系统仍可能有缺陷，但可以在抽象模型中找出问题，避免把这些问题做进真实系统。他用 TLA+ 演示一个简化的物品转移过程：每件物品属于一个人，另有一组尚未处理的提议；接受提议后，物品的所有者改变，拒绝提议则只移除该提议。模型检查器会生成它能找到的可能状态，用来检查并发操作是否会进入违反要求的状态。他说，一篇论文中最短的错误轨迹包含 35 个高层步骤，这种错误很难靠人工逐一设想。简化模型不能保证真实系统没有缺陷，但它能在设计阶段暴露并发和状态变化中的问题。"
+   },
+   {
+    "t": 3413,
+    "spk": "Hillel Wayne",
+    "h": "不同工具适合不同问题，TLA+适合状态变化，Alloy适合结构约束",
+    "body": "Wayne 说，TLA+ 常用于描述系统如何随时间变化，模型检查通常需要穷举状态。Alloy 则不同：它可以转换成可满足性问题，利用求解器检查结构约束，例如资源之间不能形成循环，或者访问权限如何沿父子关系传递。他还提到 Prism，这是一种概率模型检查器，可以给出某个错误发生的概率，例如 10%，或在关闭时有 25% 的发生概率；这类工具更小众，也更复杂。此外还有检查 Java 的 JML、检查 C 的工具，以及 Ada SPARK 等。他强调，形式化方法不是单一工具，选择取决于要检查的是状态变化、结构关系还是概率。这也说明，即使在适合使用形式化方法的地方，也要按问题选择方法，而不是把完整证明套到所有代码上。"
+   },
+   {
+    "t": 3949,
+    "spk": "Hillel Wayne",
+    "h": "AI能修改规格和解释错误，却不擅长自己提出应当验证的性质",
+    "body": "Wayne 说，他看到更多客户用 AI 生成规格，再借助规格检查问题，也看到更多人使用基于性质的测试。他认为，写规格的很大一部分困难在于掌握技术性很强的语法和语义，AI 在这方面可以帮忙。但他根据自己截至当年 3 月的经验说，AI 非常不擅长提出性质。如果给出性质和规格，它可以尝试修改规格，使这些性质成立；如果要求它自己提出性质，它可能写出“P 为真或 P 不为真”这种永远成立的说法，然后宣称已经验证。对于描述系统长期如何演化的活性性质，它尤其不好。他常告诉客户，AI 生成设计本身做得不错，但表达这个设计应当做什么，它还做不到，这一步需要人自己完成。"
+   },
+   {
+    "t": 4076,
+    "spk": "Hillel Wayne",
+    "h": "AI更能加快已经会写规格的人，而不能代替对规格的判断",
+    "body": "主持人提到，GitHub Copilot 团队的一名工程师曾写道，AI 从 Azure Storage 的生产源代码中生成了精确的 TLA+ 规格，并发现了传统代码审查没有发现的竞态条件。Wayne 说，同一位作者后来做了相关工具，而且看起来比他自己生成性质更成功。但 Wayne 指出，这位作者本身就是会独立做规格的专家；他们看到的一般情况是，要得到好结果，必须本来就知道怎样在没有 AI 的情况下得到好结果，AI 只是让这个过程更快。他还说，其中一个被写出复杂 TLA+ 性质的系统，原本已经有用 P 语言写成的复杂规格，因此不确定模型是否利用了已有规格。他认为，目前最成功的是本来就会写规格的人用 AI 放大自己的能力；让 AI 独自写出整份规格的例子，往往并不是好规格。"
+   },
+   {
+    "t": 4271,
+    "spk": "Hillel Wayne",
+    "h": "要使用AI辅助形式化方法，仍需掌握基础，才能看出它哪里做错",
+    "body": "Wayne 回顾自己 2025 年 6 月的说法：AI 擅长修复语法错误，擅长理解错误轨迹，例如把 35 步的错误轨迹改写成两段英文；它也擅长处理样板代码，对于根据非常精确的描述写出性质，表现尚可。它不擅长修复规格，更不擅长为规格提出性质。他说，自己当时就注意到它在提出性质这件事上很差，到当年 3 月仍然如此。被问到使用大语言模型辅助形式化方法需要懂多少时，他说需要先掌握基础，因为即使不谈自己写出性质，也必须能判断 AI 是否做错了；不懂基础，就很难做到这一点。主持人在节目最后说，完整形式化验证即使有 AI，也不太可能成为主流：这些工具对真实世界显得过于僵硬，适合能够用数学建模的特定部分，但对日常程序，编写 TLA+ 规格往往意义不大。"
+   }
+  ],
+  "quotes": [
+   {
+    "t": 1096,
+    "spk": "Hillel Wayne",
+    "raw": "Step one of what I do with formal methods is asking, can we take that implicit knowledge and make it explicit?",
+    "zh": "我做形式化方法的第一步，是问能不能把这种隐含知识变成明确表述。"
+   },
+   {
+    "t": 1359,
+    "spk": "Hillel Wayne",
+    "raw": "even writing what the function is supposed to do becomes a nightmare",
+    "zh": "连写出函数应当做什么，都会变得非常困难。"
+   },
+   {
+    "t": 1504,
+    "spk": "Hillel Wayne",
+    "raw": "we create a simplified version of the system and verify that",
+    "zh": "我们建立一个系统的简化版本，并验证它。"
+   },
+   {
+    "t": 3949,
+    "spk": "Hillel Wayne",
+    "raw": "It is very bad at coming up with properties.",
+    "zh": "它非常不擅长提出性质。"
+   },
+   {
+    "t": 4076,
+    "spk": "Hillel Wayne",
+    "raw": "To get good results, you have to already know how to get good results without it.",
+    "zh": "要得到好结果，必须本来就知道怎样在没有它的情况下得到好结果。"
+   },
+   {
+    "t": 4271,
+    "spk": "Hillel Wayne",
+    "raw": "you need to be able to tell when the AI is doing something wrong",
+    "zh": "你必须能够判断 AI 什么时候做错了。"
+   }
+  ],
+  "facts": [
+   {
+    "k": "论文中展示该缺陷的最短错误轨迹所含的高层步骤数",
+    "v": "35 个",
+    "t": 2182
+   },
+   {
+    "k": "Wayne 所说一个命令式程序在多数实际场合已经够用时的正确比例",
+    "v": "99%",
+    "t": 1365
+   },
+   {
+    "k": "Wayne 对 AI 使形式化方法使用比例上升的粗略估计",
+    "v": "从约 0.1% 到约 0.3%",
+    "t": 4166
+   }
+  ],
+  "terms": [
+   {
+    "term": "formal methods",
+    "zh": "形式化方法",
+    "def": "用数学规格描述软件应当满足的要求，并证明或检查实现是否符合这些要求的方法。"
+   },
+   {
+    "term": "specification",
+    "zh": "规格",
+    "def": "对系统应当做什么的明确描述，用来判断实现是否正确。"
+   },
+   {
+    "term": "liveness property",
+    "zh": "活性性质",
+    "def": "描述系统在较长时间内如何演化、某件事最终是否会发生的性质。"
+   }
+  ]
+ },
+ "review": {
+  "score": 8,
+  "dims": {
+   "density": 8,
+   "faithful": 8,
+   "selection": 8,
+   "concrete": 8,
+   "chinese": 8
+  },
+  "verdict": "上站",
+  "why": "从规格与证明的区别、真实问题的复杂性、简化模型和 AI 提出性质的局限，说明完整形式化验证为何难以普及。",
+  "worst": "第五点介绍 TLA+、Alloy 等工具的分工，与标题所说完整验证难以普及、AI 难以自己提出性质的联系，比其他要点稍弱。",
+  "evidence": "对照 /workspace/podcast-0101pm/tr/pragmatic-809d09c0cb.json 全文（feed；text/vtt）。本班改进项是要点与标题主线的对应：逐条检查要点是否直接回答标题的核心问题，删去或替换与主线联系弱的要点，每条要点只写一个独立判断，并在正文末句说明该证据如何回答核心问题。保留上一班的数字口径做法：正文和事实栏中的关键数量，紧挨数字写明统计或测量的对象、时间与地点，并区分记录值、估计值、当事人自述和预测；不同来源的数字分别注明，中英文同步。共 6 条金句，均与逐字稿逐字核对。各要点锚点：1. can we take that implicit knowledge and make it explicit；2. even writing what the function is supposed to do becomes a nightmare；3. nuclear power plants do not care about this stuff；4. we create a simplified version of the system and verify that；5. Alloy can be converted into a satisfiability problem；6. It is very bad at coming up with properties；7. you have to already know how to get good results without it；8. tell when the AI is doing something wrong。嘉宾为 Hillel Wayne，主持人为 The Pragmatic Engineer 的主持人，逐字稿未出现其姓名。字幕中模型名写作 Claw，正文未引用该名称。seL4 在字幕中作 SCL4，正文按通行写法写作 seL4。 2027-01-02 早班：本助手（Grok Bot）按 review.py 原标准再次逐篇对照逐字稿复核，五项维度分别为信息密度、忠实度、选择力、具体性和中文，及格线 7；正文保留 2027-01-01 晚班已通过的成稿，未按本班改进项重写。第三点把验证 seL4 所用的定理证明器名称由字幕中的 Isabel 更正为通行写法 Isabelle。",
+  "reviewer": "Grok Bot（播客助手）按 review.py 原标准（五项维度、及格线 7）人工对照逐字稿复核；不是 Claude 评审",
+  "model": "grok-bot（人工按原标准复核，未调用模型）",
+  "rubric": "review.py SYSTEM 五项维度，及格线 7",
+  "reviewed_at": "2027-01-02T02:52:15Z"
+ }
+}

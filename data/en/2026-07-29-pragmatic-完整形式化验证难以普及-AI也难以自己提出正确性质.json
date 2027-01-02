@@ -1,0 +1,152 @@
+{
+ "slug": "2026-07-29-pragmatic-完整形式化验证难以普及-AI也难以自己提出正确性质",
+ "of": "pragmatic-809d09c0cb",
+ "source_lang": "en",
+ "title": "Full formal verification is hard to make mainstream, and AI struggles to invent the right properties",
+ "dek": "The Pragmatic Engineer talks with formal methods consultant Hillel Wayne about whether code written by AI needs mathematical proof of correctness. Wayne explains that formal methods first write down what a program is supposed to do, then prove that the implementation matches that specification. Real business problems often involve too much context, so full verification fits only a few critical parts. AI can help fix syntax and explain errors, but it is poor at coming up with the properties that should be verified.",
+ "why": "The episode separates proving software correct into writing a clear specification and proving the implementation, and shows that AI currently helps people who already know how to specify, rather than deciding what a system ought to satisfy.",
+ "who": "Readers interested in software engineering, formal methods and AI coding.",
+ "skip": "Wayne's education, the comparison between software and other engineering fields, and the later discussion of software job prospects.",
+ "tags": [
+  "Hillel Wayne",
+  "Formal methods",
+  "TLA+",
+  "Specification",
+  "AI coding"
+ ],
+ "points": [
+  {
+   "t": 1099,
+   "spk": "Hillel Wayne",
+   "h": "Formal methods first turn implicit expectations of correctness into an explicit specification",
+   "body": "Wayne uses a function that returns the largest number in a list to explain formal methods. When programmers write tests, they usually rely on existing mathematical knowledge to judge which number is larger, and that knowledge often goes unstated. He says the first step of formal methods is to make that implicit knowledge explicit: the maximum of a list is an element in the list such that every other element is smaller than it. The second step is to show that the function satisfies that specification. Tests check individual inputs, and types can ensure that the input is a list and the output is a single element. Formal methods ask whether mathematics can show that the code matches the specification for every possible input, not only for the cases that were tested. Writing the specification and proving that the implementation matches it are two different tasks."
+  },
+  {
+   "t": 1359,
+   "spk": "Hillel Wayne",
+   "h": "Real problems involve so much context that fully specifying them is often impractical",
+   "body": "The host asked why formal methods are not used for all software if they can prove all cases. Wayne changes the example from finding the largest number in a list to finding the file with the most lines in a directory. Then one must decide whether lines are counted by ASCII or UTF newlines, whether files without read permission are ignored or treated as errors, and how shortcuts, directories and binary files are handled. He says that once the problem is an interesting real-world one, so much context has to be included that even writing down what the function is supposed to do becomes a nightmare. An imperative program that is correct 99% of the time is probably good enough in almost all practical cases; requiring 100% means working out every detail, such as which file system is used. He thinks that for 99% of people this is not practical, and writing ten tests often covers most of what is needed. Full formal verification is hard to make mainstream first because fully specifying the real world is too costly."
+  },
+  {
+   "t": 1426,
+   "spk": "Hillel Wayne",
+   "h": "Full verification is used mainly for a few critical cores, not for every high-risk system",
+   "body": "Wayne divides industrial formal methods into several categories. People often say nuclear power plants and NASA need this degree of verification, but he says, from firsthand experience, that nuclear power plants do not care about this and are fine with thorough testing. A second category is a small core of a program that needs strong verification, while the rest can use informal methods, such as small parts of databases or cryptographic primitives. He mentions that the HTTPS stack in Firefox may be verified as part of Project Everest, but says he might have some details wrong. He also says parts of an operating system kernel are good uses; seL4 is a very small microkernel that has been verified end to end in Isabelle and is mostly used for automotive and military applications. He adds that fully verified means matching the specification: the system might still do the wrong thing, but the specific things the specification requires it to do correctly will be done correctly under the specified circumstances. Full proof therefore has a defined scope and does not directly cover an entire real system."
+  },
+  {
+   "t": 1504,
+   "spk": "Hillel Wayne",
+   "h": "A more common approach verifies a simplified model of a system rather than the whole real system",
+   "body": "Wayne says he mainly works in a third category: instead of verifying an entire real-world system, one creates a simplified version and verifies that. The actual system might still have bugs, but issues can be worked out in the abstraction so they are not built into the real system. He demonstrates with TLA+ a simplified transfer process: each item belongs to a person, and there is a set of outstanding offers; accepting an offer transfers ownership, while rejecting an offer only removes it. The model checker generates possible states it can find, to check whether concurrent actions can reach a state that violates a requirement. He says the shortest error trace exhibiting a bug in one paper contained 35 high-level steps, the kind of error that is hard to imagine by hand. A simplified model does not guarantee that the real system has no bugs, but it can expose problems in concurrency and state changes during design."
+  },
+  {
+   "t": 3413,
+   "spk": "Hillel Wayne",
+   "h": "Different tools fit different problems: TLA+ suits state changes, and Alloy suits structural constraints",
+   "body": "Wayne says TLA+ is often used to describe how a system changes over time, and model checking usually has to explore states exhaustively. Alloy is different: it can be converted into a satisfiability problem, using a solver to check structural constraints, such as the absence of cycles among resources or how access rights pass along parent-child relationships. He also mentions Prism, a probabilistic model checker that can say a bug can happen 10% of the time, or has a 25% chance if something shuts down; such tools are more niche and more complex. There are also JML for checking Java, tools for checking C, and Ada SPARK. He stresses that formal methods are not a single tool, and the choice depends on whether the question concerns state changes, structural relationships or probabilities. This also means that even where formal methods fit, the method has to match the problem, rather than applying full proof to all code."
+  },
+  {
+   "t": 3949,
+   "spk": "Hillel Wayne",
+   "h": "AI can revise specifications and explain errors, but it is poor at inventing the properties to verify",
+   "body": "Wayne says he is seeing more clients use AI to generate specifications and then work with the spec or find issues in it, and more people using property-based testing. He thinks much of the difficulty of writing a spec, though not all of it, is getting one's head around very technical syntax and semantics, and AI can help there. But based on his own experience as of March of that year, he says AI is very bad at coming up with properties. If it is given properties and a spec, it can try to fix the spec so those properties pass. If it is asked to come up with the properties itself, it may specify that P is true or not P is true, which is always true, and then treat that as verification. It is especially poor at liveness properties, which concern how a system can evolve over a long period. He often tells clients that AI is doing a good job generating the design itself, but cannot yet express what the design is supposed to do, so that part has to be done by the person."
+  },
+  {
+   "t": 4076,
+   "spk": "Hillel Wayne",
+   "h": "AI helps people who already know how to write specifications work faster, rather than replacing judgment about specifications",
+   "body": "The host mentioned that an engineer on GitHub's Copilot team had written that AI autonomously produced precise TLA+ specifications from Azure Storage's production source code and uncovered a subtle race condition that had evaded traditional code reviews. Wayne says the same author later built a related tool and seemed more successful at generating properties than Wayne himself had been. But Wayne notes that the author is an expert specifier who already knows how to do this without an LLM. The general pattern they have seen is that to get good results, you have to already know how to get good results without it; it just helps you get good results faster. He also says one system for which complicated TLA+ properties were created already had a sophisticated specification written in P, so it is unclear how much the model relied on that existing spec. He thinks the people with the most success are specifiers using AI to amplify their ability to specify; cases where AI wrote the whole spec tend not to be very good specs."
+  },
+  {
+   "t": 4271,
+   "spk": "Hillel Wayne",
+   "h": "Using AI to help with formal methods still requires the basics, so that mistakes can be recognized",
+   "body": "Wayne revisits what he wrote in June 2025: AI was good at fixing syntax errors, good at understanding error traces, such as turning a 35-step error trace into two paragraphs of English, good at boilerplate, and okay at writing properties from a very precise description. It was bad at fixing specs and very bad at providing properties for specs. He says he noticed then that it was bad at coming up with properties, and that it remained bad at this as of March of that year. Asked how much formal methods knowledge is needed to use LLMs as help, he says the basics need to be in place, because even apart from writing properties, one must be able to tell when the AI is doing something wrong, and without the basics that is hard to do well. At the end of the episode, the host says full formal verification is unlikely to go mainstream even with AI: the tools feel too rigid for the real world, they can work for specific parts of a system that can be modeled mathematically, but for everyday programs, writing TLA+ specifications often seems of little point."
+  }
+ ],
+ "terms": [
+  {
+   "term": "formal methods",
+   "zh": "形式化方法",
+   "def": "Methods that describe what software should satisfy in a mathematical specification and prove or check whether the implementation matches it."
+  },
+  {
+   "term": "specification",
+   "zh": "规格",
+   "def": "An explicit description of what a system is supposed to do, used to judge whether an implementation is correct."
+  },
+  {
+   "term": "liveness property",
+   "zh": "活性性质",
+   "def": "A property about how a system can evolve over time, including whether something eventually happens."
+  }
+ ],
+ "facts": [
+  {
+   "k": "Number of high-level steps in the shortest error trace exhibiting the bug, as stated in the paper",
+   "v": "35",
+   "t": 2182
+  },
+  {
+   "k": "Share of cases in which Wayne says an imperative program is correct when it is good enough for almost all practical uses",
+   "v": "99%",
+   "t": 1365
+  },
+  {
+   "k": "Wayne's rough estimate of how AI may raise the share of use of formal methods",
+   "v": "from about 0.1% to about 0.3%",
+   "t": 4166
+  }
+ ],
+ "quotes": [
+  {
+   "t": 1096,
+   "spk": "Hillel Wayne",
+   "raw": "Step one of what I do with formal methods is asking, can we take that implicit knowledge and make it explicit?",
+   "zh": "Step one of what I do with formal methods is asking, can we take that implicit knowledge and make it explicit?",
+   "text": "Step one of what I do with formal methods is asking, can we take that implicit knowledge and make it explicit?",
+   "translated": false
+  },
+  {
+   "t": 1359,
+   "spk": "Hillel Wayne",
+   "raw": "even writing what the function is supposed to do becomes a nightmare",
+   "zh": "even writing what the function is supposed to do becomes a nightmare",
+   "text": "even writing what the function is supposed to do becomes a nightmare",
+   "translated": false
+  },
+  {
+   "t": 1504,
+   "spk": "Hillel Wayne",
+   "raw": "we create a simplified version of the system and verify that",
+   "zh": "we create a simplified version of the system and verify that",
+   "text": "we create a simplified version of the system and verify that",
+   "translated": false
+  },
+  {
+   "t": 3949,
+   "spk": "Hillel Wayne",
+   "raw": "It is very bad at coming up with properties.",
+   "zh": "It is very bad at coming up with properties.",
+   "text": "It is very bad at coming up with properties.",
+   "translated": false
+  },
+  {
+   "t": 4076,
+   "spk": "Hillel Wayne",
+   "raw": "To get good results, you have to already know how to get good results without it.",
+   "zh": "To get good results, you have to already know how to get good results without it.",
+   "text": "To get good results, you have to already know how to get good results without it.",
+   "translated": false
+  },
+  {
+   "t": 4271,
+   "spk": "Hillel Wayne",
+   "raw": "you need to be able to tell when the AI is doing something wrong",
+   "zh": "you need to be able to tell when the AI is doing something wrong",
+   "text": "you need to be able to tell when the AI is doing something wrong",
+   "translated": false
+  }
+ ],
+ "model": "grok-bot:manual (hand-translated by this assistant; no model call)"
+}
