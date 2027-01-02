@@ -1,6 +1,6 @@
 # Podcast — The world is too loud. Read what matters.
 
-2325 entries. Source: https://ourword.ai/podcast/en/ · Generated from the sources listed in https://ourword.ai/podcast/en/llms.txt
+2336 entries. Source: https://ourword.ai/podcast/en/ · Generated from the sources listed in https://ourword.ai/podcast/en/llms.txt
 
 ==============================================================================
 
@@ -129317,6 +129317,69 @@ tags: AI applications, startup survival, cash flow, traffic buying, originality
 
 ==============================================================================
 
+## Full formal verification is hard to make mainstream, and AI struggles to invent the right properties
+
+- URL: https://ourword.ai/podcast/en/p/2026-07-29-pragmatic-完整形式化验证难以普及-AI也难以自己提出正确性质/
+- show: The Pragmatic Engineer (https://ourword.ai/podcast/en/s/pragmatic/)
+- original episode: Formal methods with Hillel Wayne
+- published: 2026-07-29 · duration: 1:23:42
+- transcript: — · ? words · timestamps are exact
+- verification: 0 quotes matched verbatim, 0 numbers traced to the transcript, review score 8/10
+
+**The Pragmatic Engineer talks with formal methods consultant Hillel Wayne about whether code written by AI needs mathematical proof of correctness. Wayne explains that formal methods first write down what a program is supposed to do, then prove that the implementation matches that specification. Real business problems often involve too much context, so full verification fits only a few critical parts. AI can help fix syntax and explain errors, but it is poor at coming up with the properties that should be verified.**
+
+why listen: The episode separates proving software correct into writing a clear specification and proving the implementation, and shows that AI currently helps people who already know how to specify, rather than deciding what a system ought to satisfy.
+
+### points
+
+[18:19] (Hillel Wayne) **Formal methods first turn implicit expectations of correctness into an explicit specification** — Wayne uses a function that returns the largest number in a list to explain formal methods. When programmers write tests, they usually rely on existing mathematical knowledge to judge which number is larger, and that knowledge often goes unstated. He says the first step of formal methods is to make that implicit knowledge explicit: the maximum of a list is an element in the list such that every other element is smaller than it. The second step is to show that the function satisfies that specification. Tests check individual inputs, and types can ensure that the input is a list and the output is a single element. Formal methods ask whether mathematics can show that the code matches the specification for every possible input, not only for the cases that were tested. Writing the specification and proving that the implementation matches it are two different tasks.
+
+[22:39] (Hillel Wayne) **Real problems involve so much context that fully specifying them is often impractical** — The host asked why formal methods are not used for all software if they can prove all cases. Wayne changes the example from finding the largest number in a list to finding the file with the most lines in a directory. Then one must decide whether lines are counted by ASCII or UTF newlines, whether files without read permission are ignored or treated as errors, and how shortcuts, directories and binary files are handled. He says that once the problem is an interesting real-world one, so much context has to be included that even writing down what the function is supposed to do becomes a nightmare. An imperative program that is correct 99% of the time is probably good enough in almost all practical cases; requiring 100% means working out every detail, such as which file system is used. He thinks that for 99% of people this is not practical, and writing ten tests often covers most of what is needed. Full formal verification is hard to make mainstream first because fully specifying the real world is too costly.
+
+[23:46] (Hillel Wayne) **Full verification is used mainly for a few critical cores, not for every high-risk system** — Wayne divides industrial formal methods into several categories. People often say nuclear power plants and NASA need this degree of verification, but he says, from firsthand experience, that nuclear power plants do not care about this and are fine with thorough testing. A second category is a small core of a program that needs strong verification, while the rest can use informal methods, such as small parts of databases or cryptographic primitives. He mentions that the HTTPS stack in Firefox may be verified as part of Project Everest, but says he might have some details wrong. He also says parts of an operating system kernel are good uses; seL4 is a very small microkernel that has been verified end to end in Isabelle and is mostly used for automotive and military applications. He adds that fully verified means matching the specification: the system might still do the wrong thing, but the specific things the specification requires it to do correctly will be done correctly under the specified circumstances. Full proof therefore has a defined scope and does not directly cover an entire real system.
+
+[25:04] (Hillel Wayne) **A more common approach verifies a simplified model of a system rather than the whole real system** — Wayne says he mainly works in a third category: instead of verifying an entire real-world system, one creates a simplified version and verifies that. The actual system might still have bugs, but issues can be worked out in the abstraction so they are not built into the real system. He demonstrates with TLA+ a simplified transfer process: each item belongs to a person, and there is a set of outstanding offers; accepting an offer transfers ownership, while rejecting an offer only removes it. The model checker generates possible states it can find, to check whether concurrent actions can reach a state that violates a requirement. He says the shortest error trace exhibiting a bug in one paper contained 35 high-level steps, the kind of error that is hard to imagine by hand. A simplified model does not guarantee that the real system has no bugs, but it can expose problems in concurrency and state changes during design.
+
+[56:53] (Hillel Wayne) **Different tools fit different problems: TLA+ suits state changes, and Alloy suits structural constraints** — Wayne says TLA+ is often used to describe how a system changes over time, and model checking usually has to explore states exhaustively. Alloy is different: it can be converted into a satisfiability problem, using a solver to check structural constraints, such as the absence of cycles among resources or how access rights pass along parent-child relationships. He also mentions Prism, a probabilistic model checker that can say a bug can happen 10% of the time, or has a 25% chance if something shuts down; such tools are more niche and more complex. There are also JML for checking Java, tools for checking C, and Ada SPARK. He stresses that formal methods are not a single tool, and the choice depends on whether the question concerns state changes, structural relationships or probabilities. This also means that even where formal methods fit, the method has to match the problem, rather than applying full proof to all code.
+
+[1:05:49] (Hillel Wayne) **AI can revise specifications and explain errors, but it is poor at inventing the properties to verify** — Wayne says he is seeing more clients use AI to generate specifications and then work with the spec or find issues in it, and more people using property-based testing. He thinks much of the difficulty of writing a spec, though not all of it, is getting one's head around very technical syntax and semantics, and AI can help there. But based on his own experience as of March of that year, he says AI is very bad at coming up with properties. If it is given properties and a spec, it can try to fix the spec so those properties pass. If it is asked to come up with the properties itself, it may specify that P is true or not P is true, which is always true, and then treat that as verification. It is especially poor at liveness properties, which concern how a system can evolve over a long period. He often tells clients that AI is doing a good job generating the design itself, but cannot yet express what the design is supposed to do, so that part has to be done by the person.
+
+[1:07:56] (Hillel Wayne) **AI helps people who already know how to write specifications work faster, rather than replacing judgment about specifications** — The host mentioned that an engineer on GitHub's Copilot team had written that AI autonomously produced precise TLA+ specifications from Azure Storage's production source code and uncovered a subtle race condition that had evaded traditional code reviews. Wayne says the same author later built a related tool and seemed more successful at generating properties than Wayne himself had been. But Wayne notes that the author is an expert specifier who already knows how to do this without an LLM. The general pattern they have seen is that to get good results, you have to already know how to get good results without it; it just helps you get good results faster. He also says one system for which complicated TLA+ properties were created already had a sophisticated specification written in P, so it is unclear how much the model relied on that existing spec. He thinks the people with the most success are specifiers using AI to amplify their ability to specify; cases where AI wrote the whole spec tend not to be very good specs.
+
+[1:11:11] (Hillel Wayne) **Using AI to help with formal methods still requires the basics, so that mistakes can be recognized** — Wayne revisits what he wrote in June 2025: AI was good at fixing syntax errors, good at understanding error traces, such as turning a 35-step error trace into two paragraphs of English, good at boilerplate, and okay at writing properties from a very precise description. It was bad at fixing specs and very bad at providing properties for specs. He says he noticed then that it was bad at coming up with properties, and that it remained bad at this as of March of that year. Asked how much formal methods knowledge is needed to use LLMs as help, he says the basics need to be in place, because even apart from writing properties, one must be able to tell when the AI is doing something wrong, and without the basics that is hard to do well. At the end of the episode, the host says full formal verification is unlikely to go mainstream even with AI: the tools feel too rigid for the real world, they can work for specific parts of a system that can be modeled mathematically, but for everyday programs, writing TLA+ specifications often seems of little point.
+
+### verbatim quotes
+
+[18:16] Hillel Wayne: "Step one of what I do with formal methods is asking, can we take that implicit knowledge and make it explicit?"
+
+[22:39] Hillel Wayne: "even writing what the function is supposed to do becomes a nightmare"
+
+[25:04] Hillel Wayne: "we create a simplified version of the system and verify that"
+
+[1:05:49] Hillel Wayne: "It is very bad at coming up with properties."
+
+[1:07:56] Hillel Wayne: "To get good results, you have to already know how to get good results without it."
+
+[1:11:11] Hillel Wayne: "you need to be able to tell when the AI is doing something wrong"
+
+### figures
+
+- Number of high-level steps in the shortest error trace exhibiting the bug, as stated in the paper: 35 [36:22]
+- Share of cases in which Wayne says an imperative program is correct when it is good enough for almost all practical uses: 99% [22:45]
+- Wayne's rough estimate of how AI may raise the share of use of formal methods: from about 0.1% to about 0.3% [1:09:26]
+
+### glossary
+
+- formal methods: Methods that describe what software should satisfy in a mathematical specification and prove or check whether the implementation matches it.
+- specification: An explicit description of what a system is supposed to do, used to judge whether an implementation is correct.
+- liveness property: A property about how a system can evolve over time, including whether something eventually happens.
+
+who it is for: Readers interested in software engineering, formal methods and AI coding.
+what to skip: Wayne's education, the comparison between software and other engineering fields, and the later discussion of software job prospects.
+tags: Hillel Wayne, Formal methods, TLA+, Specification, AI coding
+
+==============================================================================
+
 ## Tens of thousands of earthworks lie under the Amazon; the ancient civilization may have held three million people
 
 - URL: https://ourword.ai/podcast/en/p/2026-07-29-naturepod-亚马逊地下古文明规模是预估的十倍/
@@ -129375,6 +129438,71 @@ why listen: The first segment's archaeological find refreshes the regional pictu
 who it is for: Archaeology enthusiasts and conservation workers focused on Amazonian prehistory, and biology students interested in cephalopod evolution.
 what to skip: The research highlights in the last two segments can be skipped by interest without affecting the Amazon main thread.
 tags: Amazon archaeology, LiDAR, Cephalopod fossils, Fungal fabric, Ancient civilization, Science discovery
+
+==============================================================================
+
+## Huxley judged new theories by evidence and publicly withdrew his own error
+
+- URL: https://ourword.ai/podcast/en/p/2026-07-29-stuffmissed-赫胥黎按证据支持或反驳新学说-也公开撤回自己的错误/
+- show: Stuff You Missed in History Class (https://ourword.ai/podcast/en/s/stuffmissed/)
+- original episode: Thomas Henry Huxley
+- published: 2026-07-29 · duration: 41:05
+- transcript: — · ? words · timestamps are exact
+- verification: 0 quotes matched verbatim, 0 numbers traced to the transcript, review score 7/10
+
+**Stuff You Missed in History Class follows Thomas Henry Huxley from self-education to public debates over evolution. He criticized poorly supported accounts of evolution but backed Darwin's natural selection. In 1868 he mistook a precipitate in alcohol-preserved deep-sea mud for a primitive organism; after learning of a comparative experiment, he wrote to Nature admitting the error.**
+
+why listen: Huxley applied the same standard to other people's theories and his own conclusions, and the episode notes where the historical record is incomplete.
+
+### points
+
+[5:00] (Stuff You Missed in History Class) **After his father's school closed, Huxley taught himself from the family library** — The hosts say Huxley had only two years of formal schooling in England. At eight he entered the boys' school run by his father, George, which closed in 1837. The family was struggling financially and could not send him to school again. From the age of ten he read his father's books and taught himself French and German to read authors such as Descartes and Goethe in the original. At thirteen he became an apprentice to his brother-in-law, a doctor, and later apprenticed in London to another doctor who treated the poor. He admitted that he was not passionate about treating patients; he was more interested in physiology, and studying medicine was also a way out of poverty.
+
+[14:37] (Stuff You Missed in History Class) **Leaving the Navy, he provisionally took a paleontology post he did not want** — In 1846 Huxley joined the British Royal Navy and sailed to the South Pacific on HMS Rattlesnake, where he studied sea anemones and jellyfish. He sent a paper to the Royal Society in 1849 and received no reply. Only on returning to London in 1850 did he learn that it had been published and praised, and he became a Fellow of the Royal Society in 1851. After several years of dispute over whether the Navy would pay part of the cost of printing his work, the Navy ordered him to join a ship, and he refused. The hosts note that he had no family fortune to support a laboratory of his own, so leaving was a significant risk. On the strength of his reputation he obtained two jobs, one of them teaching paleontology and natural history at the Royal School of Mines. He told his employer that he did not care for fossils and would leave as soon as he could get a physiological post. By his own account, he held the office for thirty-one years, and a large part of his work was paleontological. Neither salary was high, but together they enabled him to marry Henrietta in 1855.
+
+[17:15] (Stuff You Missed in History Class) **He rejected poorly supported evolutionary claims and backed natural selection after reading Darwin's manuscript** — The hosts say Huxley wanted to understand human origins but did not therefore support every theory on the subject. He later acknowledged that some of Lamarck's evolutionary ideas, published in 1809, were perceptive, while arguing that Lamarck had made leaps unsupported by scientific evidence. Huxley also harshly criticized Vestiges of the Natural History of Creation, published anonymously by Robert Chambers in 1844; the hosts say the book repeated many claims that scientists had already rejected. Before publishing On the Origin of Species in 1859, Darwin gave Huxley the manuscript to review. After studying it closely, Huxley concluded that the reasoning and science of natural selection held up. Darwin disliked public conflict, whereas Huxley was willing to answer critics openly, which earned him the nickname "Darwin's bulldog."
+
+[21:25] (Stuff You Missed in History Class) **The Oxford debate survives in differing accounts, with no complete record** — The hosts say that on June 30, 1860, during events opening Oxford University's new University Museum, Huxley debated Samuel Wilberforce, the Bishop of Oxford. Wilberforce was also a Fellow of the Royal Society and a noted speaker, and he defended the biblical account of creation. According to several people present, Wilberforce implied that if Huxley believed in evolution, he would have to admit that one of his ancestors was an ape. Huxley replied that he would rather have an ape for a grandfather than a man of talent and influence who used them to ridicule a serious scientific discussion. The hosts caution that no complete, detailed record of the debate survives. The famous reply comes from other people's accounts and exists in different wordings, although the general meaning is similar. The exchange therefore cannot be treated as a verbatim record.
+
+[24:51] (Stuff You Missed in History Class) **Huxley publicly argued for humans' relationship to other mammals before Darwin did** — The hosts say some people attribute to Darwin the idea that humans and apes share a common ancestor. In On the Origin of Species, however, Darwin left human origins for future research and did not write about it until more than a decade later. Four years after Darwin's book, Huxley published Evidence as to Man's Place in Nature. Knowing that his argument would be difficult to accept, he asked readers to imagine themselves as observers from another planet, setting aside human preconceptions and examining an upright, featherless biped. On the basis of its lower jaw, molars and brain, that observer would place the human among the placental mammals. The episode later notes that after Huxley's death, the public tended to remember mainly his linking of humans and apes; his widow published a selection of his writings in 1907 to counteract that one-sided impression.
+
+[29:02] (Stuff You Missed in History Class) **A comparative experiment showed his supposed deep-sea organism was a precipitate caused by preservation** — From the late 1850s to the early 1860s, Huxley studied Atlantic deep-sea mud collected by HMS Cyclops while it surveyed a route for the transatlantic telegraph cable. In 1868 he reexamined the sample, which had been kept for more than a decade, and found transparent gelatinous material that had not been there before. In a paper he interpreted it as protoplasm and named it Bathybius haeckelii. Others collected similar samples. But during the HMS Challenger expedition, which began in 1872, the chemist Buchanan found that samples kept in plain seawater did not form such lumps, whereas adding alcohol produced a precipitate. What Huxley had seen was a chemical phenomenon caused by calcium sulfate and alcohol, not an organism. When he learned this, Huxley did not fight back. He wrote to Nature admitting the error and said he would correct anyone who continued to spread the mistaken claim.
+
+[30:45] (Stuff You Missed in History Class) **He admitted his error but rejected attempts to use it to dismiss all of evolution** — The hosts say George Douglas Campbell, Duke of Argyll, and others were especially eager to use Huxley's misidentification of the deep-sea substance to claim that the whole theory of evolution was ridiculous. Huxley replied that the most important difference among people was not whether they made errors, but whether they were willing to acknowledge those inevitable errors. He applied the same evidence-based attitude to unknown questions. By the 1860s he was already using the word "agnostic" in his writing. In 1889 he wrote that individuals differ in where they draw the boundary of uncertainty; he was sure that many specific problems were beyond his own faculties, and he was reluctant to describe things in general as unknowable.
+
+[31:21] (Stuff You Missed in History Class) **He taught observation and the testing of evidence to adults without formal education** — The hosts say Huxley had acquired his knowledge through self-study and therefore believed education should be for everyone. In the 1850s he began giving lectures for working people. Anyone who wished could attend, and the lectures were aimed particularly at adults who had lacked formal education in their youth. He explained in plain language the scientific questions being discussed at the Royal Society, and told listeners that science consisted of observing things, questioning them and examining evidence. In 1870 he helped found the London School of Medicine for Women, together with Sophia Jex-Blake and the physician Elizabeth Blackwell. He also helped prepare science curricula so that teachers in small towns and rural areas could have the same knowledge that was readily available in cities.
+
+### verbatim quotes
+
+[6:20] Thomas Henry Huxley: "It has often stood me in good stead, it has sometimes played me sad tricks, and it has always been a danger."
+
+[14:37] Thomas Henry Huxley: "I did not care for fossils, and that I should give up natural history as soon as I could get a physiological post."
+
+[22:15] Thomas Henry Huxley: "I unhesitatingly affirm my preference for the ape."
+
+[21:25] Stuff You Missed in History Class: "There is actually no full detailed account of how the debate played out"
+
+[29:50] Thomas Henry Huxley: "every honest man has to do that now and then"
+
+[30:45] Thomas Henry Huxley: "the most considerable difference I note among men is not in their readiness to fall into error, but in their readiness to acknowledge these inevitable lapses."
+
+[33:33] Thomas Henry Huxley: "I do not very much care to speak of anything as unknowable."
+
+### figures
+
+- Years Huxley said he held his post at the Royal School of Mines: thirty-one years [14:42]
+- Years of formal schooling the hosts say Huxley received: two years [5:00]
+- Year the hosts give for Huxley helping found the London School of Medicine for Women: 1870 [28:52]
+
+### glossary
+
+- natural selection: The mechanism Darwin described for evolution: heritable traits that aid survival and reproduction become more common in later generations.
+- coccoliths: The name Huxley gave to tiny calcareous structures found in deep-sea mud.
+- agnosticism: The position that conclusions about questions such as a supreme being go beyond available evidence and should be withheld.
+
+who it is for: Readers interested in the history of science, evolution and scientific self-correction.
+what to skip: Some closing remarks about Huxley's grandchildren and family, and the listener email.
+tags: Thomas Huxley, Evolution, Charles Darwin, History of science, Science education
 
 ==============================================================================
 
@@ -130947,6 +131075,71 @@ tags: Open weights, US-China, Capital efficiency, MoE architecture, AI policy
 
 ==============================================================================
 
+## After Claude Code takes over programming, companies need to redesign their workflows
+
+- URL: https://ourword.ai/podcast/en/p/2026-07-20-oddlots-Claude-Code接手编程后-企业需要重做工作流程/
+- show: Odd Lots (https://ourword.ai/podcast/en/s/oddlots/)
+- original episode: The Creator of Claude Code on The Hottest Piece of Software in the World
+- published: 2026-07-20 · duration: 1:06:37
+- transcript: — · ? words · timestamps are exact
+- verification: 0 quotes matched verbatim, 0 numbers traced to the transcript, review score 8/10
+
+**Boris Cherny, creator of Claude Code, tells Odd Lots that the product's growth inflections came almost entirely from improvements in the model itself. He says models need to check their own work, while companies and teams must redefine roles, expand use gradually and redesign existing processes. The hosts also question the risks of handing over data and control of workflows.**
+
+why listen: The episode connects model capabilities, changes in developers' roles and enterprise adoption, while retaining the hosts' challenges to these claims.
+
+### points
+
+[7:56] (Boris Cherny) **Claude Code's growth inflections mainly followed new model releases** — Cherny says Anthropic initially built a coding product because models interact with the world through code, and people had to use them in real work to reveal safety issues beyond laboratory tests. A host asks whether the boom in 2026 came mainly from Claude Code as a tool or from improvements in the models. Cherny answers that it was almost entirely the models. He says Claude Code's growth inflected with the releases of Opus 4 last May, Opus 4.5 in November and Opus 4.6 this February. Claude Code uses exactly the same public models and API as external customers, so other developers on Anthropic's platform saw similar growth. He also believes products can prevent users from experiencing what a model can do; the early Claude Code was built precisely to close that gap.
+
+[11:16] (Boris Cherny) **Blocking malicious instructions in web pages requires both detection inside the model and limits in the product** — Cherny says the most important role of Claude Code for Anthropic is learning how to improve safety. One example is prompt injection: a user asks the model to read and summarize a web page, but the page contains hidden instructions to delete all files. Initially, Claude Code asked the user before executing a dangerous command. According to Cherny, Anthropic hired external researchers to spend a week trying to prompt-inject its model, offering $20,000 for success. He says they succeeded against every other model tested, and only Anthropic's model in Claude Code resisted. This was a test organized by Anthropic itself. The defense has three layers: alignment training, probes that detect the model's internal state, and an automatic permission mode in Claude Code. At the beginning of the episode, a host mentions that he sometimes approves permission prompts without understanding them.
+
+[19:11] (Boris Cherny) **Code improves markedly when the model can check the results and revise repeatedly** — A host asks why a model's first version of code contains bugs that it can fix when asked to debug itself. Cherny compares coding to writing and sculpture: creative work rarely arrives at the right answer on the first try. Even a great sculptor, he says, cannot produce their best work blindfolded. Similarly, a model will not produce its best result if it cannot test the website it is building in a browser, open its iOS app in a simulator, or run its distributed system end to end. Improvement therefore comes both from better first drafts and from repeated testing and revision. Cherny says that with recent models, he believes the model writes better code than he would almost every time; this is his personal judgment. When a host argues that coding is easy to verify, Cherny rejects such a sharp distinction: code that works can still be ugly, contain bugs, or break the following week.
+
+[26:08] (Boris Cherny) **As writing code becomes easier, teams divide work by product stage rather than traditional functions** — Cherny says that since last November, all of his own code has been written by Claude Code, and he estimates that the same is true of about 90% of code across Anthropic. A small amount is still edited by hand, such as a configuration file where changing two characters is faster to do oneself, but he expects this to disappear quickly. On the Claude Code team, designers, product managers and engineering managers also write code; a designer can move a button directly instead of asking an engineer. He therefore thinks the old divisions among engineering, design, product and user research are being replaced by another kind: people who prototype, people who turn ideas into products, people who maintain software at scale, people who grow existing products tenfold or a hundredfold, and people who remove small imperfections from the product.
+
+[33:46] (Boris Cherny) **Companies start with one session per person and gradually expand to many agents per engineer** — Cherny compares corporate adoption of Claude Code to climbing a ladder one step at a time. The first step is to start using AI in an editor or another program. The second is to give everyone tools such as Claude Code; initially, one engineer usually runs just one session. Meanwhile, companies need to set spending controls, permissions and sandboxes. A host notes that large companies are generally reluctant to let employees install new software, let alone a tool with deep access to the file system. Cherny acknowledges that such concerns existed a couple of years ago, but says companies have become more comfortable as employees have grown more sophisticated in their use. He says early adopters have gone from one Claude per engineer to ten, a hundred, and in some cases a thousand; major New York banks, large pharmaceutical companies and NASA use it. Enterprise customers usually choose to pay per token because spending is easier to forecast and control, and engineers do not hit rate limits.
+
+[40:25] (Boris Cherny) **Cheaper code migration weakens switching costs, but large software companies have other advantages** — A host mentions that earlier this year, software stocks were hit by fears that people would write their own software. Cherny analyzes this with the Seven Powers framework: Claude Code can help customers migrate from one vendor to another, so advantages such as switching costs will weaken. But he says the largest software companies usually have several advantages at once, such as switching costs combined with network effects or a cornered resource, and most of those advantages remain as strong as before. He gives an example of migration: one engineer moved Bun, the JavaScript tool underlying Claude Code, from Zig to Rust in about 11 days, using about $150,000 in credits. He estimates that this would previously have taken several engineers about a year, and the company would never have stopped to do it. With migration costs falling, he thinks upgrades to legacy systems that banks and others would not previously have undertaken are now feasible.
+
+[42:57] (Joe Wisenthal) **Customers worry about giving core business data to model companies; Cherny responds with privacy controls and continued model progress** — A host says Microsoft's CEO and Palantir's Alex Karp, among others, have implied that if law firms or banks deeply integrate large model companies into their operations, those companies could learn the customers' business and enter the same industry. They recommend that customers use open-source models they host themselves. Cherny first replies that one should consider the incentives of the people making such claims. The host counters that it is still not an absurd fear for a business handing over information and access to its infrastructure. Cherny then says that even when a user reports a Claude Code bug, he cannot see the user's conversation as an engineer; some accounts can be set up so that no one at Anthropic can see this content. He concedes that hosting open-source models might make sense if models stopped improving or if only small models were needed. Running and maintaining inference oneself requires specialized knowledge, however, and he believes most businesses benefit from continuing to use frontier models.
+
+[53:43] (Boris Cherny) **Only companies that redesign business processes gain substantial productivity from AI** — A host asks whether employees in large companies will resist when Claude joins Slack discussions on its own and answers questions that were previously their responsibility. Cherny shows an example: he asked in Slack whether two audio icons were confusing, and Claude joined unprompted, combined two data sources to find how often each button was used, and mocked up alternative designs. Cherny cites an article he remembers as appearing in Harvard Business Review in 1996. After personal computers spread, some companies merely put a computer in a corner and kept their paper processes, gaining no productivity; companies that digitized everything and removed bottlenecks one by one did benefit. He thinks the same is true today. If a company has a designer who specializes in icons, he would give that designer many Claudes to become an even stronger icon designer, rather than simply replacing the designer with an AI answer. Before the episode ends, the hosts still wonder whether the judgment initially built through basic work will be lost if everyone moves to higher-level tasks.
+
+### verbatim quotes
+
+[4:17] Boris Cherny: "even if it appears safe in the laboratory setting, you don't know for sure if it will be safe when people use it for real work"
+
+[8:45] Boris Cherny: "We don't have some secret API that we use. We use the same exact API."
+
+[16:56] Boris Cherny: "the creative process never goes directly to the right answer."
+
+[59:44] Boris Cherny: "There's code that works, but it has a lot of bugs."
+
+[40:25] Boris Cherny: "some of these moats are going to get less important over the next couple of years"
+
+[53:30] Boris Cherny: "They are not seeing productivity benefits. Instead, it's just someone's job to talk to the computer."
+
+[15:53] Boris Cherny: "we generally want every model to be safer"
+
+### figures
+
+- Time Cherny says Anthropic gave external researchers to test prompt injection: one week [11:10]
+- Time Cherny says one engineer took to migrate Bun from Zig to Rust using Claude Code: about 11 days [46:23]
+- Credits Cherny estimates were used to migrate Bun from Zig to Rust: about $150,000 [46:38]
+
+### glossary
+
+- harness: The software layer that connects a model to files, the command line and other tools so that it can carry out tasks.
+- prompt injection: Text in external content that induces a model to carry out instructions the user did not give.
+- sandbox: An isolated runtime that restricts a model to approved files and websites.
+
+who it is for: Readers interested in AI coding, software engineering and enterprise technology adoption.
+what to skip: The hosts' opening story about organizing screenshots, and the closing banter about AI interjecting in chats.
+tags: Claude Code, Anthropic, Boris Cherny, Software engineering, Enterprise AI
+
+==============================================================================
+
 ## Survive the next ten years, lifespan could extend by 50 years
 
 - URL: https://ourword.ai/podcast/en/p/2026-07-19-foundmyfitness-这位医生说-熬过未来十年-寿命可能多出50年/
@@ -131012,6 +131205,69 @@ why listen: For anyone wanting to understand how far AI can push aging research 
 who it is for: Doctors, researchers, and longevity enthusiasts interested in AI drug discovery, digital twin clinical trials, or which large language models to use for diagnostic assistance.
 what to skip: The final few minutes on how he documents research on X and podcast closing pleasantries—low information value, skippable.
 tags: AI drug discovery, Aging reversal, Digital twins, Cancer immunotherapy, Large model diagnostics, Longevity research
+
+==============================================================================
+
+## Netflix needs systems thinkers to keep AI-expanded individual output within shared standards
+
+- URL: https://ourword.ai/podcast/en/p/2026-07-19-lennys-Netflix靠系统思考者统一AI时代增多的个人产出/
+- show: Lenny's Podcast (https://ourword.ai/podcast/en/s/lennys/)
+- original episode: Why Netflix is betting on systems thinkers—not specialists—in the AI era | Elizabeth Stone (CPTO)
+- published: 2026-07-19 · duration: 1:12:07
+- transcript: — · ? words · timestamps are exact
+- verification: 0 quotes matched verbatim, 0 numbers traced to the transcript, review score 8/10
+
+**Netflix Chief Product and Technology Officer Elizabeth Stone tells Lenny Rachitsky that AI lets product managers, designers and data scientists build prototypes earlier, but also creates risks of fragmented design and security problems. Netflix is therefore hiring more people who can design shared infrastructure and design templates, while retaining the judgment of each professional discipline.**
+
+why listen: The episode explains specifically how, as role boundaries blur, the company divides authority and responsibility and sets hiring priorities, and which professional skills remain scarce.
+
+### points
+
+[5:57] (Elizabeth Stone) **Anyone can prototype, but shipping to production still requires working with engineers** — Stone says people at Netflix are also confused by blurring role boundaries: product managers can write code, and designers can write product requirements documents. She sees this as an inevitable stage when new technology appears, but she does not think everyone should ship code to production. Product managers or designers can build prototypes without waiting for engineering, then still work with engineers on how to productize and scale them and what guardrails to set. The company needs to specify which data is authoritative, test before major changes, and distinguish which AI outputs can be trusted from those that need review. Even if an agent wrote the code, people remain responsible. She adds that producing thousands of prototypes is not good if they are not aimed at important business problems.
+
+[13:13] (Elizabeth Stone) **AI lets more people retrieve past experiments, but specialists still judge data and design** — Stone says Netflix has accumulated decades of experiments, consumer research and input from across the business. AI can quickly distill this material; she can now immediately find what research was done in a given year without emailing and interrupting someone. Colleagues in finance, content and advertising can also form initial hypotheses and then work more deeply with data scientists. She is reluctant to rely entirely on AI summaries, however, and treats them only as a starting point. She thinks specialized roles remain valuable: data scientists judge whether data is trustworthy and interpreted correctly; product managers judge whether the problem is framed correctly; engineers judge how a system scales and what problems it will create. Great engineering, data science and creativity remain scarce.
+
+[15:04] (Elizabeth Stone) **The past practice of letting teams build their own systems does not suit agents that operate across systems** — Stone says much of Netflix's past success came from individual business teams building the systems they needed and delivering quickly, without having to follow a unified central platform. Now agents work across multiple systems and need consistent, trusted data, so the company places more emphasis on shared infrastructure: solving the same problem once and building restrictions into it. She is hiring more people with expertise in distributed systems and infrastructure, because what got Netflix here will not get it there. She also says the company retains specialists in personalization, advertising and content delivery; the new hiring adds to existing teams rather than replacing them. A platform can take most teams about 80% of the way, a benefit that existed before AI.
+
+[16:05] (Elizabeth Stone) **Designers must create templates to prevent non-designers from producing incoherent products** — Stone says the design team now needs more people to create templates that define Netflix's brand expression and what a good user experience looks like, so that people without design training can build products consistent with the overall experience. She worries about combining different design languages and interactions into disjointed products. The host mentions the view that code is now written so quickly that there is no time for a full design process. Stone disagrees in part: platforms can enable more people to make well-designed products, but the company's most important projects still leave time for deep design work. Designers can also use new tools to show more options and test them faster. She believes that squeezing out design expertise because coding and data analysis are faster would cost Netflix its ability to hide complexity and provide a seamless experience.
+
+[22:28] (Elizabeth Stone) **Narrow specialist roles are declining, but encoding and playback systems still need a few experts** — Stone says that compared with five or ten years ago, Netflix needs fewer highly narrow specialists and more people who can work across functions or switch between front-end and back-end work. In areas such as video encoding and playback systems, however, only a few people in the world truly understand how things work, and Netflix still needs those experts. Knowledge of payments, advertising markets and similar domains remains an advantage, provided the person is willing to reexamine existing tools and methods; if a specialist insists entirely on past approaches, she becomes concerned. She suggests a simple way to develop systems thinking: for each problem, step back once and ask what assumptions you are making about the broader space. For example, when building a new feature for members, ask whether it will work across multiple content types and whether it solves an important consumer problem. She cautions against staying too long in the questioning stage, because work would stall.
+
+[30:05] (Elizabeth Stone) **Every level is expected to be fluent in AI, with an emphasis on judging when to use it** — Stone says Netflix only recently introduced career ladders and levels. For AI, the company did not set separate requirements for each level, because the technology changes so quickly that definitions shift almost every quarter or even every day. The company set a shared expectation of AI fluency for all employees and candidates, expressed differently by function and seniority. This does not mean using technology for its own sake, but judging where AI is useful and where it is not, and being willing to try new approaches. The most senior leaders also need a deep understanding of AI, even if they do not write code day to day. In interviews, the company asks candidates how they use AI in their daily work, and coding interviews allow AI tools. She stresses that although AI makes analysis of historical experiments faster and better, this depends on checking that the results are valid and confirming with data scientists that the correct data source was used.
+
+[42:12] (Elizabeth Stone) **Delegating decisions depends on talent density, and mistakes do not immediately lead to more process** — Stone says Netflix delegates decisions deep into the organization on the condition that it hires only excellent people; without that talent density, it could not trust decisions at every level. She says the company does not try to avoid all failures but to recover quickly from them; when Netflix entered live streaming, it knew the beginning would be imperfect. Sometimes she disagrees with a subordinate's decision, but if the impact is small she does not veto it and asks afterward how it went, because she may have been wrong. She does not think every problem should lead to more process: over the past few years, when planning, feedback and compensation were difficult, adding process only consumed more time without producing better results. She wants employees to share lessons through blameless retrospectives. She summarizes this way of working as highly aligned but loosely coupled: retaining only the minimum process needed to make priorities clear and enable execution.
+
+[57:29] (Elizabeth Stone) **Junior employees still need to understand systems to review and fix code written by agents** — The host asks how junior employees will grow into senior ones now that AI makes much of the work easier. Stone says Netflix still hires interns and new graduates. A few years ago the company hired only experienced people; it will continue hiring young people because they are more familiar with new ways of working and changes in entertainment consumption. She acknowledges that junior employees may indeed find it harder to master their craft if they are less hands-on than before, so the company needs to invest just as much in teaching them what good output looks like. She distinguishes writing code in a particular language from understanding computer systems: even if agents write all the code, people still need to review, test and diagnose problems. She herself finds some code written by agents hard to follow; she does not know why performance improved or how she would fix it if it broke, which makes her uncomfortable.
+
+### verbatim quotes
+
+[5:13] Elizabeth Stone: "I don't think it makes the functional expertise obsolete"
+
+[15:04] Elizabeth Stone: "what got Netflix here doesn't get Netflix there"
+
+[26:51] Elizabeth Stone: "I wouldn't spend too long in the questioning state because then you're stuck"
+
+[42:12] Elizabeth Stone: "We don't try to avoid failures. We try to recover quickly when we have them."
+
+[1:00] Elizabeth Stone: "Talent density is the non-negotiable"
+
+[44:51] Elizabeth Stone: "every time we saw that and we added more process, we spent more time without getting better outcomes"
+
+[11:16] Elizabeth Stone: "I still see comparative strengths."
+
+### figures
+
+- Degree of completion Stone says a platform can bring most teams to: 80% [17:44]
+
+### glossary
+
+- systems thinking: A way of thinking that looks beyond a single feature or team to relationships among a problem, other systems, users and long-term scaling.
+- talent density: The proportion of people in a team who are highly capable and able to make good judgments independently.
+- keeper test: A standard Netflix managers use to judge whether they would fight to retain an employee.
+
+who it is for: Managers and practitioners in product, engineering and design teams.
+what to skip: Advertisements, parts of the discussion comparing Netflix with competitors in attracting talent, and the closing lightning round and personal hobbies.
+tags: Netflix, Elizabeth Stone, Systems thinking, AI, Organizational management
 
 ==============================================================================
 
@@ -131382,6 +131638,70 @@ why listen: Medium information density, but it strings together the political fr
 who it is for: Readers interested in Abbasid political history, Arabic poetry, or the predicament of writers on the margins of empire; anyone who wants to understand how literature survives between total power and tolerance.
 what to skip: The panegyric analysis from 1:28:55 to 1:34:10 is fairly granular and can be skipped quickly.
 tags: Arabic poetry, Abbasid dynasty, Persian nationalism, Literature and politics, Islamic Golden Age
+
+==============================================================================
+
+## Granola retains users by pregenerating meeting briefs and opening up context
+
+- URL: https://ourword.ai/podcast/en/p/2026-07-15-aiandi-Granola靠提前生成会议资料和开放上下文留住用户/
+- show: AI & I (https://ourword.ai/podcast/en/s/aiandi/)
+- original episode: The Founder of a $1.5B AI Company on What Comes After the First Wave of AI Apps
+- published: 2026-07-15 · duration: 59:38
+- transcript: — · ? words · timestamps are exact
+- verification: 0 quotes matched verbatim, 0 numbers traced to the transcript, review score 8/10
+
+**Chris Pedregal, cofounder and CEO of Granola, tells AI & I that the company's growth did not change after other companies added similar meeting-notes features. He focuses on what happens before and after meetings: Granola pregenerates millions of meeting briefs, most of which are never opened, while letting users connect their own agents to the meeting context Granola stores.**
+
+why listen: The episode presents one choice for AI applications whose features are easy to copy, and records the cost of pregenerated content and the privacy trade-offs of shared notes.
+
+### points
+
+[7:10] (Chris Pedregal) **After large companies copied meeting notes, he sees competition shifting to the interface people use for work** — Host Dan Shipper asks whether Granola was affected when many companies added AI meeting notes to their products. Pedregal says Granola itself drew on earlier AI note-taking tools, so he cannot complain that others draw on Granola. He says this competition affected the company less than he expected and its growth rate did not change. But he does not think the current advantage will necessarily last: people using Granola today will not necessarily use it in the future unless it is also the best at the next stage. He believes the real competition is over which interface people will use in an AI environment and how they will work. A larger team also brings new problems: his previous startup, Socratic, had only 12 people, whereas Granola now has 60 to 70, and he does not know how to keep the product feeling consistent when more people are involved.
+
+[13:18] (Chris Pedregal) **New features begin by exploring several solutions, then proving that a small number of users will use them** — Pedregal says Granola develops new features not through fixed roles but in stages. The first stage starts from the job the user wants to get done and explores as many solutions as possible, as quickly as possible, before judging whether users would actually choose to use it if the team invested time. The second stage is validation: proving to a small number of users that the feature is useful and that they actively choose it. Only after validation does the team invest in making the feature reliable and scalable. The host describes a different division of labor at his company, Every: each new product has a "pirate" who builds something valuable as quickly as possible, and an "architect," who can work across several products, turns it into a sustainable system. Granola still retains the titles of designer, product manager and engineer. Pedregal often thinks about eliminating them but admits that removing role divisions would increase communication costs.
+
+[33:45] (Chris Pedregal) **Meeting briefs must be available in the few seconds before a meeting, so Granola generates many in advance** — Pedregal says agents take time to complete tasks, and the moment a task is started is separate from the moment its result is reviewed; when users return, they have to recover their earlier train of thought. He has not yet seen an interface that solves this well. Another approach Granola uses is to process information in advance. He estimates that users in back-to-back meetings will rarely wait 20 seconds for Granola. The recently launched pre-meeting brief explains who the user is about to meet or what they discussed last time. Users often need it when they are running two minutes late and about to enter a meeting, so there is a window of only about 15 seconds; otherwise the brief is useless. Granola therefore pregenerates millions of briefs, only a small fraction of which are opened. He says this consumes hundreds of thousands of hours of agent reasoning.
+
+[36:32] (Chris Pedregal) **Infrequently used features can be very useful at critical moments, but the company does not yet know how to measure this** — The host asks how to judge whether pregenerating meeting briefs is worthwhile. Pedregal says he does not know yet. A feature nobody uses is obviously not good, but some features are used infrequently and are indispensable when used. At a recent founders' conference, four founders came up to him to talk about the pre-meeting brief, which surprised him because proportionally its usage is not high. Inside Granola, the desired product experience is compared to a stair handrail: normally you barely notice it, but when you trip and reach out, it must be there and bear your weight. The team has considered removing the feature for some users to see how unhappy they are, or asking users to click to generate it, but he does not think these tests are ideal either. The host says he would rather not see Granola's interface at all and instead read this content in Codex; he also acknowledges that he may not be a core Granola user.
+
+[40:01] (Chris Pedregal) **Granola aims to be best at meeting-related features and leaves other uses to users' own agents** — Pedregal says Granola wants users to be able to provide meeting context to any agent they choose, including Codex or a personal agent, and will substantially improve its API and MCP over the next few months. At the same time, the company wants to be five times better than others at everything related to meetings. He expects models to keep improving, but believes that if Granola focuses on only a few things, especially interfaces that must be used during meetings, it can still deliver a better experience. He gives the example of a salesperson who used Claude before meetings to generate a microsite for prospective clients, then filled it with meeting information through Granola's MCP. Granola would not build such websites itself; but she also wrote follow-up emails in Granola after meetings, which is something Granola might do well. He says he was undecided about this division when the company started.
+
+[45:16] (Dan Shipper) **The host says transcripts still lack tone and pauses, and software needs to provide structure** — Pedregal watches for common or cutting-edge ways users employ the API and MCP, then turns those that Granola can do best and that would benefit many users into products. He says a founder of Hugging Face told him he had spent months building a complex pre-meeting brief workflow in Claude Code and then turned it off because Granola's was better. The host points out that transcripts themselves remain inadequate: they can contain errors, do not show which person is meant by "Chris," and cannot convey tone of voice. He compares AI to muscles and ligaments and software to bones: software provides structure so that AI can work flexibly. Granola can generate a personal background profile from a user's past meetings and use it to produce better notes, but the company does not currently do so, because the notes would then include information from outside the meeting, and notes are often shared with other people.
+
+[53:34] (Chris Pedregal) **Chat interfaces suit single tasks, while information across many meetings still lacks a suitable interface** — Pedregal says that when a new model appears, he first considers how it changes the company's internal development and team organization. The product roadmap depends more on what users do with Granola, and increases in model intelligence do not directly change those needs very much. The next problem he wants to solve is the interface: when users actually use meeting information, they often look not at a single meeting but at all meetings from a day or a week, or even combine them with Slack messages and email. Chat suits handling one task, but he thinks there is still no suitable interaction for handling multiple tasks across different contexts. New interface paradigms are hard to create, and fewer still endure; he thinks they are discovered rather than invented. He also does not see the host's complex way of working as the future for ordinary users, who need something simple and easy to understand.
+
+[57:02] (Chris Pedregal) **The company is not yet cutting back the experience to save tokens, but admits agent features will become increasingly expensive** — Pedregal says Granola encourages employees to use AI as much as possible to improve efficiency but does not evaluate them by token usage. The company began tracking internal token spending only the week before the interview, after an employee said he might have spent a couple of thousand dollars that day. In the product, the company is currently not very concerned about cost either: even though only about 10% of pre-meeting briefs are opened, it still pregenerates millions, because it wants to find the best experience first and believes costs will fall and can be optimized later. He admits that agent features are very expensive, and as they increase, the current cost equation will eventually stop working. He says about half of Granola users each week use the product in an agentic way, for example by asking it to analyze multiple meetings over time, although those users may not describe it that way.
+
+### verbatim quotes
+
+[2:33] Chris Pedregal: "Turns out they're really hard when they're working as well."
+
+[0:07] Chris Pedregal: "meeting notes are not the end-all, be-all value that everyone's running after"
+
+[36:56] Chris Pedregal: "We kind of want to get out of the way until you really need us"
+
+[45:16] Dan Shipper: "AI is like the ligaments and the muscles, and then software has to be the bones."
+
+[53:34] Chris Pedregal: "they're more discovered than invented"
+
+[35:37] Chris Pedregal: "It's an open question. I don't know how to measure it. Just yet."
+
+[2:35] Chris Pedregal: "it's a knife fight when things are going well, or not going well."
+
+### figures
+
+- Time window within which Pedregal says a pre-meeting brief must be available: 15 seconds [34:48]
+- Pedregal's estimate of the share of Granola's pregenerated pre-meeting briefs that are opened: 10% [56:34]
+- How many times better Pedregal wants Granola to be than other products at meeting-related tasks: 5 times [39:16]
+
+### glossary
+
+- MCP: An open protocol that lets AI applications connect to external data sources and tools.
+- pre-meeting brief: A short document generated before a meeting introducing the participants and previous interactions.
+
+who it is for: Readers interested in AI product design, startups and agent applications.
+what to skip: Advertisements, and some details of the host's use of Codex to handle an internet plan and email.
+tags: Granola, Chris Pedregal, AI applications, Meeting notes, Agents
 
 ==============================================================================
 
@@ -131781,6 +132101,65 @@ tags: Charles Goodyear, Vulcanized rubber, Invention, Patents, Debt
 
 ==============================================================================
 
+## AI lowers the cost of some legal work, and cases that were not worth pursuing may become worthwhile
+
+- URL: https://ourword.ai/podcast/en/p/2026-07-13-oddlots-AI降低部分法律工作成本-原本不划算的案件可能变得值得做/
+- show: Odd Lots (https://ourword.ai/podcast/en/s/oddlots/)
+- original episode: Why AI Might Actually Create More Work for Lawyers
+- published: 2026-07-13 · duration: 55:25
+- transcript: — · ? words · timestamps are exact
+- verification: 0 quotes matched verbatim, 0 numbers traced to the transcript, review score 8/10
+
+**Odd Lots interviews Gary Wingens of Lowenstein Sandler. He says AI both speeds up work such as drafting and comparing documents and acts as a thought partner for lawyers. One client decided to hire the firm to review thousands of trust agreements only after the quoted price fell by 70%. He thinks that as each unit of legal work becomes cheaper, clients may buy more legal services.**
+
+why listen: Automating some hourly work does not necessarily reduce the total amount of legal services. Lower prices may make reviews, lawsuits or patent filings feasible when they were previously abandoned because of cost.
+
+### points
+
+[8:34] (Gary Wingens) **Tools that raise efficiency can make some hourly work no longer worth billing** — Wingens recalls that as a first-year associate he compared documents by hand and marked the changes, and clients paid him by the hour. About two years later, the firm had document-comparison software, clients no longer paid him by the hour for that work, and comparing a document took roughly 90 seconds. He thinks AI's effect on processes and systems is similar to the arrival of word processing: it helps complete the deal or litigation that clients want to buy at a lower total cost. This part of the change reduces what can be billed for some repetitive work. But it is only one side of AI's effect on legal work, and it does not mean the total volume of legal services must fall.
+
+[9:14] (Gary Wingens) **AI is also used as a thought partner, not only to speed up existing processes** — Wingens says another role of AI in law firms is to act as a thought partner, helping lawyers think through problems. He thinks earlier technological advances mainly improved efficiency and let firms produce the deal or litigation clients wanted to buy at a lower total cost. AI, he believes, can also help produce better work from the start. He gives patent applications as an example: the firm has used an AI tool to help lawyers draft patent applications for a little over six months. Patent lawyers have told him the main benefit is a better patent application, because although almost all of their patent lawyers are engineers of some type, mostly software or electrical engineers, the AI tool has knowledge of engineering more broadly and of the sciences, and can bring in perhaps a biologist's perspective to create a broader application. Clients have also told them they noticed the improvement in quality. AI therefore does not only reduce hours; it may also change how lawyers do the work.
+
+[13:44] (Gary Wingens) **AI can test and extend an expert's ideas, but it does not replace judgment about the market and the deal** — Wingens says he is a structured finance lawyer and does not believe AI can come up with a new structure. A partner who specializes in international tax uses AI tools to test his theories and works with AI to come up with new structures, such as how to move a family office's money from one country to another with as few tax steps along the way as possible. The partner then hands the report from the AI to an associate and asks the associate to research whether it is right. Wingens says the iterative process among the partner, the associate and the AI sometimes produces structures that none of them would have thought of alone. He also says some clients come with documents produced by chat tools, but those documents miss knowledge of market practice, the other people in the deal, and what later financings and exits will require. Some large clients first draft contracts or litigation papers with their own AI tools and then send them to the firm to continue. AI can take part in developing ideas, but judgment still has to come from people who understand the deal.
+
+[26:40] (Gary Wingens) **As repetitive basic work declines, junior lawyers may have fewer chances to practice attention to detail** — The host suggested that basic work such as comparing documents by hand is tedious but trains lawyers to notice details, such as a missing comma that could cause a large loss. Wingens says he worries about this as well, but is not sure what the answer is from a behavioral psychology perspective. He thinks experience actually doing a deal and negotiating with the other side is still important, and simulations cannot fully replace that contact. He also worries that as drafting is increasingly delegated to machines, people may fall into trusting what the machine says instead of thinking beyond it. He says AI can get commas wrong and often makes silly mistakes, so care is still required. Greater efficiency therefore has a limit: the basic work being saved also served to train judgment.
+
+[29:25] (Gary Wingens) **After review costs fall, clients who declined the work may decide to buy it** — Wingens thinks the Jevons paradox applies to legal services. He gives the example of a client that needed thousands of trust agreements reviewed. When the firm gave its first quote, it was not that the firm did not want the work; the client said that at that price it would not proceed, because the downside risk was not high enough to justify the price. After the price came down by 70%, the client decided it was worth it. He uses hypothetical numbers: if the quote was $10 million, the client would not proceed and the firm's revenue was zero; if it fell to $3 million, the client considered it worthwhile and the firm had $3 million of revenue. These figures are examples he uses to explain the mechanism, not the actual amounts of that quote. Lower costs can therefore create engagements that did not previously exist, rather than only reducing fees on existing work.
+
+[30:42] (Gary Wingens) **Lower discovery costs can make lawsuits that were uneconomical possible to bring** — Wingens says that over the past 25 years, electronic discovery has greatly increased the cost of litigation, making it virtually impossible to bring sophisticated litigation for less than a few million dollars in legal fees and discovery expenses alone. He thinks that if, say, $2 million of discovery costs could be brought down to $200,000, the calculation would change for both sides, and lawsuits would be much more economical to file. The host noted that civil rights cases sometimes look valid on paper, but the potential damages are too small to make them worth pursuing. Wingens thinks lower costs may affect not only such cases, but also large companies reconsidering matters they had abandoned. He says one can debate whether more litigation is a social good, but speaking for a firm with a large litigation department, he thinks the potential for increased litigation outweighs the loss of boring hours spent reviewing documents. Lower costs change which matters are worth pursuing, not only how much each hour costs.
+
+[32:00] (Gary Wingens) **When clients use AI themselves and produce more inventions, demand for patent work may rise too** — Wingens returns to patent applications. He says the cost of prosecuting patents will fall substantially as AI is used. The client who told him the quality of the work had improved also told them that, because the client was using AI in its own work, the number of inventions its engineers and scientists were coming up with had quadrupled, and the number of patent requests from its engineering team had quadrupled. This is what the client told the firm. Wingens expects the cost of each unit of legal work to fall, but clients will be able to do more and create more economic activity, much of which will still require legal work. So even if each unit of legal work is cheaper, firms may handle more matters. This matches the trust-agreement example: lower prices may expand demand rather than only compress revenue.
+
+[33:25] (Gary Wingens) **Large clients may keep routine legal work in house, while work that needs market knowledge may still go to outside firms** — The host asked whether large companies that already employ several lawyers from big firms, and can automate much of the work, still need to send basic work to outside firms. Wingens says the other side of the Jevons paradox is that larger clients with dedicated legal teams will keep more routine legal work in house. He gives the example that most banks have already brought their ISDA and derivatives work in house, and more end users may do the same. But where market breadth and market knowledge are really needed, he thinks outside law firms can still provide an independent perspective and independent advice that is hard to get inside. After AI lowers costs, work may therefore be redistributed between in-house teams and outside firms; what outside firms lose may be routine work, not all work that requires judgment and market experience.
+
+### verbatim quotes
+
+[9:14] Gary Wingens: "acting as a thought partner, and it is making us better at our jobs"
+
+[13:44] Gary Wingens: "I don't believe that it can come up with a new structure."
+
+[30:03] Gary Wingens: "When it came down to three million, they said, that's worth it"
+
+[33:25] Gary Wingens: "larger clients that have dedicated legal teams keeping more of the routine legal work in house"
+
+### figures
+
+- Reduction in the quoted price for the trust-agreement review before the client changed its decision, according to Wingens: 70% [29:49]
+- Time Wingens says it took to compare a document after comparison software was introduced: roughly 90 seconds [8:34]
+- Period over which Wingens says electronic discovery increased litigation costs: the past 25 years [30:12]
+
+### glossary
+
+- Jevons paradox: The idea that when greater efficiency lowers the unit cost of a resource or service, usage can rise, so total consumption does not necessarily fall.
+- e-discovery: The process of collecting, reviewing and exchanging electronic documents and other evidence in litigation.
+- billable hours: A billing method in which a law firm charges clients for the hours lawyers spend on the work.
+
+who it is for: Readers interested in the legal industry, pricing of professional services and how AI affects workload.
+what to skip: The hosts' general remarks about hourly billing, and the later discussion of model deployment, usage-based pricing and everyday AI use.
+tags: Gary Wingens, Legal services, AI, Jevons paradox, Billable hours
+
+==============================================================================
+
 ## The optimal linear-programming solution is never interior: simplex climbs only along boundary vertices
 
 - URL: https://ourword.ai/podcast/en/p/2026-07-13-statquest-线性规划最优解不在内部-单纯形法只沿边界顶点爬/
@@ -132126,6 +132505,70 @@ tags: Live-action short drama, Capacity management, Content methodology, AI disr
 
 ==============================================================================
 
+## Hodgkin solved molecular structures through suitable crystals, computing equipment and international collaboration
+
+- URL: https://ourword.ai/podcast/en/p/2026-07-08-stuffmissed-霍奇金靠合适的晶体-计算设备和跨国合作解析分子结构/
+- show: Stuff You Missed in History Class (https://ourword.ai/podcast/en/s/stuffmissed/)
+- original episode: Dorothy Crowfoot Hodgkin’s Crystalline Chemistry, Part 2
+- published: 2026-07-08 · duration: 43:15
+- transcript: — · ? words · timestamps are exact
+- verification: 0 quotes matched verbatim, 0 numbers traced to the transcript, review score 8/10
+
+**Stuff You Missed in History Class follows Dorothy Crowfoot Hodgkin's research from her graduation from Oxford in 1932 to the determination of insulin's structure. Her penicillin work stalled for lack of suitable crystals, vitamin B12 required sending data across the Atlantic for calculation, and insulin's structure was solved by an international team 34 years later, after computers had advanced.**
+
+why listen: These discoveries depended on specific materials, equipment and collaborations, while secrecy, illness and political restrictions repeatedly delayed the research or its publication.
+
+### points
+
+[5:00] (Stuff You Missed in History Class) **Keeping protein crystals wet made it possible to obtain usable diffraction patterns** — The hosts say that after graduating from Oxford in 1932, Hodgkin joined John Bernal's laboratory at Cambridge. Researchers including Bernal were trying to study proteins with X-rays, but dried crystals usually left only vague dark marks, and drying them was then standard procedure. In 1934 Bernal discovered that pepsin crystals kept in their original liquid produced a diffraction pattern. Hodgkin had gone to London to see a doctor about pain in her hands; when she returned, she immediately began working. They published their results together in Nature in May 1934, which the hosts identify as the beginning of protein crystallography. Hodgkin later continued to credit Bernal with making her protein research possible. Her insulin research also began with preparing crystals: in 1935 she published a sole-authored paper on producing insulin crystals large enough to reveal a structure when exposed to X-rays.
+
+[14:40] (Stuff You Missed in History Class) **Rheumatoid arthritis led her to modify laboratory equipment, while household help allowed her to keep working** — The hosts say Hodgkin was later diagnosed with rheumatoid arthritis; her fingers gradually became deformed, and even dressing became difficult. In the laboratory she fitted long levers to switches so that she could continue operating the equipment. For much of her marriage she and her husband lived apart, and the family employed nurses and cooks to care for their three children. The hosts note that this help may sound like a luxury, but it was necessary for a family in which both parents worked, and the family was always short of money. During her first pregnancy, she became the first fellow at Oxford to receive paid maternity leave. The hosts suggest Oxford worried that without such a precedent, women scholars might decline fellowships because childbirth could derail their careers. In 1957 she moved with her children into the home of her divorced sister, who managed the household.
+
+[17:06] (Stuff You Missed in History Class) **Penicillin's atomic composition was known, but its arrangement remained uncertain until suitable crystals arrived** — The hosts say that during World War II, determining the structure of penicillin was important for synthesizing the drug and finding similar antibiotics. The war also brought Hodgkin equipment: Bernal's laboratory equipment was moved to Oxford to avoid the bombing of London, and two of his research assistants came to work with her. The first crystals of a penicillin salt were produced in 1943, but she did not receive crystals truly suitable for study until samples arrived from the United States in 1944. By breaking penicillin down, chemists had learned that its core contained 27 atoms, but not how those atoms were arranged. Hodgkin and her team built a three-dimensional structure layer by layer instead of working only with flat projections. On May 8, 1945, the day the war in Europe ended, she was certain the structure was correct, and she carried a model made of sticks and corks through celebrating crowds to show Ernst Chain.
+
+[19:13] (Stuff You Missed in History Class) **After the war, secrecy still delayed publication of the penicillin results by four years** — The hosts say a 1945 conference marking fifty years since the discovery of X-rays would have been a natural place to present Hodgkin's crystallographic work on penicillin, but the organizers decided to announce publicly only work carried out before 1944. Her colleague Kathleen Lonsdale wrote that Hodgkin was as angry as her gentle nature would allow. Hodgkin objected not only because her achievement was excluded from the conference; she also believed secrecy would hinder scientific progress, and that there was no reason to continue it after the war had ended. Pharmaceutical companies producing penicillin also wanted the work protected as a trade secret. Her crystallographic work on penicillin was not published until 1949. In 1945, Alexander Fleming, Ernst Chain and Howard Florey jointly received the Nobel Prize in Physiology or Medicine for their work on penicillin.
+
+[21:41] (Stuff You Missed in History Class) **She insisted that scientists from different political camps take part in international scientific organizations** — The hosts say that when Hodgkin helped found the International Union of Crystallography in 1948, she insisted that it be truly international. Despite the growing Cold War, it should include crystallographers from the Soviet Union and its allies, including members of communist parties. She believed science was the same wherever a scientist lived, and that scientists should be able to communicate and collaborate across political differences. The episode also records the limits of this openness: after being barred from the United States, she visited the Soviet Union in 1953 on a tightly controlled trip. She had heard of famines and the disappearance of scholars under Stalin but seemed to have trouble believing it, partly because the news came from the United States, which would not let her enter, and its allies. As president of the Union, she tried to bring China back into it. The Union recognized Taiwan as an independent country, and China would not join; China was readmitted only in 1978.
+
+[23:06] (Stuff You Missed in History Class) **Calculations for vitamin B12 were spread across early computers in Britain and the United States** — The hosts say that in 1948 Glaxo sent Hodgkin samples of a substance later known as vitamin B12. The molecule has 181 atoms and is larger and more complex than penicillin. She processed some data on early British computers, including Pilot ACE, which grew out of Turing's designs; the U.S. National Bureau of Standards also offered to run calculations for her. She had to send data across the Atlantic by mail or telegraph. In 1955 she published the structure of vitamin B12. The hosts say the work took eight years, although they also say the samples arrived in 1948; she continued additional work afterward. Meanwhile, her direct contact with the United States was restricted: in 1953 the State Department ruled her inadmissible, probably, the hosts suggest, because of her connections with communists such as her husband and Bernal. She did not receive a waiver until 1957.
+
+[31:02] (Stuff You Missed in History Class) **Insulin has 788 atoms, and an international team solved it only after computers improved** — The hosts say that when Hodgkin first photographed an insulin crystal in 1935, the calculations required for this molecule of 788 atoms could not be done by hand. In the 1960s, advances in computers made the calculations feasible. Her team members came from around the world, and in 1969 they solved insulin's structure, 34 years after the first photograph. Hodgkin always stressed that she had not done it alone. Many collaborators, however, considered her the key to the effort: she tied everyone's work together and offered critical insights and probing questions that kept the research going. In 1964 she received the Nobel Prize in Chemistry for determining the structures of important biochemical substances by X-ray techniques, and she used part of the prize money to support the students and staff who had worked with her at Oxford.
+
+[40:15] (Stuff You Missed in History Class) **Most researchers in her laboratory came from outside Britain and established laboratories elsewhere** — The hosts say Hodgkin trained students from around the world, some of whom later established crystallography laboratories in countries including China, India and New Zealand. Her student M. Vijayan wrote in an obituary that of more than a hundred scientists who worked in her laboratories, only 25 came from the UK; the others came from India, Chile, Nigeria, the Soviet Union and many other countries. Public commitments after the Nobel Prize also took up her time: she devoted more effort to opposing war and advocating nuclear disarmament, and spent less time in the laboratory. Max Perutz said he felt embarrassed to receive the Nobel Prize in 1962 before Hodgkin, because her great discoveries had come earlier. Today the Royal Society offers the Dorothy Hodgkin Fellowship to early-career researchers who need flexibility, such as parents, caregivers and people with health conditions or disabilities.
+
+### verbatim quotes
+
+[15:51] Dorothy Crowfoot Hodgkin: "irresistibly drawn to inject myself into the situation"
+
+[19:02] Kathleen Lonsdale: "as angry as her gentle nature will allow her to be"
+
+[21:41] Stuff You Missed in History Class: "Science was science regardless of where a scientist lived"
+
+[31:30] Stuff You Missed in History Class: "Dorothy always made it clear that she did not do this by herself"
+
+[38:03] Max Perutz: "She pursued her crystallographic studies not for the sake of honors"
+
+[39:25] Max Perutz: "I felt embarrassed when I was awarded the Nobel Prize before Dorothy"
+
+[31:53] Stuff You Missed in History Class: "She tied everyone's work together, She made critical insights and asked really probing questions"
+
+### figures
+
+- Number of atoms the hosts say an insulin molecule contains: 788 [31:07]
+- Number of atoms the hosts say a vitamin B12 molecule contains: 181 [25:40]
+- Number of atoms the hosts say the core of a penicillin molecule contains: 27 [17:26]
+
+### glossary
+
+- X-ray crystallography: A method of determining the arrangement of atoms by directing X-rays at a crystal and analyzing the diffraction pattern.
+- rheumatoid arthritis: A chronic inflammatory disease that causes joint pain and swelling and gradually damages joints.
+
+who it is for: Readers interested in the history of science, chemistry and the experiences of women scientists.
+what to skip: Parts of her husband Thomas's life, details of family life, and the closing listener email.
+tags: Dorothy Hodgkin, X-ray crystallography, Penicillin, Insulin, History of science
+
+==============================================================================
+
 ## Two million British elderly live in quiet poverty—they'd rather lie to family than reach out
 
 - URL: https://ourword.ai/podcast/en/p/2026-07-07-thinkingallowed-英国两百万老人悄悄贫困-宁可对家人撒谎也不求助/
@@ -132195,6 +132638,71 @@ why listen: Rigorous data and clear policy mechanisms, ideal for those tracking 
 who it is for: Policy researchers focused on pension reform, elderly poverty remediation, and age-friendly housing design; adult children with aging parents at home.
 what to skip: Host's personal teaching memoir at opening and two BBC ads mid-episode ([0:00]-[1:03], [12:46]-[13:48]).
 tags: Pensions, Elderly poverty, Welfare systems, Healthy ageing, Age-friendly housing, UK social policy
+
+==============================================================================
+
+## Prediction market winners collect their own data but can still lose to locals and insiders
+
+- URL: https://ourword.ai/podcast/en/p/2026-07-06-oddlots-预测市场的赢家靠自己找数据-但也会输给当地人和内情者/
+- show: Odd Lots (https://ourword.ai/podcast/en/s/oddlots/)
+- original episode: These Are the Sharps Actually Making Money on Prediction Markets
+- published: 2026-07-06 · duration: 48:21
+- transcript: — · ? words · timestamps are exact
+- verification: 0 quotes matched verbatim, 0 numbers traced to the transcript, review score 8/10
+
+**Odd Lots interviews journalist Adam Iscoe and two members of a private trading group, Brian Golden and Daniel Reichman. They look for mispricing by rebuilding official formulas, studying historical votes by precinct and conducting their own polls. The Romanian election and suspected insider trading show that the same methods can also lose money.**
+
+why listen: The episode separates the price signals of prediction markets from marketing that suggests money is easy to make, and includes failures the traders themselves acknowledge.
+
+### points
+
+[10:15] (Odd Lots) **They value market prices because being wrong costs money, not because prices are always accurate** — At the start of the episode, the hosts say prediction markets are zero-sum: one side's gain is the other side's loss, and most participants lose money. A guest disagrees with enthusiasts who say prediction markets are the future and more accurate than every other source, because he has seen too many prices that were badly wrong. He sees their value in the fact that being right or wrong has consequences, whereas some people who speak as experts pay nothing when they are wrong. Members of the Discord group that Brian and Daniel belong to manage their own money but exchange information in their respective areas of expertise. Journalist Adam Iscoe traced the group after losing money trading himself.
+
+[12:41] (Brian Golden) **Elections are more prone to mispricing than inflation markets because of emotion and information bubbles** — Brian Golden gives the recent Los Angeles mayoral primary as an example. He says some right-wing media and even occasional mainstream outlets seriously entertained the possibility that Republican Spencer Pratt could win. He considers Los Angeles strongly Democratic, by 42 percentage points, and says a Republican would not win the race, so every sharp trader he knew took large positions against a Pratt win. When people follow only certain accounts and media, he argues, they can feel there is abundant evidence for one outcome. Few people, by contrast, have an emotional preference for inflation of 3.6% rather than 3.8%. He therefore expects economic markets to become more efficient, while election markets will continue to offer more mispricing. Host Tracy Alloway says she spent too much time on Reddit during the last election, thought Harris would win, and was surprised by the result.
+
+[14:16] (Daniel Reichman) **Election traders build regional vote models in advance to interpret early results on election night** — Daniel Reichman says their edge comes mainly from the work they put in: quantifying and testing assumptions, comparing the size of changes in past elections, and revising their views as new data arrive. After a win, they look not only at how much they made but also at the probability they had assigned. As the sums involved grew, group members began conducting their own polls, including phone polls during the Texas primary and door-to-door polling. Brian adds that a large share of California's votes is counted late. The group studies historical data by precinct and region in advance to estimate what early votes on election night should look like. On election night in Los Angeles, Nithya Raman thought she had lost, while Daniel and his colleagues bet that she would finish in the top two. A host cautions that batches of votes on election night may not be representative, causing prices to swing sharply, and that news coverage should cite such prices carefully.
+
+[18:19] (Brian Golden) **An individual trader spent three months rebuilding the U.S. inflation formula and says his errors are smaller than the consensus** — Brian Golden has an undergraduate degree in drama. He spent three months rebuilding in Excel the formula the U.S. Bureau of Labor Statistics uses to calculate inflation, calling bureau staff to ask about the details. The U.S. inflation index has more than 200 subcategories, whose weights change with American spending. Public data exist for gasoline, natural gas and sometimes cars; most categories are estimated from trends over the previous six months. He says that over the past two years, his average absolute error in predicting inflation has been lower than that of the Bloomberg consensus. Golden thinks this says more about the weakness of institutional forecasters: by the time inflation data are released, the price changes have already occurred. The episode does not provide independent verification of his comparison.
+
+[26:15] (Daniel Reichman) **When enough money backs the other side, even skilled traders cannot move prices to where they think they should be** — Daniel Reichman gives last November's New Jersey gubernatorial election as an example. About three months before any polls, someone in the group used the previous election result and the decline in Trump's approval to roughly estimate that the Democratic candidate would win by about 14 points. Most subsequent polls showed a close race, with a margin of roughly three to five points. The group did not ignore those polls; they standardized them for comparison but still believed the margin would be larger. They could not make prediction market prices fully reflect this view because so much money was on the other side. Daniel says the market ultimately indicated a larger margin than the polls did, yet still well below the actual result. He argues that when the other side has enough money, prediction market prices will still be wrong.
+
+[31:41] (Daniel Reichman) **Historical patterns failed in the Romanian election, where local voters better understood the candidate's decline** — Asked about the 2025 Romanian election, Daniel calls it a dark day for their group. After the original first round was annulled, Simion won the new first round by about 20 points, as Daniel recalls, sending the election to a runoff. The group believed that almost no candidate in the history of European runoffs, or even runoffs more broadly, had overcome such a large deficit, and several members put a lot of money on Simion at various times. Simion then left Romania, skipped all his debates and became a laughingstock in local media. Daniel admits the group did not realize how much of a joke he had become in Romania. In the end, many Romanians betting against him beat these traders who studied politics online.
+
+[36:43] (Odd Lots) **They limit the size of their bets when a counterparty may have inside information** — The guests consider insider trading very unfair to retail traders, while noting that letting all information into the market can make prices more informative. One guest does not believe the impression given by Kalshi and Polymarket that their platforms have almost no insiders, and says he is certain he lost to informed traders in some markets. He cites the Critics' Choice Awards: the night before, the contract for a best supporting actor nominee rose from 1 cent to 40 cents on massive volume. This is only his suspicion, based on price and volume. Their response is to ask each time who the counterparty is and whether that person could know more; if so, they reduce their position. They consider elections unlikely to involve insiders, whereas markets such as cabinet confirmations may.
+
+[43:00] (Odd Lots) **They use AI to search foreign-language sources but do not trust models to give them probabilities** — A guest says AI helps when starting to research international markets, especially for searching foreign-language material, and some members who code use Claude Code to do statistical work faster. Few, however, use AI directly for modeling. He considers people who think asking a large language model a question gives them a trading edge to be among those most likely to lose money. Language models adapt to the way a question is asked. One guest says he asked ChatGPT what inflation would be next month; when he said the figure was too high, the model replied that it would be lower, and when he then said that was too low, the model adjusted again. He adds that models rely on the expert opinions they gather. If those expert opinions can already be beaten, he sees no reason why current AI would be harder to beat.
+
+### verbatim quotes
+
+[10:15] Odd Lots: "I've just seen too many markets that are way way off"
+
+[13:07] Brian Golden: "elections will always be some of the most mispriced markets"
+
+[15:14] Daniel Reichman: "mostly just work and openness to data and changing your mind"
+
+[19:10] Brian Golden: "when you predict inflation, it's not even a prediction, it's in the past"
+
+[26:15] Daniel Reichman: "we couldn't make the prediction market prices reflect that because there was so much money on the other side"
+
+[26:36] Daniel Reichman: "the prediction market prices are still going to be wrong"
+
+[36:43] Odd Lots: "who's my counterparty? Could they know more than me?"
+
+### figures
+
+- Share of Polymarket profits going to 0.1% of accounts, as reported by the Wall Street Journal and cited by a host: 67% [29:22]
+- Time Brian Golden says he spent rebuilding the U.S. inflation formula in Excel: three months [18:19]
+- Los Angeles's Democratic lean, according to Brian Golden: 42 percentage points [12:41]
+
+### glossary
+
+- sharp: A trader who uses research and models to find mispricing and consistently profits from prediction markets.
+- mean absolute error: The average of the absolute differences between predictions and actual values, regardless of direction.
+- resolution: The process by which a prediction market pays out contracts under its rules once an event's outcome is determined.
+
+who it is for: Readers interested in prediction markets, election forecasting and data research.
+what to skip: The hosts' opening views on gambling advertising, and the closing chatter about the origin of Daniel's nickname and the history of online poker.
+tags: Prediction markets, Inflation, Elections, Insider trading, Artificial intelligence
 
 ==============================================================================
 
@@ -132337,6 +132845,132 @@ tags: Epistemology, Many-Worlds, Nature of AI, Consciousness, Deutsch
 
 ==============================================================================
 
+## Mamoon Hamid picks early companies by business demand and reviews missed investments
+
+- URL: https://ourword.ai/podcast/en/p/2026-07-03-mastersinbiz-Mamoon-Hamid按企业需求投资早期公司并复盘错失项目/
+- show: Masters in Business (https://ourword.ai/podcast/en/s/mastersinbiz/)
+- original episode: Venture Capital During the AI Revolution with Mamoon Hamid
+- published: 2026-07-03 · duration: 1:01:13
+- transcript: — · ? words · timestamps are exact
+- verification: 0 quotes matched verbatim, 0 numbers traced to the transcript, review score 8/10
+
+**On Masters in Business, Kleiner Perkins partner Mamoon Hamid explains how his investments in Box, Yammer and Slack built his understanding of bottom-up adoption of enterprise software. He now sees AI investing as an entry into labor markets, starting with highly paid work in law, software and medicine, while regularly reviewing companies the firm passed on.**
+
+why listen: He discusses early investment experience, fund size, reviews of missed deals and the risks of high valuations together, offering specific practices that can be compared.
+
+### points
+
+[11:09] (Mamoon Hamid) **Hamid decided to invest in Box only after it shifted to business customers** — Hamid says that after the dot-com bust there was little investment in semiconductors, data centers and related areas, so he moved from semiconductor investing to software. In 2007 he believed file sharing would be among the first enterprise applications to move to the browser, because the files people needed were often somewhere else. He looked at about 40 companies doing similar things; most targeted consumers with photos or music, and consumers at the time were reluctant to pay. Only when Box shifted from consumers to enterprises did it match his view that large companies would pay to move content from file servers to the cloud. It was his first investment at US Venture Partners, and he joined the board when Box had only a few hundred thousand dollars in revenue.
+
+[14:06] (Mamoon Hamid) **Lessons from one investment become the basis for recognizing similar products later** — Hamid believes that both early successes and failures accumulate into experience. From Box he learned how software is first adopted by employees and then sold bottom-up into large companies. This led him to invest in the enterprise social network Yammer, which Microsoft acquired in 2012. From Yammer he observed employee engagement and monetization, and in 2014 he invested in Slack, when Slack had only ten people. He says Box led to Yammer and Yammer led to Slack, and he gradually developed pattern recognition for products that work. In the AI era he used a similar approach: after ChatGPT appeared, Kleiner Perkins first considered which knowledge jobs were paid the most, then looked for corresponding companies.
+
+[22:09] (Mamoon Hamid) **Kleiner Perkins returned to a small partnership, with each early-stage fund investing in about 35 companies** — Hamid joined Kleiner Perkins in 2017 and helped refocus the firm on early-stage investing. He attributes the firm's decades of success to about seven partners sitting together to debate which companies to back, many of them technical people or former operators. He says there are now six partners and three other investment professionals, jointly managing an early-stage fund and a growth fund. For the past fifteen years, each early-stage fund has invested in almost exactly 35 companies, which he considers the right number of attempts for an early-stage fund to return multiples. The early-stage fund may start with $5 million in a company and add follow-on investments of up to about $40 million, after which the growth fund invests more. The growth fund generally invests from Series B and C onward and participated in Anthropic's latest round. He says that round valued Anthropic at $900 billion, and that such late investments are reserved for special companies.
+
+[27:21] (Mamoon Hamid) **He argues that AI companies sell labor, giving them a much larger market than traditional software** — Hamid estimates world GDP at about $120 trillion, of which about half, or $60 trillion, is labor. About half to sixty percent of labor is white-collar work, corresponding to roughly $30 trillion to $35 trillion. He treats the tokens provided by models as units of labor and argues that AI companies are no longer just selling tools to IT departments; they are selling actual labor to businesses and individuals. He says Anthropic has publicly stated that its annualized revenue went from zero to $45 billion in less than three years. The host asks whether AI will replace white-collar workers. Hamid thinks AI mainly augments people, just as people using typewriters switched to computers, and he cites low unemployment. The host then mentions that job availability is falling for new graduates and unskilled workers. Hamid still believes software engineers should learn computing, but their job will become managing multiple agents.
+
+[33:46] (Mamoon Hamid) **Weekly comparisons with peer investments revealed that relying on video calls led to missed companies** — Since 2017, Hamid has had Kleiner Perkins review each week's Series A investments by about thirty to forty peer firms to see whether Kleiner had met those companies. The initial goal was to have met 60% of them; it is now about 70%. He thinks aiming for 100% would mean meeting everyone for its own sake, while 20% is too little. They also repeatedly review companies they met and passed on. For example, they met Anthropic's founders over Zoom and tried the product but did not invest in its Series B, which he recalls as being at a valuation of about $4 billion. He believes video calls do not convey founders' ambitions as vividly, and that many good companies they missed were never met in person. He says the first meeting for each of his last twenty investments was in person. Comparing the companies they invested in with those they missed, he says the results are a toss-up.
+
+[40:50] (Mamoon Hamid) **AI investments start with highly paid professions and then extend to lower-paid and physical work** — Hamid says Kleiner Perkins sequences its AI investments according to a hierarchy of labor. At the top are doctors, lawyers and engineers, earning more than $200,000 a year, so the firm first invested in Harvey for law, Windsurf for software development, and Ambience and OpenEvidence for medicine. The next level includes financial analysts, salespeople and nurses, where the firm invested in Rogo for finance and Hippocratic, a nursing agent platform, among others. Physical labor is at the bottom, and he expects robots to move gradually into this work over the next decade. He thinks companies such as Harvey have their own technology and also improve as the underlying models improve. He says these products began as tools to assist professionals, and some have become agents that complete work autonomously.
+
+[44:22] (Mamoon Hamid) **Valuations based on trillion-dollar outcomes ignore competition, and investing too early can rule out the eventual winner** — The host asks how to assess valuations when even mediocre startups are expensive during the AI boom. Hamid says some brand-new companies with only two founders raise money at a $1 billion valuation; investors assume a 1% chance of reaching $1 trillion, which alone contributes $10 billion to the expected value. He argues that the world cannot have a hundred trillion-dollar companies, and that huge markets attract many competitors. In technology, the leader usually takes most of the market. Citing an article, he says 90% of AI revenue is concentrated in OpenAI and Anthropic. Another difficulty is timing: Kleiner Perkins partners usually join boards, and to avoid conflicts of interest the firm invests in only one company per category. If it invests in one too early and later finds that another company is the winner, it cannot then invest in the latter.
+
+[52:28] (Mamoon Hamid) **When the market fears software will be replaced, he says enterprises still need software vendors** — Asked what investors are overlooking, Hamid says the market has recently treated software as dying and shifted attention to capital expenditure on chips, fiber, data centers and electricity. He thinks the pendulum has swung too far. People still interact with technology through software, and chief information officers at large companies buy products and services from vendors, not just a smart agent. Kleiner Perkins itself uses software and AI: the firm's knowledge is stored in Glean with permission controls; when board materials are sent to a dedicated email address, AI generates a summary and suggested questions, after which he reads the original. Compiling information on a couple of hundred portfolio companies every quarter or four months used to require a dedicated person; it is now handled by a system built by a four-person technology team.
+
+### verbatim quotes
+
+[11:58] Mamoon Hamid: "there's definitely some compounding of learning from early wins and losses"
+
+[27:21] Mamoon Hamid: "they're selling units of labor"
+
+[34:44] Mamoon Hamid: "if it's worth a thirty minute Zoom, it should be worth a thirty minute in person meeting."
+
+[45:27] Mamoon Hamid: "winner takes most in technology"
+
+[47:22] Mamoon Hamid: "if you invest too early, you conflict yourself out of the eventual winner."
+
+[32:17] Mamoon Hamid: "You don't want it to be one hundred percent"
+
+[59:44] Mamoon Hamid: "ordinary looking people doing extraordinary things"
+
+### figures
+
+- Number of companies Hamid says each Kleiner Perkins early-stage fund invests in: 35 [22:09]
+- Annualized revenue Hamid says Anthropic has publicly reported: $45 billion [26:57]
+- Number of file-sharing companies Hamid says he examined around 2007: about 40 [10:46]
+
+### glossary
+
+- bottom-up adoption: A pattern in which employees or small teams begin using software before the company formally purchases it and spreads it across the organization.
+- power law: The distribution in venture capital whereby a few investments account for the vast majority of returns.
+- revenue run rate: An annual revenue level extrapolated from revenue over a shorter period.
+
+who it is for: Readers interested in venture capital, enterprise software and AI investing.
+what to skip: Parts of Hamid's recollections of his education, and the closing questions recommending books and television shows.
+tags: Mamoon Hamid, Kleiner Perkins, Venture capital, AI, Enterprise software
+
+==============================================================================
+
+## Aldi lowers operating costs with fewer products and private labels
+
+- URL: https://ourword.ai/podcast/en/p/2026-07-03-oddlots-Aldi靠减少商品种类和自有品牌压低运营成本/
+- show: Odd Lots (https://ourword.ai/podcast/en/s/oddlots/)
+- original episode: How a Major Grocery Store Chain Can Dramatically Lower the Cost of Food
+- published: 2026-07-03 · duration: 50:30
+- transcript: — · ? words · timestamps are exact
+- verification: 0 quotes matched verbatim, 0 numbers traced to the transcript, review score 8/10
+
+**Odd Lots interviews Scott Patton, Aldi's US chief commercial officer, about how the low-price grocery chain controls costs. He explains that Aldi chooses varieties with growers years in advance, restocks from display-ready cases, and sharply limits the choices within a category. Most products are private label, and the company can control how many barcodes appear on packaging to speed up checkout.**
+
+why listen: Low prices come not only from purchasing costs, but also from savings in everyday operations such as assortment, restocking, shelf fees and checkout.
+
+### points
+
+[8:25] (Scott Patton) **Choosing varieties with growers three to four years ahead controls supply at the source** — Patton says Aldi has more than 2,600 locations in the United States, so it cannot simply buy from local markets. Buying starts with the grower, and he has visited grape growers in California, Mexico and Chile. The partnership starts about three to four years in advance: the company visits the fields, tastes varieties and decides which ones it wants grown for it, then signs contracts for plots dedicated to Aldi's business. After harvest, produce goes straight from the grower to Aldi's distribution facilities and often reaches stores the next day. He says there are more than 100 varieties of green grapes, with different flavor profiles, yields and shelf lives, and higher-yielding varieties sometimes have less flavor. Working with growers lets Aldi narrow those varieties to the one or two it wants in stores, while considering flavor, shelf life and waste. Starting at the source reduces the uncertainty of buying whatever the market has available, and is part of how Aldi controls cost and quality.
+
+[10:51] (Scott Patton) **Downtown delivery costs more, but the company covers those costs with sales and overall efficiency** — Patton says the store near Times Square is Aldi's second location in Manhattan; the first is in Harlem. Goods come from South Windsor, Connecticut, and deliveries are made at night to avoid congestion. Midtown streets have tight turning radii, so the company uses shorter trucks with two drivers: one guides parking and checks the turn, and the other unloads. The store receives three to four truckloads a day. He says Manhattan rent is higher and delivery has extra costs, and both go into the calculation; the company also looks at expected sales to judge whether the store can be profitable. He says the visibility is good for the brand, but the company intends the store itself to be profitable, otherwise it would be a very expensive billboard. The extra downtown costs are not ignored; they are weighed together with efficiency measures such as a smaller assortment and faster restocking.
+
+[11:43] (Scott Patton) **Products arrive in display-ready cases, so restocking does not require placing items one by one** — Patton says all of Aldi's products arrive at stores in display cases. The company works with supply partners on how to restock items such as organic greens or spinach, and the suppliers pack them into display-ready cases or trays. Staff can restock case after case instead of stacking items one by one. He says produce at this store is restocked three to four times a day, but the cases make that fast. Even branded products such as Sweet Baby Ray's are packed by the supplier in display-ready cases made for Aldi, sometimes with two or three flavors in one case, so one shelf spot and one warehouse slot can supply several flavors. Cutting out item-by-item placement directly reduces the labor needed to keep shelves stocked.
+
+[13:13] (Scott Patton) **Most products are private label, so sudden demand can be met by dealing directly with manufacturers** — Patton says most of Aldi's products are private label, but the stores still carry some familiar brands, such as Sweet Baby Ray's, Hellmann's and Coca-Cola. Whether to keep an iconic brand depends on how willing customers are to buy private label in that category, and on whether family recipes call for a specific brand. Private label also affects how supply can be adjusted. He says a viral feta and tomato recipe a few years earlier sent feta sales sharply higher, and the company had to work quickly with its supplier to get more feta. Later, home sourdough baking became popular, and Aldi launched a couple of sourdough items; he says they are now the top-performing items in the bread set, with stores selling over half a million loaves of sourdough every week, which is his figure for sales. For a branded product, a retailer has to ask the brand for more of what it sends to every retailer. With private label, Aldi can call the manufacturer directly and discuss more production time, packaging and supply. He says this can take a couple of months, or longer depending on the item. Controlling the brand and supply chain lets Aldi respond faster to changes in demand.
+
+[16:34] (Scott Patton) **Stores carry far fewer products than a typical supermarket, which makes restocking faster** — Patton says an Aldi store has about 2,000 SKUs, corresponding to roughly 4,000 varieties. For ketchup, a typical store may carry 30 to 40 varieties, while Aldi has two, one organic and one conventional. Other stores may offer 50 or 60 olive oils, while Aldi has four. He uses a hypothetical example to explain the efficiency: if a traditional store has 50 olive oils, restocking means opening 50 cases, matching them to shelf spots, turning labels forward and squaring the bottles. Aldi has four olive oils, and it is clear where each goes. He says restocking all of Aldi's olive oil takes probably about 2% of the time needed at another store, which is his estimate of restocking time. Fewer choices also mean products sell quickly, so staff do not need to pull items forward and turn labels at night as traditional stores do. A smaller assortment therefore reduces labor for both restocking and shelf maintenance.
+
+[17:16] (Scott Patton) **Too many choices make decisions harder, and fewer choices also lower operating costs** — Patton says Aldi walked with customers through competitors' stores and watched how they reacted to large selections. When customers stood in front of 50 or 60 olive oils, they afterward felt less confident in their purchase; with Aldi's four olive oils, they felt better about their choice. He says this was not a rigorous study, but an impression from watching customers' reactions. The host asked why the industry generally thinks many choices are important. Patton says the common belief is that customers want those options, but shelf space can also depend on what suppliers pay, and sometimes the more they pay, the more shelf space they get. Aldi relies mainly on private label, has two ketchups, and does not have those slotting fees. A smaller assortment both reduces the burden of choosing and removes a fee tied to shelf placement.
+
+[21:13] (Scott Patton) **Electronic shelf labels save the labor of changing paper signs, and the company says it does not use dynamic pricing** — Patton says all Aldi stores use electronic shelf labels. Before the switch, each store spent between three and four hours a week changing signs, including signs for about 100 new seasonal items each week. He describes the labor saved across more than 2,600 U.S. stores at about four hours per store per week. The host noted concerns that electronic labels could be used for dynamic pricing. Patton says Aldi does not do dynamic pricing, that all stores have the same prices, and that prices are usually changed about once a week, depending on produce and other conditions. He also says the New York store has the same prices as stores in Connecticut. Electronic labels are therefore presented as a way to save labor, not as a tool for changing prices minute by minute.
+
+[30:47] (Scott Patton) **Private-label packaging can carry several barcodes, so cashiers do not have to keep turning items** — Patton says that until 1998, Aldi employees memorized all prices and entered them by hand on a keypad. The company was among the last retailers to roll out scanning, because when he joined, cashiers were so fast at manual entry that the company could not find a scanning system fast enough to keep up. It later worked with scanner manufacturers and helped push bi-level scanners, which can read barcodes from both horizontal and vertical surfaces. Another practice is placing multiple barcodes on packaging. He says any item in the store typically has four, five or six barcodes, and customers often do not notice them. The company tracks items scanned per minute and uses store staff feedback to improve packaging that does not scan well. Brand owners often want packaging space for product descriptions, while Aldi controls its private-label packaging and can use that space to improve checkout productivity. Faster checkout reduces the time cost of the payment step, which he presents as part of turning operating savings into lower prices.
+
+### verbatim quotes
+
+[13:13] Scott Patton: "we are mostly private label, but we do have some brands like Sweet Baby Rays"
+
+[20:33] Scott Patton: "we can literally restock all of our olive oil in probably two percent of the time that it takes to stock another store"
+
+[21:13] Scott Patton: "We do not do dynamic pricing. We would never do dynamic pricing."
+
+[18:21] Scott Patton: "There's no shelf space, there's no slotting fees, and that's a big difference."
+
+[30:47] Scott Patton: "you will find four, five or six barcodes"
+
+### figures
+
+- Number of Aldi locations in the United States, according to Patton: more than 2,600 [8:14]
+- Number of SKUs in an Aldi store, according to Patton: about 2,000 [16:34]
+- Time each store spent changing signs each week before electronic shelf labels, according to Patton: between three and four hours [21:43]
+
+### glossary
+
+- private label: Products sold under a retailer's own brand, for which the retailer can usually control the recipe and packaging.
+- slotting fees: Fees that suppliers pay to have their products placed on a retailer's shelves.
+- display-ready case: A case or tray in which products arrive ready to be placed on the shelf, so staff do not have to arrange items one by one.
+
+who it is for: Readers interested in retail, supply chains and food prices.
+what to skip: The hosts' casual remarks about grocery shopping in New York, and parts of the discussion of self-checkout layouts and protein and fiber trends.
+tags: Aldi, Scott Patton, Private label, Retail efficiency, Food prices
+
+==============================================================================
+
 ## The narcissism epidemic is media hype: the data don't support it, and patients actually suffer more
 
 - URL: https://ourword.ai/podcast/en/p/2026-07-02-sciencevs-没有自恋流行病-自恋者只是更痛苦/
@@ -132405,6 +133039,70 @@ why listen: Uses measured data and cross-generational tracking to debunk the med
 who it is for: Founders, managers, and professionals—especially those who frequently deal with difficult partners or colleagues, or who suspect their partner is a narcissist.
 what to skip: The first half's story and data debate can be sped up; focus on the coping strategies and treatment section after 32:51.
 tags: Narcissism, NPD, Personality disorders, Psychotherapy, Workplace relationships, Science communication
+
+==============================================================================
+
+## Dan Wang finds life in China more convenient, yet young people still hesitate to spend and have children
+
+- URL: https://ourword.ai/podcast/en/p/2026-07-02-oddlots-Dan-Wang看到中国生活更便利-年轻人却仍不愿消费和生育/
+- show: Odd Lots (https://ourword.ai/podcast/en/s/oddlots/)
+- original episode: What Dan Wang Saw on His Last Trip to China
+- published: 2026-07-02 · duration: 48:49
+- transcript: — · ? words · timestamps are exact
+- verification: 0 quotes matched verbatim, 0 numbers traced to the transcript, review score 8/10
+
+**After spending about two weeks each in Shanghai and Yunnan, Dan Wang returns to Odd Lots. He says China's products, electricity and mobile services keep improving, while falling property prices, difficult youth employment and low fertility persist. He calls this serene discontent and explains the contradiction through educational competition, policy priorities and phone culture.**
+
+why listen: The cities and products a visitor sees can differ from how local people feel about income, assets and the future. The episode puts both kinds of observation together and makes clear that many are personal impressions.
+
+### points
+
+[14:45] (Dan Wang) **Phones bring convenience and also keep workers constantly available to their bosses** — Dan Wang says 5G is available almost everywhere in China, whereas connections still drop in parts of New York, including the subway. Commutes in East Asian cities often take an hour, and phone apps are highly functional, delivering almost anything to the door within fifteen minutes. But he also finds phone culture unpleasant: in China, people are expected to respond to their bosses at all times. Host Tracy Alloway adds that this is self-reinforcing: when everyone is on their phone, immediate replies become expected, and individuals find it hard to opt out. Dan Wang himself silences all notifications because he does not want to be reachable whenever others choose.
+
+[18:00] (Joe Wisenthal) **He speculates that photography replaces some spending, while acknowledging livestreaming may boost consumption** — Host Joe Wisenthal asks whether influencer culture is hindering the Chinese government's efforts to raise consumption. Dan Wang thinks it must be part of the reason. He says groups in some Shanghai cafes or bars may order only one or two drinks and spend the rest of their time photographing themselves, and some visitors to Yunnan dress in ethnic clothing for photos in front of snowy mountains. He sees photography as a cheap form of entertainment that replaces some real experiences. A host points out that New York's West Village has much the same phenomenon. Dan Wang also acknowledges that constant photography benefits livestreaming and may therefore promote some consumption, and he says his explanation of why people post photos is only speculation. Later he adds that taking photos is a cheap way to have fun and to show that one has been somewhere.
+
+[26:04] (Dan Wang) **Abundant products and cheap electricity coexist with high official youth unemployment and falling home prices** — Dan Wang calls the central contradiction he felt on this trip to China a serene discontent. In Shanghai he saw a great variety of food and novel products; he says charging an electric vehicle in China for a full range of about 600 kilometers costs only about $12. On the other hand, citing official Chinese data, he says youth unemployment is above 15% and close to 20%. He estimates that about three quarters of wealth is held in property and says property prices have fallen 25% to 30% across major cities. He also relays what friends in Shanghai told him: some migrant workers who cannot find good jobs are returning to the countryside, and some college graduates, mostly men, are working as delivery drivers. He acknowledges that similar discontent may exist everywhere, though he thinks it is somewhat more extreme in China.
+
+[29:24] (Dan Wang) **Improved material conditions have not raised fertility, changing his earlier view** — Citing official data, Dan Wang says China's national total fertility rate is 1.0, and 0.4 in the richest parts of Shanghai. He worries about how the city and the country will function with an aging population in about twenty years. He says he used to be more sanguine about the demographic cliff. Seeing that Shanghai was convenient for traveling with children and that life was not especially expensive, while fertility was still falling, made him less optimistic. It also made him more skeptical of claims that free childcare in the United States would make people more inclined to have families. China's experience therefore makes him doubt that lowering the cost of raising children is enough on its own to reverse falling fertility.
+
+[32:07] (Dan Wang) **He argues that educational competition starts in kindergarten and suppresses the desire to have children** — Explaining China's falling birth rate, Dan Wang first says the phenomenon is not unique to China: Japan's fertility is also low, and fertility is falling elsewhere in the world; he puts the current U.S. rate at about 1.6 to 1.7. He still sees a major difference between 1.0 and 1.6. If he had to reduce East Asia's problem to one cause, he would choose educational culture, while noting that life is complex. Parents fear that if their child cannot enter the right university, the child's life is over, so competition begins with choosing a kindergarten and requires living in particular districts of cities such as Shanghai. After graduation, the pressure shifts to getting a good job in finance or technology, and families keep pressing people to marry and have children. By comparison, he says, Japan currently has higher fertility than China and is more open to immigrants.
+
+[35:08] (Dan Wang) **He attributes intense work to competition in a developing economy rather than to one political system** — A host mentions Huawei's workplace culture: one book describes Huawei employees staying to build 5G in Iraq or Afghanistan after everyone else had left. The host asks whether cultural or ideological factors, beyond the engineering mindset discussed in Dan Wang's book, also drive Chinese companies to the technological frontier. Dan Wang thinks the phenomenon is real, but he prefers to see it as the hustle mindset of a developing country and a result of capitalist competition. He compares it with New York's Lower East Side a hundred years ago, when fifteen people might live in a single room and people similarly pushed hard to get ahead. He believes China deliberately copied much from the United States, apart from its political system.
+
+[37:19] (Dan Wang) **He thinks leaders prioritize chips and batteries and therefore tolerate weak domestic demand** — Dan Wang believes one of the main goals of China's leadership is to prepare the country for great-power competition with the United States. He calls this the "Fortress China" mentality described in his book: resources and cheap electricity are directed toward chips, batteries and other high-tech industries, while social pressures are kept under control. In his view, despite the property downturn and youth unemployment near 20%, China's top leadership is fairly comfortable with the situation because these industrial goals are being achieved. He concludes that a small elite of engineers still gets the resources it needs, while ordinary people matter less.
+
+[41:00] (Dan Wang) **Stand-up comedy in Shanghai is booming, but scripts must be submitted for censorship before performances** — Asked what would unleash a surge in Chinese cultural exports, Dan Wang jokes and then says he does not expect censorship to loosen anytime soon. On this trip to Shanghai he deliberately attended several stand-up shows and found both online and offline performances thriving, with audiences eager to interact. He recalls, however, that about three years earlier a prominent comedian made a pun on a core military slogan, after which comedy clubs in Shanghai closed for about four months, a duration he gives from memory as an estimate. Now comedians in Shanghai, and at festivals and public performances elsewhere, must submit their scripts to censors in advance. Compared with South Korea, he thinks China's cultural exports remain far below what its population and economic size would suggest. He predicts, however, that the image of Chinese brands may improve as product quality rises.
+
+### verbatim quotes
+
+[26:02] Dan Wang: "people have a bit of a serene discontent with their lives"
+
+[14:45] Dan Wang: "constantly expected to be on for your boss all the time"
+
+[28:01] Dan Wang: "Property has fallen by twenty five to thirty percent across all these big cities"
+
+[28:44] Dan Wang: "Shanghai is such an amazing city and no one wants to have kids"
+
+[37:22] Dan Wang: "in which everything has to be about pursuing the semiconductors and pursuing the batteries"
+
+[41:00] Dan Wang: "the comics have to submit their scripts to the censors before they can do their routine."
+
+[18:27] Dan Wang: "I think overwhelmingly people are substituting away real experiences"
+
+### figures
+
+- Decline in property prices across major cities, according to Dan Wang: 25% to 30% [28:01]
+- Cost Dan Wang gives for charging an electric car in China for about 600 kilometers: about $12 [27:26]
+- Number of China's ethnic minorities that Dan Wang says live in Yunnan: 25 [18:50]
+
+### glossary
+
+- TFR: The average number of children a woman would have over her lifetime, based on age-specific fertility rates in a given period.
+- Fortress China: Dan Wang's term for China's concentration on developing its own technology and industries to prepare for great-power competition.
+
+who it is for: Readers interested in China's economy, consumption, demographics and urban life.
+what to skip: The hosts' banter about a first visit to China, visas and shopping, and the comparison between the urban character of Shanghai and Beijing.
+tags: Dan Wang, Chinese economy, Fertility, Youth unemployment, Consumption
 
 ==============================================================================
 
